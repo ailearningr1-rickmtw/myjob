@@ -25,6 +25,38 @@ export const RADAR_DIMENSIONS = [
   { id: 'civic_lit', label: '跨科史料素養' }
 ];
 
+function getTodayIsoDate() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function getYesterdayIsoDate() {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function createDefaultStreakState() {
+  const today = getTodayIsoDate();
+  return {
+    count: 1,
+    lastActiveDate: today,
+    todayQuestDate: today,
+    dailyQuests: {
+      lessonOrChallenge: false,
+      correctEight: 0,
+      matchOrBoss: false
+    },
+    claimedChest: false
+  };
+}
+
 function createInitialState() {
   const initialDims = {};
   for (const dim of RADAR_DIMENSIONS) {
@@ -32,7 +64,7 @@ function createInitialState() {
   }
 
   return {
-    version: '1.1.0',
+    version: '1.2.0',
     xp: 0,
     level: 1,
     levelTitle: '社會科見習生',
@@ -49,7 +81,11 @@ function createInitialState() {
     mistakeBook: [],
     examHistory: [],
     questionHistory: {},
-    recentExamQuestionIds: []
+    recentExamQuestionIds: [],
+    streak: createDefaultStreakState(),
+    stageStars: {},
+    defeatedBosses: [],
+    matchBestTimeSec: null
   };
 }
 
@@ -121,6 +157,15 @@ export class StateManager {
         }
       }
 
+      const today = getTodayIsoDate();
+      const yesterday = getYesterdayIsoDate();
+      const rawStreak = parsed.streak && typeof parsed.streak === 'object' ? parsed.streak : {};
+      let streakCount = Math.max(1, Number(rawStreak.count) || 1);
+      if (rawStreak.lastActiveDate && rawStreak.lastActiveDate !== today) {
+        streakCount = rawStreak.lastActiveDate === yesterday ? streakCount + 1 : 1;
+      }
+      const isSameQuestDay = rawStreak.todayQuestDate === today;
+
       const merged = {
         ...fallback,
         ...parsed,
@@ -137,7 +182,23 @@ export class StateManager {
         mistakeBook: mistakesArr,
         examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
         questionHistory: parsed.questionHistory && typeof parsed.questionHistory === 'object' ? parsed.questionHistory : {},
-        recentExamQuestionIds: Array.isArray(parsed.recentExamQuestionIds) ? parsed.recentExamQuestionIds : []
+        recentExamQuestionIds: Array.isArray(parsed.recentExamQuestionIds) ? parsed.recentExamQuestionIds : [],
+        streak: {
+          count: streakCount,
+          lastActiveDate: today,
+          todayQuestDate: today,
+          dailyQuests: isSameQuestDay && rawStreak.dailyQuests
+            ? {
+                lessonOrChallenge: Boolean(rawStreak.dailyQuests.lessonOrChallenge),
+                correctEight: Number(rawStreak.dailyQuests.correctEight) || 0,
+                matchOrBoss: Boolean(rawStreak.dailyQuests.matchOrBoss)
+              }
+            : { lessonOrChallenge: false, correctEight: 0, matchOrBoss: false },
+          claimedChest: isSameQuestDay ? Boolean(rawStreak.claimedChest) : false
+        },
+        stageStars: parsed.stageStars && typeof parsed.stageStars === 'object' ? parsed.stageStars : {},
+        defeatedBosses: Array.isArray(parsed.defeatedBosses) ? parsed.defeatedBosses : [],
+        matchBestTimeSec: typeof parsed.matchBestTimeSec === 'number' ? parsed.matchBestTimeSec : null
       };
 
       const lvl = resolveLevelInfo(merged.xp);
@@ -309,6 +370,9 @@ export class StateManager {
         this._state.badges.push('first_step');
       }
     }
+    if (this._state.streak && this._state.streak.dailyQuests) {
+      this._state.streak.dailyQuests.lessonOrChallenge = true;
+    }
     this._persist();
     return { ...this.getUnitProgress(unitId), newlyRead: !alreadyRead };
   }
@@ -336,7 +400,28 @@ export class StateManager {
         dimStat.correct = (Number(dimStat.correct) || 0) + 1;
       }
     }
+    if (isCorrect && this._state.streak && this._state.streak.dailyQuests) {
+      this._state.streak.dailyQuests.correctEight = Math.min(
+        8,
+        (Number(this._state.streak.dailyQuests.correctEight) || 0) + 1
+      );
+    }
     this._persist();
+  }
+
+  claimDailyChest() {
+    const st = this._state.streak;
+    if (!st || !st.dailyQuests) return { ok: false, xpAdded: 0 };
+    const allDone =
+      Boolean(st.dailyQuests.lessonOrChallenge) &&
+      (Number(st.dailyQuests.correctEight) || 0) >= 8 &&
+      Boolean(st.dailyQuests.matchOrBoss);
+    if (!allDone || st.claimedChest) {
+      return { ok: false, xpAdded: 0 };
+    }
+    st.claimedChest = true;
+    this.addXP(100, '領取今日國風寶箱獎勵');
+    return { ok: true, xpAdded: 100 };
   }
 
   addOrUpdateMistake({ questionId, subject, grade, unitId, userChoice }) {

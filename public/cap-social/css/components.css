@@ -1,33 +1,39 @@
 /* ==========================================================================
-   共用 UI 元件樣式（components.css）：卡片、按鈕、標籤、單元樹、重點圖文與通知
+   共用 UI 元件樣式（components.css）
+   新國風青綠山水層次、Duolingo 3D 立體按壓按鈕、重點高亮與遮罩背誦模式
    ========================================================================== */
 
-/* 1. 通用卡片容器 */
+/* 1. 通用卡片與分區色彩裝飾 */
 .card,
 .surface-card {
   min-width: 0;
   max-width: 100%;
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-default);
+  border: 1.5px solid var(--border-default);
   border-radius: var(--radius-lg);
   padding: var(--space-5) var(--space-6);
   box-shadow: var(--shadow-sm);
   overflow-wrap: break-word;
 }
 
-@media (max-width: 640px) {
-  .card,
-  .surface-card,
-  .subject-hub-card {
-    padding: 16px;
-  }
+.card-geo {
+  border-top: 5px solid var(--color-geo);
+  background: linear-gradient(180deg, #F5FAF8 0%, var(--paper-frost) 48%);
+}
 
-  .btn,
-  .btn-lg {
-    padding: 10px 16px;
-    font-size: 16px;
-    max-width: 100%;
-  }
+.card-hist {
+  border-top: 5px solid var(--color-hist);
+  background: linear-gradient(180deg, #FBF6F0 0%, var(--paper-frost) 48%);
+}
+
+.card-arena {
+  border-top: 5px solid var(--cinnabar-600);
+  background: linear-gradient(180deg, #FDF4F3 0%, var(--paper-frost) 48%);
+}
+
+.card-exam {
+  border-top: 5px solid var(--ink-indigo-700);
+  background: linear-gradient(180deg, #F2F6FA 0%, var(--paper-frost) 48%);
 }
 
 .card-interactive {
@@ -35,7 +41,7 @@
 }
 
 .card-interactive:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-md);
   border-color: var(--color-primary-hover);
 }
@@ -66,30 +72,33 @@
   color: var(--text-secondary);
 }
 
-/* 2. 按鈕系統（黛藍主按鈕、竹青確認鈕、琥珀提示鈕、硃砂危險鈕） */
+/* 2. 立體 3D 按壓按鈕系統（Tactile 3D Pressable Buttons） */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 12px 22px;
+  padding: 11px 22px;
   font-size: var(--text-base);
   font-weight: 700;
   border-radius: var(--radius-md);
-  border: 1.5px solid transparent;
-  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--paper-frost);
   color: var(--color-primary);
   text-decoration: none;
-  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: 0 3px 0 var(--charcoal-200);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
   user-select: none;
 }
 
 .btn:hover {
   text-decoration: none;
+  transform: translateY(-1px);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--charcoal-300);
 }
 
 .btn:disabled,
@@ -100,32 +109,60 @@
 }
 
 .btn-primary {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
+  background: linear-gradient(180deg, var(--ink-indigo-700) 0%, var(--ink-indigo-800) 100%);
+  border-color: var(--ink-indigo-900);
   color: var(--paper-frost);
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-3d-primary);
 }
 
 .btn-primary:hover {
-  background-color: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
+  background: linear-gradient(180deg, #325992 0%, var(--ink-indigo-700) 100%);
   color: #FFFFFF;
 }
 
+.btn-primary:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--ink-indigo-900);
+}
+
+/* 純立體 3D 按壓手感修飾類別（僅控制位移與立體陰影，不覆蓋元件自有底色與字色） */
+.btn-3d {
+  box-shadow: 0 4px 0 var(--charcoal-300);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-3d:hover {
+  transform: translateY(-1px);
+}
+
+.btn-3d:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--charcoal-300);
+}
+
+.btn-3d[data-active="true"] {
+  background: linear-gradient(180deg, var(--ink-indigo-700) 0%, var(--ink-indigo-800) 100%);
+  border-color: var(--ink-indigo-900);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-3d-primary);
+}
+
 .btn-secondary {
-  background-color: var(--color-primary-soft);
-  border-color: var(--ink-indigo-500);
-  color: var(--color-primary);
+  background-color: var(--mineral-green-100);
+  border-color: var(--mineral-green-700);
+  color: var(--mineral-green-800);
+  box-shadow: 0 3px 0 #B3D4C8;
 }
 
 .btn-secondary:hover {
-  background-color: #D7E5F2;
+  background-color: #D2EBE2;
 }
 
 .btn-outline {
   background-color: var(--paper-frost);
   border-color: var(--border-strong);
   color: var(--color-primary);
+  box-shadow: 0 3px 0 var(--charcoal-200);
 }
 
 .btn-outline:hover {
@@ -134,38 +171,66 @@
 }
 
 .btn-success {
-  background-color: var(--color-success);
-  border-color: var(--color-success);
+  background: linear-gradient(180deg, var(--jade-500) 0%, var(--jade-600) 100%);
+  border-color: var(--mineral-green-800);
   color: #FFFFFF;
+  box-shadow: var(--shadow-3d-jade);
 }
 
 .btn-success:hover {
-  background-color: var(--color-success-hover);
+  background: linear-gradient(180deg, #56A07E 0%, var(--jade-500) 100%);
+  color: #FFFFFF;
 }
 
-.btn-warning {
-  background-color: var(--amber-700);
-  border-color: var(--amber-700);
+.btn-success:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--mineral-green-800);
+}
+
+.btn-warning,
+.btn-gold {
+  background: linear-gradient(180deg, var(--gold-500) 0%, var(--amber-700) 100%);
+  border-color: var(--gold-800);
   color: #FFFFFF;
+  box-shadow: var(--shadow-3d-gold);
+}
+
+.btn-warning:hover,
+.btn-gold:hover {
+  background: linear-gradient(180deg, #E3AF54 0%, var(--gold-600) 100%);
+  color: #FFFFFF;
+}
+
+.btn-warning:active,
+.btn-gold:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--gold-800);
 }
 
 .btn-danger {
-  background-color: var(--color-danger);
-  border-color: var(--color-danger);
+  background: linear-gradient(180deg, var(--cinnabar-600) 0%, var(--cinnabar-700) 100%);
+  border-color: var(--cinnabar-900);
   color: #FFFFFF;
+  box-shadow: var(--shadow-3d-cinnabar);
 }
 
 .btn-danger:hover {
-  background-color: var(--color-danger-dark);
+  background: linear-gradient(180deg, #CF4A46 0%, var(--cinnabar-600) 100%);
+  color: #FFFFFF;
+}
+
+.btn-danger:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--cinnabar-900);
 }
 
 .btn-sm {
-  padding: 8px 15px;
+  padding: 7px 14px;
   font-size: var(--text-sm);
 }
 
 .btn-lg {
-  padding: 15px 28px;
+  padding: 14px 26px;
   font-size: var(--text-md);
 }
 
@@ -183,13 +248,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 18px;
+  padding: 8px 17px;
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--border-default);
   background-color: var(--paper-frost);
   color: var(--text-secondary);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 700;
+  box-shadow: 0 2px 0 var(--charcoal-100);
   transition: all var(--transition-fast);
 }
 
@@ -205,8 +271,9 @@
 .filter-chip.is-active,
 .filter-chip[data-active="true"] {
   background-color: var(--color-primary);
-  border-color: var(--color-primary);
+  border-color: var(--ink-indigo-900);
   color: var(--paper-frost);
+  box-shadow: 0 2px 0 var(--ink-indigo-900);
 }
 
 /* 跨科切換膠囊 */
@@ -243,7 +310,7 @@
   border-style: dashed;
 }
 
-/* 4. 語意化標籤與徽章（Tags & Status Chips） */
+/* 4. 語意化標籤與朱砂／赤金印章徽記 */
 .tag,
 .chip {
   display: inline-flex;
@@ -260,14 +327,14 @@
 
 .tag-geo {
   background-color: var(--color-geo-soft);
-  color: var(--color-geo);
-  border-color: #BDD0E2;
+  color: var(--mineral-green-800);
+  border-color: #A8D0C2;
 }
 
 .tag-hist {
   background-color: var(--color-hist-soft);
-  color: var(--color-hist);
-  border-color: #DFC6B4;
+  color: var(--ochre-800);
+  border-color: #DFC3AC;
 }
 
 .tag-civics {
@@ -278,23 +345,50 @@
 
 .tag-success {
   background-color: var(--bg-success);
-  color: var(--jade-700);
-  border-color: #B7D9C9;
+  color: var(--jade-800);
+  border-color: #A7D4BD;
 }
 
 .tag-warning {
   background-color: var(--bg-warning);
   color: var(--amber-800);
-  border-color: #E7CE9E;
+  border-color: #E3C388;
 }
 
 .tag-danger {
   background-color: var(--bg-danger);
-  color: var(--cinnabar-700);
-  border-color: #E8B8B8;
+  color: var(--cinnabar-800);
+  border-color: #E7B3B2;
 }
 
-/* 5. 純 SVG 進度條元件（100% 零 Inline CSS） */
+/* 國風印章標籤（必考核心／歷屆高頻／易錯陷阱） */
+.seal-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border: 2px solid currentColor;
+}
+
+.seal-tag[data-seal="core"] {
+  color: var(--cinnabar-700);
+  background-color: var(--cinnabar-50);
+}
+
+.seal-tag[data-seal="highfreq"] {
+  color: var(--gold-800);
+  background-color: var(--amber-50);
+}
+
+.seal-tag[data-seal="trap"] {
+  color: var(--ink-indigo-800);
+  background-color: var(--ink-indigo-50);
+}
+
+/* 5. 純 SVG 進度條與流光質感 */
 .svg-progress-wrap {
   display: flex;
   flex-direction: column;
@@ -304,11 +398,11 @@
 
 .svg-progress {
   width: 100%;
-  height: 12px;
+  height: 14px;
   display: block;
   border-radius: var(--radius-pill);
   overflow: hidden;
-  border: 1px solid var(--border-default);
+  border: 1.5px solid var(--border-default);
 }
 
 .svg-progress-track {
@@ -316,19 +410,23 @@
 }
 
 .svg-progress-fill {
-  fill: var(--color-primary);
+  fill: var(--mineral-green-600);
   transition: width var(--transition-normal);
+}
+
+.svg-progress[data-tone="indigo"] .svg-progress-fill {
+  fill: var(--ink-indigo-700);
+}
+
+.svg-progress[data-tone="amber"] .svg-progress-fill {
+  fill: var(--gold-600);
 }
 
 .svg-progress[data-tone="jade"] .svg-progress-fill {
   fill: var(--jade-600);
 }
 
-.svg-progress[data-tone="amber"] .svg-progress-fill {
-  fill: var(--amber-700);
-}
-
-/* 6. 課綱單元樹側邊欄（Unit Tree Navigation） */
+/* 6. 課綱單元樹側邊欄 */
 .unit-tree-group {
   margin-bottom: var(--space-4);
 }
@@ -339,8 +437,8 @@
   justify-content: space-between;
   padding: 10px 12px;
   margin-bottom: 8px;
-  background-color: var(--paper-warm);
-  border-left: 4px solid var(--color-primary);
+  background: linear-gradient(90deg, var(--paper-warm) 0%, var(--paper-frost) 100%);
+  border-left: 5px solid var(--color-primary);
   border-radius: var(--radius-sm);
   font-weight: 700;
   font-size: var(--text-base);
@@ -383,7 +481,7 @@
 
 .unit-tree-link.is-active,
 .unit-tree-link[data-active="true"] {
-  background-color: var(--color-primary);
+  background: linear-gradient(90deg, var(--ink-indigo-800) 0%, var(--mineral-azure-700) 100%);
   color: var(--paper-frost);
   font-weight: 700;
   box-shadow: var(--shadow-xs);
@@ -401,7 +499,7 @@
 
 .unit-mastery-dot[data-mastery="mastered"] {
   background-color: var(--bg-success);
-  color: var(--jade-700);
+  color: var(--jade-800);
 }
 
 .unit-mastery-dot[data-mastery="familiar"] {
@@ -414,23 +512,114 @@
   color: var(--amber-800);
 }
 
-/* 7. 課程重點圖文與因果思考卡片 */
+/* 7. 教材重點聚焦系統：30秒必考速覽卡、關鍵詞高亮與一鍵遮罩背誦 */
+.unit-quick-brief {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--gold-600);
+  background: linear-gradient(135deg, #FDF8EB 0%, #F4F9F7 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.unit-quick-brief-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.unit-quick-brief-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unit-quick-brief-item {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--paper-frost);
+  border: 1px solid #E2D5B8;
+  border-left: 4px solid var(--cinnabar-600);
+  margin: 0;
+}
+
+/* 遮罩背誦工具列 */
+.cloze-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 14px 20px;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--ink-indigo-50) 0%, var(--amber-50) 100%);
+  border: 1.5px solid var(--border-gold);
+  flex-wrap: wrap;
+}
+
+/* 秋香／藤黃螢光底線關鍵詞高亮 */
+.kw-highlight {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background-color: var(--gold-highlight);
+  color: var(--ink-indigo-900);
+  font-weight: 700;
+  border-bottom: 2.5px solid var(--gold-highlight-border);
+  transition: all var(--transition-fast);
+}
+
+/* 遮罩背誦模式下：關鍵詞化為可點擊翻開的交互方塊 */
+.is-cloze-mode .kw-highlight {
+  cursor: pointer;
+  background-color: var(--ink-indigo-800);
+  color: transparent;
+  border-bottom: 2.5px solid var(--gold-500);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  user-select: none;
+  position: relative;
+}
+
+.is-cloze-mode .kw-highlight:hover {
+  background-color: var(--ink-indigo-700);
+}
+
+.is-cloze-mode .kw-highlight[data-revealed="true"] {
+  background-color: var(--jade-100);
+  color: var(--jade-800);
+  border-bottom-color: var(--jade-600);
+}
+
 .concept-card {
   padding: var(--space-5);
   margin-bottom: var(--space-4);
   background-color: var(--paper-frost);
-  border: 1px solid var(--border-default);
-  border-left: 5px solid var(--color-primary);
+  border: 1.5px solid var(--border-default);
+  border-left: 6px solid var(--mineral-green-700);
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
 }
 
 .concept-card[data-subject="history"] {
   border-left-color: var(--color-hist);
 }
 
+.concept-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: var(--space-3);
+  flex-wrap: wrap;
+}
+
 .concept-title {
   font-size: var(--text-lg);
-  margin-bottom: var(--space-3);
+  margin-bottom: 0;
   color: var(--color-primary);
 }
 
@@ -440,24 +629,42 @@
   margin-bottom: var(--space-3);
 }
 
-.exam-tip-callout {
+.concept-bullets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.concept-bullet-item {
+  padding: 10px 14px;
+  background-color: var(--paper-silk);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 0;
+}
+
+/* 朱筆／秋香易錯提醒盒 */
+.exam-tip-callout,
+.cinnabar-callout {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: var(--space-3) var(--space-4);
+  gap: 14px;
+  padding: var(--space-4);
   margin-top: var(--space-3);
-  background-color: var(--amber-50);
-  border: 1px solid #E8CFA1;
-  border-left: 4px solid var(--amber-700);
+  background-color: var(--cinnabar-50);
+  border: 1.5px solid #EAB5B3;
+  border-left: 6px solid var(--cinnabar-600);
   border-radius: var(--radius-md);
   color: var(--charcoal-900);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
 }
 
 .causal-prompt-card {
   padding: var(--space-5);
   background-color: var(--paper-warm);
-  border: 1px solid var(--border-default);
+  border: 1.5px solid #DED3BC;
   border-radius: var(--radius-lg);
   margin-bottom: var(--space-4);
 }
@@ -467,11 +674,155 @@
   padding: var(--space-4);
   background-color: var(--paper-frost);
   border: 1px solid var(--border-default);
-  border-left: 4px solid var(--jade-600);
+  border-left: 5px solid var(--jade-600);
   border-radius: var(--radius-md);
 }
 
-/* 8. 跨科擴充卡片（Subject Registry Hub） */
+.causal-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.causal-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 14px;
+  background-color: var(--jade-50);
+  border-radius: var(--radius-sm);
+  border: 1px solid #C2E0D0;
+  margin-bottom: 0;
+}
+
+.causal-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background-color: var(--jade-700);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+/* 8. 青綠山水 SVG Hero 卷軸橫幅與首頁每日任務／連勝視覺 */
+.hero-landscape {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+  border-radius: var(--radius-xl);
+  border: 2px solid var(--gold-600);
+  background: linear-gradient(135deg, #132C44 0%, #1F4E5F 48%, #2B6A5A 100%);
+  color: var(--paper-frost);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-landscape-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.42;
+}
+
+.hero-landscape-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.hero-landscape-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-pill);
+  background-color: rgba(252, 251, 248, 0.14);
+  border: 1px solid rgba(219, 162, 66, 0.7);
+  color: #FDEAA8;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.hero-landscape-title {
+  color: #FCFBF8;
+  font-size: 34px;
+  line-height: 1.3;
+  margin-bottom: var(--space-3);
+  text-shadow: 0 2px 10px rgba(10, 20, 32, 0.35);
+}
+
+.hero-landscape-desc {
+  color: #E2EEF4;
+  font-size: 18.5px;
+  margin-bottom: var(--space-5);
+}
+
+.hero-daily-panel {
+  background-color: rgba(252, 251, 248, 0.96);
+  color: var(--charcoal-900);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  border: 2px solid var(--gold-500);
+  box-shadow: var(--shadow-md);
+}
+
+.streak-flame-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #B83B3B 0%, #C88A2E 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.daily-quest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: var(--space-3) 0;
+}
+
+.daily-quest-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--paper-silk);
+  border: 1px solid var(--border-default);
+}
+
+.daily-quest-card[data-done="true"] {
+  background-color: var(--jade-50);
+  border-color: var(--jade-600);
+}
+
+.daily-quest-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* 9. 跨科擴充卡片 */
 .subject-hub-card {
   display: flex;
   flex-direction: column;
@@ -492,7 +843,7 @@
   background-color: #FAF9F5;
 }
 
-/* 9. 空狀態與載入提示 */
+/* 10. 空狀態與 Toast 通知 */
 .empty-state {
   text-align: center;
   padding: var(--space-7) var(--space-5);
@@ -502,7 +853,6 @@
   color: var(--text-secondary);
 }
 
-/* 10. Toast 回饋通知列 */
 .toast-container {
   position: fixed;
   right: 24px;
@@ -538,4 +888,30 @@
 
 .toast-item[data-variant="danger"] {
   border-color: var(--cinnabar-600);
+}
+
+@media (max-width: 1024px) {
+  .hero-landscape-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .card,
+  .surface-card,
+  .subject-hub-card,
+  .hero-landscape {
+    padding: 16px;
+  }
+
+  .hero-landscape-title {
+    font-size: 24px;
+  }
+
+  .btn,
+  .btn-lg {
+    padding: 10px 16px;
+    font-size: 16px;
+    max-width: 100%;
+  }
 }

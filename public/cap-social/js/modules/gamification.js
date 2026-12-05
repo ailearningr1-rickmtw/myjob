@@ -1,7 +1,10 @@
 /**
- * 遊戲化學習引擎與素養能力分析模組
- * 匯出：GamificationService, RadarChartWidget, ChallengeRunner
- * 規範：純靜態 ES6 模組、零 Inline CSS、純 SVG 與語意化 DOM、繁體中文（台灣）
+ * 遊戲化學習引擎與素養能力分析模組（高黏著度新國風升級版）
+ * 匯出：
+ *   GamificationService, RadarChartWidget, ChallengeRunner,
+ *   LEVEL_TABLE, RADAR_DIMENSIONS, BADGE_CATALOG,
+ *   CHOICE_COLOR_MAP, createFourColorChoiceGrid, attachDigitShortcuts
+ * 規範：純靜態 ES6 模組、零 Inline CSS、零 <style>、零 Emoji、純 SVG 與語意化 DOM、繁體中文（台灣）
  */
 
 import { GeoMapExplorer } from "./geoVisuals.js";
@@ -56,6 +59,172 @@ export const BADGE_CATALOG = [
   { id: "cap_a_plus", name: "精熟頂尖", category: "榮耀", desc: "模擬考成績達到 A、A+ 或 A++ 等級。", shape: "seal" }
 ];
 
+/**
+ * Kahoot / Quizizz 風格國畫四色選項對照（石青 A、石綠 B、藤黃 C、硃砂 D）
+ */
+export const CHOICE_COLOR_MAP = {
+  A: { color: "azure", num: "1", shape: "diamond", label: "石青" },
+  B: { color: "emerald", num: "2", shape: "circle", label: "石綠" },
+  C: { color: "gold", num: "3", shape: "triangle", label: "藤黃" },
+  D: { color: "cinnabar", num: "4", shape: "square", label: "硃砂" }
+};
+
+/**
+ * 建構四色幾何圖標純 SVG
+ * @param {string} shape
+ * @returns {SVGElement}
+ */
+function createChoiceShapeSvg(shape) {
+  const svg = createSvgEl("svg", {
+    class: "choice-shape-svg",
+    viewBox: "0 0 24 24",
+    width: 16,
+    height: 16,
+    "aria-hidden": "true"
+  });
+  if (shape === "diamond") {
+    svg.appendChild(createSvgEl("polygon", { points: "12,3 21,12 12,21 3,12", fill: "currentColor" }));
+  } else if (shape === "circle") {
+    svg.appendChild(createSvgEl("circle", { cx: 12, cy: 12, r: 8, fill: "currentColor" }));
+  } else if (shape === "triangle") {
+    svg.appendChild(createSvgEl("polygon", { points: "12,4 21,20 3,20", fill: "currentColor" }));
+  } else {
+    svg.appendChild(createSvgEl("rect", { x: 4, y: 4, width: 16, height: 16, rx: 3, fill: "currentColor" }));
+  }
+  return svg;
+}
+
+/**
+ * 建立 Kahoot / Quizizz 風格四色高辨識選項卡網格
+ * @param {Array<{key: string, text: string}>} options
+ * @param {Object} cfg
+ * @returns {HTMLElement}
+ */
+export function createFourColorChoiceGrid(options, cfg = {}) {
+  const {
+    selectedKey = null,
+    answerKey = null,
+    submitted = false,
+    disabled = false,
+    onSelect = null
+  } = cfg;
+
+  const grid = createHtmlEl("div", "choice-4color-grid");
+  (options || []).forEach((opt, idx) => {
+    const fallbackLetters = ["A", "B", "C", "D"];
+    const key = String(opt.key || fallbackLetters[idx] || "A");
+    const meta = CHOICE_COLOR_MAP[key] || CHOICE_COLOR_MAP.A;
+
+    const btn = createHtmlEl("button", "choice-card game-option-btn btn-3d");
+    btn.type = "button";
+    btn.dataset.color = meta.color;
+    btn.dataset.choiceKey = key;
+
+    if (submitted) {
+      if (key === answerKey) {
+        btn.dataset.judge = "correct";
+      } else if (key === selectedKey) {
+        btn.dataset.judge = "wrong";
+      }
+    } else {
+      btn.dataset.selected = String(selectedKey === key);
+    }
+    btn.disabled = Boolean(submitted || disabled);
+
+    const keyChip = createHtmlEl("span", "choice-key-chip");
+    keyChip.appendChild(createChoiceShapeSvg(meta.shape));
+    keyChip.appendChild(createHtmlEl("span", "choice-key-letter", `${key}`));
+    btn.appendChild(keyChip);
+
+    btn.appendChild(createHtmlEl("span", "choice-text", opt.text || ""));
+    btn.appendChild(createHtmlEl("span", "choice-shortcut-hint", `[${meta.num}]`));
+
+    if (typeof onSelect === "function") {
+      btn.addEventListener("click", () => onSelect(key, opt));
+    }
+    grid.appendChild(btn);
+  });
+  return grid;
+}
+
+/**
+ * 註冊鍵盤 1–4 快捷鍵選答 A–D，回傳移除函式
+ * @param {(key: string) => void} onChoiceKey
+ * @returns {() => void}
+ */
+export function attachDigitShortcuts(onChoiceKey) {
+  const keyMap = { "1": "A", "2": "B", "3": "C", "4": "D" };
+  const handler = (ev) => {
+    const tag = ev.target && ev.target.tagName ? ev.target.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    const mapped = keyMap[ev.key];
+    if (mapped && typeof onChoiceKey === "function") {
+      ev.preventDefault();
+      onChoiceKey(mapped);
+    }
+  };
+  window.addEventListener("keydown", handler);
+  return () => window.removeEventListener("keydown", handler);
+}
+
+/**
+ * 魔王對決四大主題國風關主定義
+ */
+const BOSS_ROSTER = [
+  {
+    id: "monsoon_dragon",
+    name: "季風龍王",
+    title: "東海風雨試煉主",
+    domainLabel: "地理：台灣地形、氣候與水文",
+    subject: "geography",
+    grades: [7],
+    unitPrefixes: ["G7-U2", "G7-U3", "G7-U4"],
+    hp: 100,
+    taunt: "「東北季風與西南氣流翻山越嶺，汝能否辨明迎風背風之理？」",
+    defeatQuote: "「地形雨與焚風成因盡在掌握，東海風雲已為汝開道！」",
+    emblem: "dragon"
+  },
+  {
+    id: "maritime_lord",
+    name: "大航海霸主",
+    title: "海洋貿易航道之主",
+    domainLabel: "歷史：荷西鄭氏時期與大航海時代",
+    subject: "history",
+    grades: [7, 9],
+    unitPrefixes: ["H-7A-02", "H-7A-03", "H-9A-04"],
+    hp: 100,
+    taunt: "「熱蘭遮城鐘聲響起，白銀、蔗糖與香料正航向四海，誰能識破貿易密碼？」",
+    defeatQuote: "「重商浪潮與台灣海權脈絡無一遺漏，海上霸主甘拜下風！」",
+    emblem: "ship"
+  },
+  {
+    id: "treaty_examiner",
+    name: "近代條約考官",
+    title: "東亞變局殿試主考",
+    domainLabel: "歷史：晚清變局、自強維新與近代東亞",
+    subject: "history",
+    grades: [8],
+    unitPrefixes: ["H-8B-01", "H-8B-02", "H-8B-03"],
+    hp: 100,
+    taunt: "「五口通商、關稅協定與馬關條約接踵而至，時代因果豈容混淆！」",
+    defeatQuote: "「史料真偽與條約脈絡毫釐不爽，殿試欽點神斷！」",
+    emblem: "seal"
+  },
+  {
+    id: "coldwar_strategist",
+    name: "冷戰鐵幕策士",
+    title: "世界格局與全球化智囊",
+    domainLabel: "社會綜合：世界區域與當代國際秩序",
+    subject: "all",
+    grades: [9],
+    unitPrefixes: ["G9-U", "H-9B-"],
+    hp: 100,
+    taunt: "「兩極陣營、碳關稅與全球供應鏈交錯縱橫，汝可看清大局走勢？」",
+    defeatQuote: "「縱覽歐美亞非與世界秩序，當代智謀非汝莫屬！」",
+    emblem: "globe"
+  }
+];
+
 const BUILTIN_GEO_EXPLORER_MISSION = {
   mapScope: "taiwan",
   regions: [
@@ -63,10 +232,10 @@ const BUILTIN_GEO_EXPLORER_MISSION = {
     { id: "keelung", name: "基隆海岸", pin: { x: 446, y: 78 }, category: "氣候" },
     { id: "yushan", name: "玉山與中央山脈", pin: { x: 404, y: 235 }, category: "地形" },
     { id: "jianan", name: "嘉南平原", pin: { x: 332, y: 288 }, category: "農業" },
-    { id: "hualien", name: "花東縱谷", pin: 440, y: 270, pinObj: { x: 440, y: 270 }, category: "板塊" },
+    { id: "hualien", name: "花東縱谷", pin: { x: 440, y: 270 }, category: "板塊" },
     { id: "kaohsiung", name: "高雄港埠", pin: { x: 348, y: 372 }, category: "產業" },
     { id: "penghu", name: "澎湖群島", pin: { x: 238, y: 262 }, category: "離島" }
-  ].map((r) => ({ ...r, pin: r.pinObj || r.pin })),
+  ],
   tasks: [
     {
       prompt: "「冬季受東北季風迎風坡抬升影響，全年有雨、有雨港之稱，且為基隆火山與岬角灣澳海岸。」請在地圖上點選正確地點：",
@@ -164,8 +333,24 @@ const BUILTIN_HIST_DETECTIVE_CASES = [
   }
 ];
 
+function getTodayDateString() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function getYesterdayDateString() {
+  const dt = new Date(Date.now() - 86400000);
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, "0");
+  const d = String(dt.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 /* ==========================================================================
- * 1. GamificationService：XP、等級、熟練度、徽章、雷達分數與錯題本
+ * 1. GamificationService：XP、等級、連勝與每日任務、熟練度、徽章、智慧抽題
  * ========================================================================== */
 export class GamificationService {
   /**
@@ -178,10 +363,6 @@ export class GamificationService {
     this.onNotify = options.onNotify || null;
   }
 
-  /**
-   * 取得目前狀態物件
-   * @returns {Object}
-   */
   getState() {
     if (this.stateManager && typeof this.stateManager.getState === "function") {
       return this.stateManager.getState();
@@ -195,14 +376,297 @@ export class GamificationService {
       dimensionStats: {},
       mistakeBook: [],
       examHistory: [],
-      cardsMastered: 0
+      cardsMastered: 0,
+      questionHistory: {},
+      recentExamQuestionIds: [],
+      streak: null,
+      stageStars: {},
+      defeatedBosses: [],
+      matchBestTimeSec: null
     };
   }
 
   /**
-   * 計算 XP 所屬等級與進度百分比
-   * @param {number} xp
+   * 取得或初始化今日連勝與三大每日任務狀態
    */
+  getDailyStreakStatus() {
+    const st = this.getState();
+    const today = getTodayDateString();
+    const yesterday = getYesterdayDateString();
+    const raw = st.streak && typeof st.streak === "object" ? st.streak : {};
+    const isSameDay = raw.todayQuestDate === today;
+    const isStreakAlive = raw.lastActiveDate === today || raw.lastActiveDate === yesterday;
+
+    const dailyQuests = isSameDay && raw.dailyQuests
+      ? {
+          lessonOrChallenge: Boolean(raw.dailyQuests.lessonOrChallenge),
+          correctEight: Math.min(8, Number(raw.dailyQuests.correctEight) || 0),
+          matchOrBoss: Boolean(raw.dailyQuests.matchOrBoss)
+        }
+      : { lessonOrChallenge: false, correctEight: 0, matchOrBoss: false };
+
+    const count = isStreakAlive ? Math.max(0, Number(raw.count) || 0) : 0;
+    const claimedChest = isSameDay ? Boolean(raw.claimedChest) : false;
+    const allDone = dailyQuests.lessonOrChallenge && dailyQuests.correctEight >= 8 && dailyQuests.matchOrBoss;
+
+    return {
+      count,
+      lastActiveDate: raw.lastActiveDate || "",
+      todayQuestDate: today,
+      dailyQuests,
+      claimedChest,
+      allDone
+    };
+  }
+
+  /**
+   * 推進今日連勝天數與三大任務進度
+   * @param {{ type?: string, correctDelta?: number }} payload
+   */
+  recordDailyProgress(payload = {}) {
+    if (!this.stateManager || typeof this.stateManager.updateState !== "function") return;
+    const today = getTodayDateString();
+    const yesterday = getYesterdayDateString();
+    const { type = "challenge", correctDelta = 0 } = payload;
+
+    this.stateManager.updateState((prev) => {
+      const raw = prev.streak && typeof prev.streak === "object" ? prev.streak : {};
+      const isSameDay = raw.todayQuestDate === today;
+      const quests = isSameDay && raw.dailyQuests
+        ? { ...raw.dailyQuests }
+        : { lessonOrChallenge: false, correctEight: 0, matchOrBoss: false };
+
+      if (type === "lesson" || type === "challenge" || type === "stage" || type === "boss" || type === "match") {
+        quests.lessonOrChallenge = true;
+      }
+      if (type === "boss" || type === "match") {
+        quests.matchOrBoss = true;
+      }
+      if (correctDelta > 0) {
+        quests.correctEight = Math.min(8, (Number(quests.correctEight) || 0) + correctDelta);
+      }
+
+      let nextCount = Number(raw.count) || 0;
+      if (raw.lastActiveDate !== today) {
+        nextCount = raw.lastActiveDate === yesterday ? nextCount + 1 : 1;
+      } else if (nextCount === 0) {
+        nextCount = 1;
+      }
+
+      return {
+        ...prev,
+        streak: {
+          count: nextCount,
+          lastActiveDate: today,
+          todayQuestDate: today,
+          dailyQuests: quests,
+          claimedChest: isSameDay ? Boolean(raw.claimedChest) : false
+        }
+      };
+    });
+  }
+
+  /**
+   * 領取每日三大任務全達成寶箱 (+100 XP)
+   */
+  claimDailyChest() {
+    if (this.stateManager && typeof this.stateManager.claimDailyChest === "function") {
+      const res = this.stateManager.claimDailyChest();
+      if (!res || !res.ok) return false;
+      this.evaluateBadges({ completedAny: true });
+      if (typeof this.onNotify === "function") {
+        this.onNotify({
+          title: "開啟每日學習寶箱！",
+          message: "完成今日三大任務，獲得 +100 XP 獎勵！",
+          variant: "success"
+        });
+      }
+      return true;
+    }
+    const status = this.getDailyStreakStatus();
+    if (!status.allDone || status.claimedChest) return false;
+    if (this.stateManager && typeof this.stateManager.updateState === "function") {
+      this.stateManager.updateState((prev) => ({
+        ...prev,
+        streak: {
+          ...status,
+          claimedChest: true
+        }
+      }));
+    }
+    this.grantBonusXP(100, "開啟今日三大任務國風寶箱", { completedAny: true });
+    if (typeof this.onNotify === "function") {
+      this.onNotify({
+        title: "開啟每日學習寶箱！",
+        message: "完成今日三大任務，獲得 +100 XP 獎勵！",
+        variant: "success"
+      });
+    }
+    return true;
+  }
+
+  /**
+   * 記錄山河征途單元關卡星等（保留最高星等）
+   * @param {string} unitId
+   * @param {number} stars
+   */
+  recordStageStars(unitId, stars) {
+    if (!unitId || !this.stateManager || typeof this.stateManager.updateState !== "function") return;
+    const safeStars = Math.max(0, Math.min(3, Number(stars) || 0));
+    this.stateManager.updateState((prev) => {
+      const current = prev.stageStars && typeof prev.stageStars === "object" ? prev.stageStars : {};
+      const best = Math.max(Number(current[unitId]) || 0, safeStars);
+      return {
+        ...prev,
+        stageStars: { ...current, [unitId]: best }
+      };
+    });
+    this.recordDailyProgress({ type: "stage" });
+  }
+
+  /**
+   * 記錄擊敗魔王關主
+   * @param {string} bossId
+   */
+  recordBossVictory(bossId) {
+    if (!bossId || !this.stateManager || typeof this.stateManager.updateState !== "function") return;
+    this.stateManager.updateState((prev) => {
+      const list = Array.isArray(prev.defeatedBosses) ? prev.defeatedBosses : [];
+      if (list.includes(bossId)) return prev;
+      return {
+        ...prev,
+        defeatedBosses: [...list, bossId]
+      };
+    });
+    this.recordDailyProgress({ type: "boss" });
+  }
+
+  /**
+   * 記錄配對消消樂個人最佳秒數
+   * @param {number} seconds
+   */
+  recordMatchBestTime(seconds) {
+    const sec = Math.round(Number(seconds) * 10) / 10;
+    if (!Number.isFinite(sec) || sec <= 0 || !this.stateManager || typeof this.stateManager.updateState !== "function") {
+      return false;
+    }
+    let isNewRecord = false;
+    this.stateManager.updateState((prev) => {
+      const oldBest = prev.matchBestTimeSec !== null && prev.matchBestTimeSec !== undefined
+        ? Number(prev.matchBestTimeSec)
+        : null;
+      if (oldBest === null || sec < oldBest) {
+        isNewRecord = true;
+        return { ...prev, matchBestTimeSec: sec };
+      }
+      return prev;
+    });
+    this.recordDailyProgress({ type: "match" });
+    return isNewRecord;
+  }
+
+  /**
+   * 建立純 SVG 火焰圖示
+   */
+  _createFlameSvg() {
+    const svg = createSvgEl("svg", {
+      class: "streak-flame-svg",
+      viewBox: "0 0 32 32",
+      width: 28,
+      height: 28,
+      "aria-hidden": "true"
+    });
+    svg.appendChild(createSvgEl("path", {
+      class: "flame-outer",
+      fill: "#D96B27",
+      d: "M16 3 C18 8 24 11 24 19 C24 24.5 20.5 29 16 29 C11.5 29 8 24.5 8 19 C8 14 11 11 12 8 C13 10.5 14.5 11.5 15 10 C15.8 8 15.5 5.5 16 3 Z"
+    }));
+    svg.appendChild(createSvgEl("path", {
+      class: "flame-inner",
+      fill: "#FDEAA8",
+      d: "M16 14 C18 17 20 19 20 22.5 C20 25.5 18.2 27.5 16 27.5 C13.8 27.5 12 25.5 12 22.5 C12 20 13.8 18 16 14 Z"
+    }));
+    return svg;
+  }
+
+  /**
+   * 渲染每日連勝與三大任務面板（可用於闖關大廳與首頁整合）
+   * @param {HTMLElement} container
+   * @param {Object} [opts]
+   */
+  renderDailyQuestPanel(container, opts = {}) {
+    if (!container) return;
+    container.innerHTML = "";
+    const status = this.getDailyStreakStatus();
+
+    const panel = createHtmlEl("section", "daily-quest-panel");
+
+    // 左側連勝火焰徽章
+    const streakBox = createHtmlEl("div", "streak-flame-badge");
+    streakBox.dataset.active = String(status.count > 0);
+    streakBox.appendChild(this._createFlameSvg());
+    const streakMeta = createHtmlEl("div", "streak-meta");
+    streakMeta.appendChild(createHtmlEl("span", "streak-label", "連續學習連勝"));
+    streakMeta.appendChild(createHtmlEl("strong", "streak-days", `${status.count} 天`));
+    streakBox.appendChild(streakMeta);
+    panel.appendChild(streakBox);
+
+    // 中間三大每日任務
+    const questsWrap = createHtmlEl("div", "daily-quest-list");
+    const items = [
+      {
+        title: "探索一關或學習單元",
+        progress: status.dailyQuests.lessonOrChallenge ? "1 / 1" : "0 / 1",
+        done: status.dailyQuests.lessonOrChallenge
+      },
+      {
+        title: "今日累計答對 8 題",
+        progress: `${status.dailyQuests.correctEight} / 8`,
+        done: status.dailyQuests.correctEight >= 8
+      },
+      {
+        title: "完成配對消消樂或魔王戰",
+        progress: status.dailyQuests.matchOrBoss ? "1 / 1" : "0 / 1",
+        done: status.dailyQuests.matchOrBoss
+      }
+    ];
+
+    for (const qItem of items) {
+      const card = createHtmlEl("div", "daily-quest-card");
+      card.dataset.done = String(qItem.done);
+      const topRow = createHtmlEl("div", "daily-quest-top");
+      topRow.appendChild(createHtmlEl("span", "daily-quest-title", qItem.title));
+      topRow.appendChild(createHtmlEl("strong", "daily-quest-progress", qItem.done ? "已達成" : qItem.progress));
+      card.appendChild(topRow);
+      questsWrap.appendChild(card);
+    }
+    panel.appendChild(questsWrap);
+
+    // 右側寶箱領獎鈕
+    const chestBtn = createHtmlEl(
+      "button",
+      "quest-chest-btn btn-3d",
+      status.claimedChest
+        ? "今日寶箱已領取"
+        : status.allDone
+          ? "開啟寶箱領 +100 XP"
+          : "完成三任務開啟寶箱"
+    );
+    chestBtn.type = "button";
+    chestBtn.dataset.ready = String(status.allDone && !status.claimedChest);
+    chestBtn.dataset.claimed = String(status.claimedChest);
+    chestBtn.disabled = !status.allDone || status.claimedChest;
+    chestBtn.addEventListener("click", () => {
+      if (this.claimDailyChest()) {
+        this.renderDailyQuestPanel(container, opts);
+        if (typeof opts.onUpdate === "function") opts.onUpdate();
+      }
+    });
+    panel.appendChild(chestBtn);
+
+    container.appendChild(panel);
+  }
+
   getLevelInfo(xp = 0) {
     const safeXp = Math.max(0, Number(xp) || 0);
     let current = LEVEL_TABLE[0];
@@ -225,11 +689,6 @@ export class GamificationService {
     };
   }
 
-  /**
-   * 自動推斷試題所屬六角能力維度
-   * @param {Object} question
-   * @returns {string}
-   */
   inferRadarDimension(question) {
     if (!question) return "civic_lit";
     if (question.radarDimension && RADAR_DIMENSIONS.some((d) => d.id === question.radarDimension)) {
@@ -251,11 +710,6 @@ export class GamificationService {
     return "civic_lit";
   }
 
-  /**
-   * 計算六大素養維度雷達分數（0-100）
-   * @param {Object} [customState]
-   * @returns {Array<{id: string, label: string, score: number, answered: number, correct: number}>}
-   */
   getRadarScores(customState) {
     const st = customState || this.getState();
     const stats = st.dimensionStats || {};
@@ -266,7 +720,6 @@ export class GamificationService {
       if (total === 0) {
         return { id: dim.id, label: dim.label, score: 20, answered: 0, correct: 0 };
       }
-      // 基礎 20 分 + 正確率與樣本信心加權，最高 100 分
       const accuracy = correct / total;
       const confidence = Math.min(1, total / 6);
       const score = Math.round(20 + accuracy * 80 * (0.45 + 0.55 * confidence));
@@ -274,10 +727,6 @@ export class GamificationService {
     });
   }
 
-  /**
-   * 計算單元熟練度（閱讀 30% + 答題 70%）
-   * @param {Object} entry
-   */
   computeUnitMastery(entry) {
     if (!entry) {
       return { pct: 0, status: "unstarted", statusLabel: "未開始" };
@@ -293,10 +742,6 @@ export class GamificationService {
     return { pct, status: "mastered", statusLabel: "精熟" };
   }
 
-  /**
-   * 記錄單題作答（加 XP、更新熟練度、更新連擊、錯題自動收入錯題本、檢查徽章）
-   * @param {Object} payload
-   */
   awardAnswer(payload) {
     const {
       isCorrect,
@@ -329,6 +774,8 @@ export class GamificationService {
         if (typeof this.stateManager.updateCombo === "function") {
           this.stateManager.updateCombo(combo);
         }
+        // state.js recordUnitAnswer 已於 unitId 存在時自動累加 correctEight，避免重複計算
+        this.recordDailyProgress({ type: "challenge", correctDelta: unitId ? 0 : 1 });
       } else if (questionId && typeof this.stateManager.addOrUpdateMistake === "function") {
         this.stateManager.addOrUpdateMistake({
           questionId,
@@ -337,6 +784,7 @@ export class GamificationService {
           unitId: unitId || "",
           userChoice
         });
+        this.recordDailyProgress({ type: "challenge", correctDelta: 0 });
       }
     }
 
@@ -344,21 +792,11 @@ export class GamificationService {
     return { earnedXp };
   }
 
-  /**
-   * 記錄單題作答履歷於 state.questionHistory
-   * @param {string} questionId
-   * @param {boolean} isCorrect
-   */
   recordQuestionAttempt(questionId, isCorrect) {
     if (!questionId || !this.stateManager || typeof this.stateManager.updateState !== "function") return;
     this.recordBatchQuestionAttempts([{ questionId, isCorrect }]);
   }
 
-  /**
-   * 批次記錄多題作答履歷並更新最近一次測驗題號（避免多回連續重複）
-   * @param {Array<{questionId: string, isCorrect: boolean}>} entries
-   * @param {Array<string>|null} [recentPaperIds]
-   */
   recordBatchQuestionAttempts(entries, recentPaperIds = null) {
     if (!this.stateManager || typeof this.stateManager.updateState !== "function") return;
     const now = Date.now();
@@ -390,10 +828,6 @@ export class GamificationService {
     });
   }
 
-  /**
-   * 統計指定題庫集合的作答覆蓋率與掌握比例
-   * @param {Array<Object>} questions
-   */
   getPoolCoverageStats(questions) {
     const list = Array.isArray(questions) ? questions : [];
     const st = this.getState();
@@ -438,19 +872,13 @@ export class GamificationService {
     };
   }
 
-  /**
-   * 智慧優先抽題排序器：優先抽取「曾答錯」與「尚未作答」題目，並避開近期剛考過題號
-   * @param {Array<Object>} questions
-   * @param {Object} [opts]
-   * @returns {Array<Object>}
-   */
   selectSmartQuestions(questions, opts = {}) {
     const list = Array.isArray(questions) ? [...questions] : [];
     if (list.length === 0) return [];
 
     const {
       count = list.length,
-      priorityMode = "smart", // "smart" | "unseen_only" | "wrong_only" | "random"
+      priorityMode = "smart",
       recentIds = null,
       strictFilter = false
     } = opts;
@@ -488,7 +916,6 @@ export class GamificationService {
       return [...fresh, ...recent].slice(0, count);
     }
 
-    // 依優先級分桶：0=錯題(非近期) 1=未作答(非近期) 2=錯題(近期) 3=未作答(近期) 4=已掌握(非近期,依最久未練) 5=已掌握(近期)
     const buckets = [[], [], [], [], [], []];
     for (const q of candidates) {
       const isRecent = recentSet.has(q.id);
@@ -516,12 +943,6 @@ export class GamificationService {
     return ordered.slice(0, count);
   }
 
-  /**
-   * 給予探索或闖關獎勵並檢查徽章
-   * @param {number} amount
-   * @param {string} reason
-   * @param {Object} [badgeContext]
-   */
   grantBonusXP(amount, reason, badgeContext = {}) {
     if (this.stateManager && typeof this.stateManager.addXP === "function" && amount > 0) {
       this.stateManager.addXP(amount, reason);
@@ -529,10 +950,6 @@ export class GamificationService {
     this.evaluateBadges(badgeContext);
   }
 
-  /**
-   * 檢查並解鎖符合條件之成就徽章
-   * @param {Object} context
-   */
   evaluateBadges(context = {}) {
     if (!this.stateManager || typeof this.stateManager.unlockBadge !== "function") return [];
     const st = this.getState();
@@ -581,11 +998,6 @@ export class GamificationService {
     return newlyUnlocked;
   }
 
-  /**
-   * 建構純 SVG 徽章圖示
-   * @param {string} shape
-   * @returns {SVGElement}
-   */
   _createBadgeIconSvg(shape) {
     const svg = createSvgEl("svg", { class: "badge-icon-svg", viewBox: "0 0 48 48", "aria-hidden": "true" });
     svg.appendChild(createSvgEl("circle", { cx: 24, cy: 24, r: 21, class: "badge-ring" }));
@@ -604,10 +1016,6 @@ export class GamificationService {
     return svg;
   }
 
-  /**
-   * 渲染個人成就徽章牆
-   * @param {HTMLElement} container
-   */
   renderBadgeGallery(container) {
     if (!container) return;
     container.innerHTML = "";
@@ -634,18 +1042,13 @@ export class GamificationService {
     container.appendChild(grid);
   }
 
-  /**
-   * 渲染智慧錯題本與一鍵複習介面
-   * @param {HTMLElement} container
-   * @param {Object} opts - { questions: Array<Object>, onNavigate }
-   */
   renderMistakeNotebook(container, opts = {}) {
     if (!container) return;
     const allQuestions = Array.isArray(opts.questions) ? opts.questions : [];
     const qMap = new Map(allQuestions.map((q) => [q.id, q]));
 
     let filterSubject = "all";
-    let filterStatus = "pending"; // "pending" | "cleared" | "all"
+    let filterStatus = "pending";
     let reviewQueue = [];
     let reviewIdx = 0;
     let reviewSelected = null;
@@ -656,7 +1059,6 @@ export class GamificationService {
       const st = this.getState();
       const mistakes = Array.isArray(st.mistakeBook) ? st.mistakeBook : [];
 
-      // 若處於錯題複習作答模式
       if (reviewQueue.length > 0 && reviewIdx < reviewQueue.length) {
         const entry = reviewQueue[reviewIdx];
         const q = qMap.get(entry.questionId);
@@ -681,41 +1083,34 @@ export class GamificationService {
         card.appendChild(createHtmlEl("span", "geo-info-tag", `${q.unitName || q.unitId} ・ 已連續答對 ${entry.consecutiveCorrect || 0}/2 次`));
         card.appendChild(createHtmlEl("h4", "game-question-stem", q.stem));
 
-        const optList = createHtmlEl("div", "game-options-list");
-        (q.options || []).forEach((opt) => {
-          const btn = createHtmlEl("button", "game-option-btn", `(${opt.key}) ${opt.text}`);
-          btn.type = "button";
-          if (reviewSubmitted) {
-            if (opt.key === q.answer) btn.dataset.judge = "correct";
-            else if (opt.key === reviewSelected) btn.dataset.judge = "wrong";
-          } else {
-            btn.dataset.selected = String(reviewSelected === opt.key);
-          }
-          btn.disabled = reviewSubmitted;
-          btn.addEventListener("click", () => {
+        const choiceGrid = createFourColorChoiceGrid(q.options || [], {
+          selectedKey: reviewSelected,
+          answerKey: q.answer,
+          submitted: reviewSubmitted,
+          onSelect: (chosenKey) => {
             if (reviewSubmitted) return;
-            reviewSelected = opt.key;
+            reviewSelected = chosenKey;
             reviewSubmitted = true;
-            const isOk = opt.key === q.answer;
+            const isOk = chosenKey === q.answer;
             if (this.stateManager && typeof this.stateManager.recordMistakeReview === "function") {
               this.stateManager.recordMistakeReview(q.id, isOk);
             }
             this.recordQuestionAttempt(q.id, isOk);
             if (isOk) {
               this.grantBonusXP(20, "錯題複習答對");
+              this.recordDailyProgress({ type: "challenge", correctDelta: 1 });
             }
             draw();
-          });
-          optList.appendChild(btn);
+          }
         });
-        card.appendChild(optList);
+        card.appendChild(choiceGrid);
 
         if (reviewSubmitted) {
           const isOk = reviewSelected === q.answer;
           const fb = createHtmlEl("div", "diagram-info-box");
           fb.appendChild(createHtmlEl("strong", "", isOk ? "答對了！本題克服進度推進。" : `答錯了，正確答案為 (${q.answer})，連續答對歸零。`));
           fb.appendChild(createHtmlEl("p", "", q.explanation || ""));
-          const nextBtn = createHtmlEl("button", "geo-layer-btn", reviewIdx + 1 < reviewQueue.length ? "下一題錯題" : "完成本次複習");
+          const nextBtn = createHtmlEl("button", "geo-layer-btn btn-3d", reviewIdx + 1 < reviewQueue.length ? "下一題錯題" : "完成本次複習");
           nextBtn.type = "button";
           nextBtn.dataset.active = "true";
           nextBtn.addEventListener("click", () => {
@@ -736,7 +1131,6 @@ export class GamificationService {
         return;
       }
 
-      // 錯題清單總覽
       const root = createHtmlEl("div", "mistake-notebook");
       const toolbar = createHtmlEl("div", "geo-toolbar");
       const titleBox = createHtmlEl("div", "geo-toolbar-title");
@@ -777,7 +1171,7 @@ export class GamificationService {
       });
 
       if (pendingCount > 0 && qMap.size > 0) {
-        const startBtn = createHtmlEl("button", "geo-layer-btn", "開始錯題重練");
+        const startBtn = createHtmlEl("button", "geo-layer-btn btn-3d", "開始錯題重練");
         startBtn.type = "button";
         startBtn.dataset.active = "true";
         startBtn.addEventListener("click", () => {
@@ -840,10 +1234,6 @@ export class GamificationService {
  * 2. RadarChartWidget：純 SVG 六角形社會科能力雷達圖
  * ========================================================================== */
 export class RadarChartWidget {
-  /**
-   * @param {HTMLElement} container
-   * @param {Object} [options]
-   */
   constructor(container, options = {}) {
     this.container = container;
     this.options = options;
@@ -881,7 +1271,6 @@ export class RadarChartWidget {
       };
     };
 
-    // 5 層同心六角格網
     [20, 40, 60, 80, 100].forEach((ring) => {
       const pts = scores.map((_, idx) => {
         const p = getPoint(idx, ring);
@@ -890,7 +1279,6 @@ export class RadarChartWidget {
       svg.appendChild(createSvgEl("polygon", { class: "radar-grid", points: pts }));
     });
 
-    // 放射軸線與標籤
     scores.forEach((dim, idx) => {
       const outer = getPoint(idx, 100);
       svg.appendChild(createSvgEl("line", { class: "radar-axis", x1: cx, y1: cy, x2: outer.x, y2: outer.y }));
@@ -907,7 +1295,6 @@ export class RadarChartWidget {
       svg.appendChild(lbl);
     });
 
-    // 能力數據多邊形
     const dataPts = scores.map((dim, idx) => {
       const p = getPoint(idx, dim.score);
       return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
@@ -921,7 +1308,6 @@ export class RadarChartWidget {
 
     wrap.appendChild(svg);
 
-    // 能力維度數值斑馬紋明細表
     const table = createHtmlEl("table", "zebra-table radar-table");
     const thead = createHtmlEl("thead");
     const hr = createHtmlEl("tr");
@@ -951,30 +1337,44 @@ export class RadarChartWidget {
 }
 
 /* ==========================================================================
- * 3. ChallengeRunner：四大遊戲化學習關卡執行器
- * 模式：geo_explorer | hist_detective | speed_combo | flashcard_memory
+ * 3. ChallengeRunner：七大高黏著度遊戲化關卡執行器
+ * 模式：quest_map | boss_battle | match_rush | geo_explorer | hist_detective | speed_combo | flashcard_memory
  * ========================================================================== */
 export class ChallengeRunner {
-  /**
-   * @param {HTMLElement} container
-   * @param {Object} [options]
-   */
   constructor(container, options = {}) {
     this.container = container;
     this.options = options;
     this.data = options.data || {};
-    this.mode = options.mode || "hub";
+    this.mode = this._normalizeMode(options.mode || "hub");
     this.stateManager = options.stateManager || null;
     this.gamification = options.gamification || new GamificationService(this.stateManager, options);
+    this.onNavigate = options.onNavigate || null;
     this._timerId = null;
     this._childWidgets = [];
-    this._session = null;
+    this._cleanupKeyFn = null;
+  }
+
+  _normalizeMode(raw) {
+    const s = String(raw || "hub").toLowerCase().replace(/-/g, "_");
+    const aliases = {
+      geo_expedition: "geo_explorer",
+      blitz: "speed_combo",
+      flashcards: "flashcard_memory",
+      boss: "boss_battle",
+      match: "match_rush",
+      map: "quest_map"
+    };
+    return aliases[s] || s;
   }
 
   _clearTimersAndChildren() {
     if (this._timerId !== null) {
       clearInterval(this._timerId);
       this._timerId = null;
+    }
+    if (typeof this._cleanupKeyFn === "function") {
+      this._cleanupKeyFn();
+      this._cleanupKeyFn = null;
     }
     this._childWidgets.forEach((w) => {
       if (w && typeof w.destroy === "function") w.destroy();
@@ -994,61 +1394,176 @@ export class ChallengeRunner {
     return [...geo, ...hist];
   }
 
+  /**
+   * 僅篩選不依賴題組文本與外部附圖之獨立單題（供魔王對決、山河快戰與搶答使用）
+   * @param {(q: Object) => boolean} [predicate]
+   * @returns {Array<Object>}
+   */
+  _getStandaloneSingleQuestions(predicate = null) {
+    return this._getAllQuestions().filter((q) => {
+      if (!q || q.type === "group" || q.groupId || q.passage || q.visual) return false;
+      return typeof predicate === "function" ? predicate(q) : true;
+    });
+  }
+
   render() {
     if (!this.container) return;
     this._clearTimersAndChildren();
     this.container.innerHTML = "";
 
-    const validModes = ["geo_explorer", "hist_detective", "speed_combo", "flashcard_memory"];
+    const validModes = [
+      "quest_map",
+      "boss_battle",
+      "match_rush",
+      "geo_explorer",
+      "hist_detective",
+      "speed_combo",
+      "flashcard_memory"
+    ];
     if (!validModes.includes(this.mode)) {
       this._renderHub();
       return;
     }
 
-    if (this.mode === "geo_explorer") this._startGeoExplorer();
+    if (this.mode === "quest_map") this._startQuestMap();
+    else if (this.mode === "boss_battle") this._startBossBattle();
+    else if (this.mode === "match_rush") this._startMatchRush();
+    else if (this.mode === "geo_explorer") this._startGeoExplorer();
     else if (this.mode === "hist_detective") this._startHistDetective();
     else if (this.mode === "speed_combo") this._startSpeedCombo();
     else if (this.mode === "flashcard_memory") this._startFlashcardMemory();
   }
 
+  _buildStarSvg(filled) {
+    const svg = createSvgEl("svg", {
+      class: "star-icon-svg",
+      viewBox: "0 0 24 24",
+      width: 24,
+      height: 24,
+      "aria-hidden": "true"
+    });
+    svg.appendChild(
+      createSvgEl("polygon", {
+        points: "12,2 15,8.5 22,9.3 17,14 18.2,21 12,17.5 5.8,21 7,14 2,9.3 9,8.5",
+        fill: filled ? "#DBA242" : "#D4D8DC",
+        stroke: filled ? "#9E6A12" : "#AEB6BF",
+        "stroke-width": 1.2,
+        class: filled ? "star-filled" : "star-empty"
+      })
+    );
+    return svg;
+  }
+
+  _buildCelebrationCard({ title, subtitle, stars = 3, xpText = "", onPrimary, primaryLabel = "再戰一回合" }) {
+    const modal = createHtmlEl("div", "celebration-modal");
+    const seal = createHtmlEl("div", "seal-stamp", stars >= 3 ? "制霸" : stars === 2 ? "妙解" : "神斷");
+    seal.dataset.rank = stars >= 3 ? "dominate" : stars === 2 ? "great" : "godly";
+    modal.appendChild(seal);
+
+    const starRow = createHtmlEl("div", "celebration-stars");
+    for (let i = 1; i <= 3; i += 1) {
+      starRow.appendChild(this._buildStarSvg(i <= stars));
+    }
+    modal.appendChild(starRow);
+    modal.appendChild(createHtmlEl("h3", "celebration-title", title));
+    modal.appendChild(createHtmlEl("p", "celebration-subtitle", subtitle));
+    if (xpText) {
+      modal.appendChild(createHtmlEl("span", "geo-info-tag", xpText));
+    }
+
+    const actions = createHtmlEl("div", "geo-layer-group");
+    const pBtn = createHtmlEl("button", "geo-layer-btn btn-3d", primaryLabel);
+    pBtn.type = "button";
+    pBtn.dataset.active = "true";
+    pBtn.addEventListener("click", onPrimary);
+    actions.appendChild(pBtn);
+
+    const backBtn = createHtmlEl("button", "geo-layer-btn", "返回競技大廳");
+    backBtn.type = "button";
+    backBtn.addEventListener("click", () => {
+      this.mode = "hub";
+      this.render();
+    });
+    actions.appendChild(backBtn);
+    modal.appendChild(actions);
+    return modal;
+  }
+
   _renderHub() {
     const root = createHtmlEl("div", "challenge-hub");
+
+    // 頂部：今日連勝火焰＋三大每日任務＋寶箱獎勵
+    const dailyMount = createHtmlEl("div", "daily-quest-mount");
+    this.gamification.renderDailyQuestPanel(dailyMount, {
+      onUpdate: () => {}
+    });
+    root.appendChild(dailyMount);
+
+    const st = this.gamification.getState();
+    const defeatedCount = Array.isArray(st.defeatedBosses) ? st.defeatedBosses.length : 0;
+    const bestMatch = st.matchBestTimeSec ? `個人最佳 ${st.matchBestTimeSec} 秒` : "尚未刷新紀錄";
+
     const modes = [
+      {
+        id: "quest_map",
+        title: "山河征途・時空闖關地圖",
+        tag: "Duolingo 蛇形路線 × PaGamO 領地征服",
+        desc: "55 個國七至國九地理與歷史單元化為互動山水關卡路徑，逐關奪星征服領地並挑戰魔王關。",
+        featured: true
+      },
+      {
+        id: "boss_battle",
+        title: "會考魔王對決（Boss Battle）",
+        tag: `雙倍 XP ・ 已擊敗 ${defeatedCount} / ${BOSS_ROSTER.length} 位關主`,
+        desc: "迎戰季風龍王、大航海霸主、近代條約考官與冷戰策士，累積 Combo 倍率施展必殺一擊！",
+        featured: true
+      },
+      {
+        id: "match_rush",
+        title: "配對消消樂（Match Rush）",
+        tag: `限時記憶競速 ・ ${bestMatch}`,
+        desc: "從 55 單元核心考點與條約動態出題，限時點擊配對發光消除，衝刺最短通關秒數！",
+        featured: true
+      },
+      {
+        id: "speed_combo",
+        title: "90秒限時連擊搶答",
+        tag: "四色選項卡 × 1-4 鍵盤極速反應",
+        desc: "優先抽取未作答與曾答錯題目，連續答對累積倍率，衝刺全站連擊最高紀錄。",
+        featured: false
+      },
       {
         id: "geo_explorer",
         title: "地理探險定位賽",
-        tag: "空間定位與地圖判讀",
-        desc: "根據台灣地形、氣候與產業線索，在互動 SVG 地圖上精準定位目標區域，考驗空間敏銳度。"
+        tag: "台灣與世界空間定位任務",
+        desc: "根據台灣地形、氣候與產業線索，在互動 SVG 地圖上精準點擊定位目標區域。",
+        featured: false
       },
       {
         id: "hist_detective",
         title: "歷史時空斷代偵探",
         tag: "史料推理與年代判定",
-        desc: "閱讀歷史文獻殘頁與條約線索，推斷所屬歷史時期與關鍵因果轉折，奪取三星榮譽。"
-      },
-      {
-        id: "speed_combo",
-        title: "限時連擊搶答賽",
-        tag: "90秒極速反應挑戰",
-        desc: "90秒限時社會科快問快答，連續答對累積連擊倍率，衝刺經驗值與連擊徽章。"
+        desc: "閱讀歷史文獻殘頁與條約線索，推斷所屬歷史時期與關鍵因果轉折。",
+        featured: false
       },
       {
         id: "flashcard_memory",
         title: "知識卡片翻轉記憶",
         tag: "間隔重複記憶訓練",
-        desc: "翻轉課綱核心概念卡，依熟練程度標記需再複習或已記熟，扎實建立考前記憶庫。"
+        desc: "翻轉課綱核心概念卡，依熟練程度標記需再複習或已記熟，扎實建立考前記憶庫。",
+        featured: false
       }
     ];
 
     const grid = createHtmlEl("div", "challenge-mode-grid");
     for (const m of modes) {
       const card = createHtmlEl("article", "challenge-mode-card");
+      card.dataset.featured = String(Boolean(m.featured));
       card.appendChild(createHtmlEl("span", "geo-info-tag", m.tag));
       card.appendChild(createHtmlEl("h4", "challenge-mode-title", m.title));
       card.appendChild(createHtmlEl("p", "challenge-mode-desc", m.desc));
-      const btn = createHtmlEl("button", "geo-layer-btn", "進入關卡挑戰");
+      const btn = createHtmlEl("button", "btn btn-primary btn-3d", "進入關卡挑戰");
       btn.type = "button";
-      btn.dataset.active = "true";
       btn.addEventListener("click", () => {
         this.mode = m.id;
         this.render();
@@ -1074,7 +1589,816 @@ export class ChallengeRunner {
     return bar;
   }
 
-  /* ---------- 模式一：地理探險定位賽 ---------- */
+  /* ---------- 新模式 A：山河征途 / 時空闖關地圖 ---------- */
+  _startQuestMap() {
+    let activeSubject = "geography";
+    let selectedUnitId = null;
+    let battleState = null; // 若啟動關卡戰則進入該單元 5 題奪星
+
+    const getUnits = () => {
+      const all = this._getAllLessons().filter((l) => l.subject === activeSubject);
+      if (all.length > 0) return all;
+      return [
+        { id: "G7-U1", subject: "geography", grade: 7, title: "位置與地圖判讀", summary: "經緯度、比例尺與時區換算" },
+        { id: "G7-U2", subject: "geography", grade: 7, title: "地形與海岸島嶼", summary: "五大地形與台灣海岸特徵" },
+        { id: "G7-U4", subject: "geography", grade: 7, title: "氣候與水文", summary: "季風降水與荒溪型河川" }
+      ];
+    };
+
+    const launchUnitBattle = (unit) => {
+      const unitSingles = this._getStandaloneSingleQuestions((q) => q.unitId === unit.id);
+      const gradeSingles = this._getStandaloneSingleQuestions(
+        (q) => q.subject === unit.subject && Number(q.grade) === Number(unit.grade) && q.unitId !== unit.id
+      );
+      const subjSingles = this._getStandaloneSingleQuestions(
+        (q) => q.subject === unit.subject && Number(q.grade) !== Number(unit.grade)
+      );
+
+      const pickedUnit = this.gamification.selectSmartQuestions(unitSingles, { count: 5, priorityMode: "smart" });
+      const needed = Math.max(0, 5 - pickedUnit.length);
+      const supplement = needed > 0
+        ? this.gamification.selectSmartQuestions([...gradeSingles, ...subjSingles], { count: needed, priorityMode: "smart" })
+        : [];
+      const picked = [...pickedUnit, ...supplement];
+      if (picked.length === 0) return;
+
+      battleState = {
+        unit,
+        questions: picked,
+        idx: 0,
+        correctCount: 0,
+        combo: 0,
+        selectedKey: null,
+        submitted: false
+      };
+      draw();
+    };
+
+    const draw = () => {
+      this._clearTimersAndChildren();
+      this.container.innerHTML = "";
+      const root = createHtmlEl("div", "challenge-stage-wrap");
+      root.appendChild(this._buildModeHeader("山河征途・時空闖關地圖"));
+
+      // 若正在進行單元奪星關卡
+      if (battleState) {
+        const bs = battleState;
+        if (bs.idx >= bs.questions.length) {
+          const acc = bs.correctCount / bs.questions.length;
+          const stars = acc >= 0.85 ? 3 : acc >= 0.6 ? 2 : acc >= 0.35 ? 1 : 0;
+          if (stars > 0) {
+            this.gamification.recordStageStars(bs.unit.id, stars);
+            this.gamification.grantBonusXP(stars * 35, `征服領地 ${bs.unit.id}`, { completedAny: true });
+          }
+          root.appendChild(
+            this._buildCelebrationCard({
+              title: stars > 0 ? `成功攻略「${bs.unit.title}」！` : `領地攻略尚未過關`,
+              subtitle: `本關答對 ${bs.correctCount} / ${bs.questions.length} 題，獲得 ${stars} 星領地評價`,
+              stars,
+              xpText: stars > 0 ? `領地獎勵 +${stars * 35} XP` : "再複習重點卡片後重新進攻！",
+              primaryLabel: "返回征途地圖",
+              onPrimary: () => {
+                battleState = null;
+                draw();
+              }
+            })
+          );
+          this.container.appendChild(root);
+          return;
+        }
+
+        const q = bs.questions[bs.idx];
+        const hud = createHtmlEl("div", "game-hud");
+        hud.appendChild(createHtmlEl("strong", "", `攻略領地：${bs.unit.id} ${bs.unit.title}（第 ${bs.idx + 1}/${bs.questions.length} 題）`));
+        const comboBadge = createHtmlEl("span", "game-combo-badge", `連擊 ${bs.combo}`);
+        comboBadge.dataset.comboPulse = String(bs.combo >= 2);
+        hud.appendChild(comboBadge);
+        root.appendChild(hud);
+
+        const stage = createHtmlEl("div", "game-stage");
+        stage.appendChild(createHtmlEl("h4", "game-question-stem", q.stem));
+
+        const handlePick = (chosenKey) => {
+          if (bs.submitted) return;
+          bs.selectedKey = chosenKey;
+          bs.submitted = true;
+          const isOk = chosenKey === q.answer;
+          if (isOk) {
+            bs.correctCount += 1;
+            bs.combo += 1;
+          } else {
+            bs.combo = 0;
+          }
+          this.gamification.awardAnswer({
+            isCorrect: isOk,
+            subject: q.subject,
+            grade: q.grade,
+            unitId: q.unitId,
+            questionId: q.id,
+            userChoice: chosenKey,
+            combo: bs.combo,
+            radarDimension: q.radarDimension,
+            reason: "山河征途關卡戰"
+          });
+          draw();
+        };
+
+        stage.appendChild(
+          createFourColorChoiceGrid(q.options || [], {
+            selectedKey: bs.selectedKey,
+            answerKey: q.answer,
+            submitted: bs.submitted,
+            onSelect: handlePick
+          })
+        );
+        if (!bs.submitted) {
+          this._cleanupKeyFn = attachDigitShortcuts(handlePick);
+        } else {
+          const fb = createHtmlEl("div", "diagram-info-box");
+          fb.appendChild(createHtmlEl("strong", "", bs.selectedKey === q.answer ? "進攻命中！" : `防禦失誤，正解為 (${q.answer})`));
+          fb.appendChild(createHtmlEl("p", "", q.explanation || ""));
+          const nextBtn = createHtmlEl("button", "geo-layer-btn btn-3d", bs.idx + 1 < bs.questions.length ? "前進下一題" : "結算領地星等");
+          nextBtn.type = "button";
+          nextBtn.dataset.active = "true";
+          nextBtn.addEventListener("click", () => {
+            bs.idx += 1;
+            bs.selectedKey = null;
+            bs.submitted = false;
+            draw();
+          });
+          fb.appendChild(nextBtn);
+          stage.appendChild(fb);
+        }
+        root.appendChild(stage);
+        this.container.appendChild(root);
+        return;
+      }
+
+      // 每日任務與連勝欄
+      const dailyMount = createHtmlEl("div", "daily-quest-mount");
+      this.gamification.renderDailyQuestPanel(dailyMount, { onUpdate: draw });
+      root.appendChild(dailyMount);
+
+      // 切換地理山河 / 歷史長卷
+      const switchBar = createHtmlEl("div", "geo-toolbar");
+      const tabs = createHtmlEl("div", "geo-layer-group");
+      [
+        { id: "geography", label: "地理山河征途" },
+        { id: "history", label: "歷史時空長卷" }
+      ].forEach((tab) => {
+        const b = createHtmlEl("button", "geo-layer-btn btn-3d", tab.label);
+        b.type = "button";
+        b.dataset.active = String(activeSubject === tab.id);
+        b.addEventListener("click", () => {
+          activeSubject = tab.id;
+          selectedUnitId = null;
+          draw();
+        });
+        tabs.appendChild(b);
+      });
+      switchBar.appendChild(tabs);
+
+      const units = getUnits();
+      const st = this.gamification.getState();
+      const stageStars = st.stageStars || {};
+      const conqueredTotal = units.filter((u) => (Number(stageStars[u.id]) || 0) > 0).length;
+      switchBar.appendChild(createHtmlEl("span", "geo-info-tag", `已征服領地：${conqueredTotal} / ${units.length} 關`));
+      root.appendChild(switchBar);
+
+      if (!selectedUnitId || !units.some((u) => u.id === selectedUnitId)) {
+        const firstUnconquered = units.find((u) => !(Number(stageStars[u.id]) || 0));
+        selectedUnitId = (firstUnconquered || units[0]).id;
+      }
+
+      // SVG 蛇形關卡地圖（每 6 關插一個會考魔王關）
+      const mapWrap = createHtmlEl("div", "quest-path-wrap");
+      mapWrap.dataset.subject = activeSubject;
+
+      const rowH = 104;
+      const svgW = 760;
+      const totalNodes = units.length;
+      const svgH = Math.max(360, totalNodes * rowH + 80);
+
+      const coords = units.map((u, idx) => {
+        const wave = Math.sin(idx * 0.95) * 195;
+        return {
+          unit: u,
+          idx,
+          x: svgW / 2 + wave,
+          y: 62 + idx * rowH,
+          isBossMilestone: (idx + 1) % 6 === 0 || idx === units.length - 1
+        };
+      });
+
+      const svg = createSvgEl("svg", {
+        class: "quest-path-svg",
+        viewBox: `0 0 ${svgW} ${svgH}`,
+        role: "img",
+        "aria-label": activeSubject === "geography" ? "地理山河闖關路徑圖" : "歷史時空闖關路徑圖"
+      });
+
+      // 背景山水層次剪影（純 SVG 裝飾）
+      svg.appendChild(
+        createSvgEl("path", {
+          class: "quest-bg-mountain",
+          fill: activeSubject === "geography" ? "#C8E0D4" : "#E6DEC8",
+          opacity: "0.55",
+          d: `M 0 ${svgH} L 0 ${svgH - 180} Q 180 ${svgH - 290} 360 ${svgH - 160} T 760 ${svgH - 220} L 760 ${svgH} Z`
+        })
+      );
+
+      // 蛇形連線路徑
+      for (let i = 0; i < coords.length - 1; i += 1) {
+        const a = coords[i];
+        const b = coords[i + 1];
+        const midY = (a.y + b.y) / 2;
+        const d = `M ${a.x} ${a.y} C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}`;
+        const aStars = Number(stageStars[a.unit.id]) || 0;
+        svg.appendChild(
+          createSvgEl("path", {
+            class: "quest-path-segment",
+            fill: "none",
+            stroke: aStars > 0 ? "#2D7D5E" : "#9EB4C4",
+            "stroke-width": aStars > 0 ? 7 : 5,
+            "stroke-dasharray": aStars > 0 ? "none" : "10 6",
+            d,
+            "data-conquered": String(aStars > 0)
+          })
+        );
+      }
+
+      // 繪製節點
+      const activeFrontier = units.find((u) => !(Number(stageStars[u.id]) || 0)) || units[0];
+      for (const node of coords) {
+        const stars = Number(stageStars[node.unit.id]) || 0;
+        let status = "available";
+        if (stars > 0) status = "conquered";
+        else if (node.unit.id === activeFrontier.id) status = "active";
+        else if (node.isBossMilestone) status = "boss";
+
+        const g = createSvgEl("g", {
+          class: "quest-node",
+          transform: `translate(${node.x}, ${node.y})`,
+          tabindex: "0",
+          role: "button",
+          "aria-label": `${node.unit.id} ${node.unit.title}，目前 ${stars} 星`,
+          "data-status": status,
+          "data-selected": String(node.unit.id === selectedUnitId)
+        });
+
+        g.appendChild(createSvgEl("circle", { cx: 0, cy: 0, r: 28, class: "quest-node-ring" }));
+
+        const numTxt = createSvgEl("text", { x: 0, y: 5, "text-anchor": "middle", class: "quest-node-code" });
+        numTxt.textContent = node.isBossMilestone ? "王" : String(node.idx + 1);
+        g.appendChild(numTxt);
+
+        // 節點標籤（放在左側或右側避免重疊）
+        const labelOnRight = node.x <= svgW / 2;
+        const lbl = createSvgEl("text", {
+          x: labelOnRight ? 38 : -38,
+          y: -2,
+          "text-anchor": labelOnRight ? "start" : "end",
+          class: "quest-node-label"
+        });
+        lbl.textContent = `${node.unit.id} ${node.unit.title.slice(0, 10)}`;
+        g.appendChild(lbl);
+
+        const starTxt = createSvgEl("text", {
+          x: labelOnRight ? 38 : -38,
+          y: 18,
+          "text-anchor": labelOnRight ? "start" : "end",
+          class: "quest-node-label"
+        });
+        starTxt.textContent = stars > 0 ? `已奪 ${stars} 星` : status === "active" ? "推薦進攻" : node.isBossMilestone ? "關卡魔王駐守" : "點擊挑戰";
+        g.appendChild(starTxt);
+
+        g.addEventListener("click", () => {
+          selectedUnitId = node.unit.id;
+          draw();
+        });
+        g.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectedUnitId = node.unit.id;
+            draw();
+          }
+        });
+        svg.appendChild(g);
+      }
+
+      mapWrap.appendChild(svg);
+
+      // 右側 / 下方關卡詳細進攻面板
+      const activeUnit = units.find((u) => u.id === selectedUnitId) || units[0];
+      const activeStars = Number(stageStars[activeUnit.id]) || 0;
+      const drawer = createHtmlEl("aside", "quest-stage-drawer");
+      drawer.appendChild(createHtmlEl("span", "geo-info-tag", `國${activeUnit.grade === 7 ? "七" : activeUnit.grade === 8 ? "八" : "九"} ・ ${activeUnit.id}`));
+      drawer.appendChild(createHtmlEl("h4", "geo-title", activeUnit.title));
+
+      const starRow = createHtmlEl("div", "celebration-stars");
+      for (let i = 1; i <= 3; i += 1) {
+        starRow.appendChild(this._buildStarSvg(i <= activeStars));
+      }
+      drawer.appendChild(starRow);
+      drawer.appendChild(createHtmlEl("p", "geo-info-summary", activeUnit.summary || "完成本單元 5 題領地挑戰即可奪星征服！"));
+
+      const actionCol = createHtmlEl("div", "geo-layer-group");
+      const attackBtn = createHtmlEl("button", "btn btn-primary btn-3d", activeStars > 0 ? "重戰本關刷滿三星" : "發起領地進攻（5題）");
+      attackBtn.type = "button";
+      attackBtn.addEventListener("click", () => launchUnitBattle(activeUnit));
+      actionCol.appendChild(attackBtn);
+
+      if (typeof this.onNavigate === "function") {
+        const learnBtn = createHtmlEl("button", "geo-layer-btn", "先閱讀重點高亮教材");
+        learnBtn.type = "button";
+        learnBtn.addEventListener("click", () => {
+          this.onNavigate(`#/learn/${activeUnit.subject}/${encodeURIComponent(activeUnit.id)}`);
+        });
+        actionCol.appendChild(learnBtn);
+      }
+      drawer.appendChild(actionCol);
+      mapWrap.appendChild(drawer);
+
+      root.appendChild(mapWrap);
+      this.container.appendChild(root);
+    };
+
+    draw();
+  }
+
+  /* ---------- 新模式 B：會考魔王對決（Boss Battle） ---------- */
+  _createBossEmblemSvg(emblem) {
+    const svg = createSvgEl("svg", {
+      class: "boss-emblem-svg",
+      viewBox: "0 0 120 120",
+      width: 120,
+      height: 120,
+      "aria-hidden": "true"
+    });
+    svg.appendChild(createSvgEl("circle", { cx: 60, cy: 60, r: 54, fill: "#1E3A5F", stroke: "#DBA242", "stroke-width": 3, class: "boss-halo-ring" }));
+    svg.appendChild(createSvgEl("circle", { cx: 60, cy: 60, r: 44, fill: "#3A1C22", stroke: "#FDEAA8", "stroke-width": 1.5, class: "boss-core-disc" }));
+    if (emblem === "dragon") {
+      svg.appendChild(createSvgEl("path", { fill: "#DBA242", class: "boss-glyph", d: "M 32 75 Q 40 42 60 36 Q 82 42 88 75 L 72 68 L 60 84 L 48 68 Z" }));
+      svg.appendChild(createSvgEl("circle", { cx: 50, cy: 56, r: 4, fill: "#B83B3B", class: "boss-eye" }));
+      svg.appendChild(createSvgEl("circle", { cx: 70, cy: 56, r: 4, fill: "#B83B3B", class: "boss-eye" }));
+    } else if (emblem === "ship") {
+      svg.appendChild(createSvgEl("path", { fill: "#DBA242", stroke: "#FDEAA8", "stroke-width": 2, class: "boss-glyph", d: "M 60 24 L 60 72 M 60 28 L 86 58 L 60 58 Z M 30 74 L 90 74 L 78 90 L 42 90 Z" }));
+    } else if (emblem === "seal") {
+      svg.appendChild(createSvgEl("rect", { x: 36, y: 36, width: 48, height: 48, rx: 6, fill: "#B83B3B", stroke: "#FDEAA8", "stroke-width": 2, class: "boss-glyph" }));
+      svg.appendChild(createSvgEl("path", { stroke: "#FCFBF8", "stroke-width": 3.5, fill: "none", class: "boss-eye", d: "M 46 50 L 74 50 M 60 44 L 60 76 M 46 66 L 74 66" }));
+    } else {
+      svg.appendChild(createSvgEl("circle", { cx: 60, cy: 60, r: 24, fill: "#2F4F6F", stroke: "#FDEAA8", "stroke-width": 2.5, class: "boss-glyph" }));
+      svg.appendChild(createSvgEl("path", { stroke: "#DBA242", "stroke-width": 2.5, fill: "none", class: "boss-eye", d: "M 36 60 L 84 60 M 60 36 L 60 84" }));
+    }
+    return svg;
+  }
+
+  _startBossBattle() {
+    let selectedBoss = null;
+    let bossHp = 100;
+    let playerHearts = 3;
+    let combo = 0;
+    let maxCombo = 0;
+    let qPool = [];
+    let qIdx = 0;
+    let selectedKey = null;
+    let submitted = false;
+    let lastHitSeal = "";
+    let lastDamage = 0;
+
+    const startFight = (boss) => {
+      selectedBoss = boss;
+      bossHp = boss.hp;
+      playerHearts = 3;
+      combo = 0;
+      maxCombo = 0;
+      qIdx = 0;
+      selectedKey = null;
+      submitted = false;
+      lastHitSeal = "";
+      lastDamage = 0;
+
+      const all = this._getStandaloneSingleQuestions((q) => {
+        if (boss.subject !== "all" && q.subject !== boss.subject) return false;
+        const unitMatch = boss.unitPrefixes.some((p) => String(q.unitId || "").startsWith(p));
+        const gradeMatch = boss.grades.includes(Number(q.grade));
+        return unitMatch || gradeMatch;
+      });
+      const fallbackAll = this._getStandaloneSingleQuestions();
+      qPool = this.gamification.selectSmartQuestions(all.length > 0 ? all : fallbackAll, {
+        count: 14,
+        priorityMode: "smart"
+      });
+      draw();
+    };
+
+    const draw = () => {
+      this._clearTimersAndChildren();
+      this.container.innerHTML = "";
+      const root = createHtmlEl("div", "challenge-stage-wrap");
+      root.appendChild(this._buildModeHeader("會考魔王對決（Boss Battle）"));
+
+      // 關主挑選畫面
+      if (!selectedBoss) {
+        const st = this.gamification.getState();
+        const defeated = new Set(st.defeatedBosses || []);
+        const grid = createHtmlEl("div", "challenge-mode-grid");
+        for (const boss of BOSS_ROSTER) {
+          const isDefeated = defeated.has(boss.id);
+          const card = createHtmlEl("article", "boss-select-card challenge-mode-card");
+          card.dataset.featured = "true";
+          card.dataset.defeated = String(isDefeated);
+          card.appendChild(this._createBossEmblemSvg(boss.emblem));
+          card.appendChild(createHtmlEl("span", "geo-info-tag", isDefeated ? "已制霸關主" : boss.title));
+          card.appendChild(createHtmlEl("h4", "challenge-mode-title", boss.name));
+          card.appendChild(createHtmlEl("p", "challenge-mode-desc", `${boss.domainLabel} — ${boss.taunt}`));
+          const btn = createHtmlEl("button", "btn btn-primary btn-3d", isDefeated ? "再次討伐關主" : "迎戰此魔王（雙倍 XP）");
+          btn.type = "button";
+          btn.addEventListener("click", () => startFight(boss));
+          card.appendChild(btn);
+          grid.appendChild(card);
+        }
+        root.appendChild(grid);
+        this.container.appendChild(root);
+        return;
+      }
+
+      // 結算畫面（勝利或敗北）
+      if (bossHp <= 0 || playerHearts <= 0 || qIdx >= qPool.length) {
+        const won = bossHp <= 0 || (playerHearts > 0 && qIdx >= qPool.length && bossHp <= 40);
+        const stars = !won ? 0 : playerHearts === 3 ? 3 : playerHearts === 2 ? 2 : 1;
+        if (won) {
+          this.gamification.recordBossVictory(selectedBoss.id);
+          this.gamification.grantBonusXP(160, `擊敗魔王：${selectedBoss.name}`, {
+            combo: maxCombo,
+            completedAny: true
+          });
+        }
+        root.appendChild(
+          this._buildCelebrationCard({
+            title: won ? `擊敗「${selectedBoss.name}」大獲全勝！` : `護心玉耗盡，遭「${selectedBoss.name}」擊退`,
+            subtitle: won
+              ? `${selectedBoss.defeatQuote}（最高連擊 ${maxCombo}，剩餘護心玉 ${playerHearts}/3）`
+              : "建議先複習錯題本或單元重點後捲土重來！",
+            stars,
+            xpText: won ? "雙倍魔王懸賞 +160 XP！" : "繼續累積實力再戰！",
+            primaryLabel: "挑戰其他魔王",
+            onPrimary: () => {
+              selectedBoss = null;
+              draw();
+            }
+          })
+        );
+        this.container.appendChild(root);
+        return;
+      }
+
+      const q = qPool[qIdx];
+      const arena = createHtmlEl("div", "boss-arena");
+
+      // 雙方血條與印章狀態列（左欄 140px 魔王徽記，右欄 1fr 血條與護心玉）
+      const statusCard = createHtmlEl("section", "boss-card");
+      statusCard.appendChild(this._createBossEmblemSvg(selectedBoss.emblem));
+
+      const bossRight = createHtmlEl("div", "boss-right-col");
+      const bossMeta = createHtmlEl("div", "boss-meta");
+      bossMeta.appendChild(createHtmlEl("span", "geo-info-tag", selectedBoss.title));
+      bossMeta.appendChild(createHtmlEl("h4", "", `${selectedBoss.name}（HP ${Math.max(0, bossHp)} / 100）`));
+      const hpProg = createHtmlEl("progress", "boss-hp-bar");
+      hpProg.max = 100;
+      hpProg.value = Math.max(0, bossHp);
+      bossMeta.appendChild(hpProg);
+      bossMeta.appendChild(createHtmlEl("p", "", selectedBoss.taunt));
+      bossRight.appendChild(bossMeta);
+
+      if (lastHitSeal) {
+        const sealEl = createHtmlEl("div", "seal-stamp", lastHitSeal);
+        sealEl.dataset.rank = combo >= 4 ? "dominate" : combo >= 2 ? "great" : "godly";
+        bossRight.appendChild(sealEl);
+      }
+
+      // 玩家護心玉與連擊倍率
+      const playerHud = createHtmlEl("div", "game-hud");
+      const heartsBar = createHtmlEl("div", "player-hearts-bar");
+      heartsBar.appendChild(createHtmlEl("span", "", "護心玉："));
+      for (let h = 1; h <= 3; h += 1) {
+        const jade = createSvgEl("svg", {
+          class: "heart-jade",
+          viewBox: "0 0 24 24",
+          width: 22,
+          height: 22,
+          "data-lost": String(h > playerHearts),
+          "aria-hidden": "true"
+        });
+        jade.appendChild(createSvgEl("polygon", { points: "12,2 21,9 17,21 7,21 3,9", fill: "currentColor", class: "jade-fill" }));
+        heartsBar.appendChild(jade);
+      }
+      playerHud.appendChild(heartsBar);
+
+      const multLabel = combo >= 4 ? "x3.0 必殺" : combo >= 2 ? "x2.0 強擊" : combo >= 1 ? "x1.5" : "x1.0";
+      const multSeal = createHtmlEl("span", "combo-multiplier-seal game-combo-badge", `連擊 ${combo}（${multLabel}）`);
+      multSeal.dataset.comboPulse = String(combo >= 2);
+      playerHud.appendChild(multSeal);
+      bossRight.appendChild(playerHud);
+
+      statusCard.appendChild(bossRight);
+      arena.appendChild(statusCard);
+
+      // 題目作答區（四色選項卡＋1-4快捷鍵）
+      const qStage = createHtmlEl("div", "game-stage");
+      qStage.appendChild(createHtmlEl("span", "geo-info-tag", `${q.unitId} ${q.unitName || ""}`));
+      qStage.appendChild(createHtmlEl("h4", "game-question-stem", q.stem));
+
+      const handleAnswer = (chosenKey) => {
+        if (submitted) return;
+        selectedKey = chosenKey;
+        submitted = true;
+        const isOk = chosenKey === q.answer;
+        if (isOk) {
+          combo += 1;
+          maxCombo = Math.max(maxCombo, combo);
+          const mult = combo >= 4 ? 3 : combo >= 2 ? 2 : combo >= 1 ? 1.5 : 1;
+          lastDamage = Math.round(18 * mult);
+          bossHp = Math.max(0, bossHp - lastDamage);
+          lastHitSeal = combo >= 4 ? "制霸" : combo >= 2 ? "妙解" : "神斷";
+        } else {
+          combo = 0;
+          playerHearts = Math.max(0, playerHearts - 1);
+          lastDamage = 0;
+          lastHitSeal = "";
+        }
+        this.gamification.awardAnswer({
+          isCorrect: isOk,
+          subject: q.subject,
+          grade: q.grade,
+          unitId: q.unitId,
+          questionId: q.id,
+          userChoice: chosenKey,
+          combo,
+          radarDimension: q.radarDimension,
+          reason: "魔王對決作答"
+        });
+        draw();
+      };
+
+      qStage.appendChild(
+        createFourColorChoiceGrid(q.options || [], {
+          selectedKey,
+          answerKey: q.answer,
+          submitted,
+          onSelect: handleAnswer
+        })
+      );
+      if (!submitted) {
+        this._cleanupKeyFn = attachDigitShortcuts(handleAnswer);
+      } else {
+        const isOk = selectedKey === q.answer;
+        const fb = createHtmlEl("div", "diagram-info-box");
+        fb.appendChild(
+          createHtmlEl(
+            "strong",
+            "",
+            isOk
+              ? `發動「${lastHitSeal}」攻擊，對魔王造成 ${lastDamage} 點傷害！`
+              : `遭受魔王反擊損失 1 顆護心玉！正確答案為 (${q.answer})。`
+          )
+        );
+        fb.appendChild(createHtmlEl("p", "", q.explanation || ""));
+        const nextBtn = createHtmlEl("button", "geo-layer-btn btn-3d", bossHp <= 0 || playerHearts <= 0 ? "查看對決結算" : "繼續下一回合");
+        nextBtn.type = "button";
+        nextBtn.dataset.active = "true";
+        nextBtn.addEventListener("click", () => {
+          qIdx += 1;
+          selectedKey = null;
+          submitted = false;
+          draw();
+        });
+        fb.appendChild(nextBtn);
+        qStage.appendChild(fb);
+      }
+
+      arena.appendChild(qStage);
+      root.appendChild(arena);
+      this.container.appendChild(root);
+    };
+
+    draw();
+  }
+
+  /* ---------- 新模式 C：配對消消樂（Match Rush） ---------- */
+  _startMatchRush() {
+    let subjFilter = "all";
+    let phase = "setup"; // "setup" | "playing" | "done"
+    let tiles = [];
+    let selectedTileId = null;
+    let matchedPairCount = 0;
+    let totalPairs = 6;
+    let elapsedDeci = 0; // 0.1 秒單位
+    let penaltySec = 0;
+    let combo = 0;
+    let wrongTileIds = new Set();
+
+    const shuffle = (arr) => {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+
+    const buildPairs = () => {
+      const lessons = this._getAllLessons().filter((l) => subjFilter === "all" || l.subject === subjFilter);
+      const rawPairs = [];
+      const seenFronts = new Set();
+      for (const ls of shuffle(lessons)) {
+        if (!Array.isArray(ls.flashcards)) continue;
+        for (const fc of ls.flashcards) {
+          const term = String(fc.front || "").trim();
+          const descRaw = String(fc.back || "").trim();
+          if (!term || !descRaw || seenFronts.has(term)) continue;
+          seenFronts.add(term);
+          const shortDesc = descRaw.length > 42 ? `${descRaw.slice(0, 42)}...` : descRaw;
+          rawPairs.push({
+            pairId: `${ls.id}-${fc.id || rawPairs.length}`,
+            term,
+            desc: shortDesc,
+            tag: ls.subject === "history" ? "歷史" : "地理"
+          });
+        }
+      }
+      const picked = rawPairs.slice(0, 6);
+      if (picked.length < 4) {
+        return [
+          { pairId: "m1", term: "北回歸線（23.5°N）", desc: "橫越嘉義水上與花蓮瑞穗、豐濱", tag: "地理" },
+          { pairId: "m2", term: "贌社制度", desc: "荷蘭時期發包原住民部落鹿皮貿易權", tag: "歷史" },
+          { pairId: "m3", term: "地中海型氣候", desc: "夏乾冬雨，冬季受西風帶來降水", tag: "地理" },
+          { pairId: "m4", term: "1895《馬關條約》", desc: "甲午戰敗割讓台灣澎湖予日本並允許設廠", tag: "歷史" },
+          { pairId: "m5", term: "秦嶺－淮河界線", desc: "1月均溫0°C與年雨量約750mm南稻北麥界線", tag: "地理" },
+          { pairId: "m6", term: "台灣議會設置請願運動", desc: "1920年代林獻堂蔣渭水發起非武裝自治運動", tag: "歷史" }
+        ];
+      }
+      return picked;
+    };
+
+    const startGame = () => {
+      const pairs = buildPairs();
+      totalPairs = pairs.length;
+      const list = [];
+      pairs.forEach((p) => {
+        list.push({ uid: `${p.pairId}-term`, pairId: p.pairId, side: "概念", text: p.term, tag: p.tag, matched: false });
+        list.push({ uid: `${p.pairId}-desc`, pairId: p.pairId, side: "特徵", text: p.desc, tag: p.tag, matched: false });
+      });
+      tiles = shuffle(list);
+      selectedTileId = null;
+      matchedPairCount = 0;
+      elapsedDeci = 0;
+      penaltySec = 0;
+      combo = 0;
+      wrongTileIds.clear();
+      phase = "playing";
+      draw();
+
+      this._timerId = setInterval(() => {
+        elapsedDeci += 1;
+        const timerPill = this.container.querySelector(".match-timer-pill");
+        if (timerPill) {
+          const totalSec = (elapsedDeci / 10 + penaltySec).toFixed(1);
+          timerPill.textContent = `計時 ${totalSec} 秒（罰時 +${penaltySec.toFixed(1)} 秒）`;
+        }
+      }, 100);
+    };
+
+    const draw = () => {
+      if (phase !== "playing") {
+        this._clearTimersAndChildren();
+      }
+      this.container.innerHTML = "";
+      const root = createHtmlEl("div", "challenge-stage-wrap");
+      root.appendChild(this._buildModeHeader("配對消消樂（Match Rush）"));
+
+      if (phase === "setup") {
+        const best = this.gamification.getState().matchBestTimeSec;
+        const card = createHtmlEl("div", "game-stage");
+        card.appendChild(createHtmlEl("h4", "", "選擇配對題庫範圍（點擊兩張對應概念與特徵極速消除）"));
+        card.appendChild(
+          createHtmlEl(
+            "p",
+            "geo-info-detail",
+            best ? `個人最佳通關紀錄：${best} 秒` : "尚未寫下紀錄，完成 6 組配對即可寫入個人最佳秒數！"
+          )
+        );
+        const row = createHtmlEl("div", "geo-layer-group");
+        [
+          { id: "all", label: "社會全科（地理＋歷史）" },
+          { id: "geography", label: "地理核心考點" },
+          { id: "history", label: "歷史條約與脈絡" }
+        ].forEach((s) => {
+          const b = createHtmlEl("button", "geo-layer-btn", s.label);
+          b.type = "button";
+          b.dataset.active = String(subjFilter === s.id);
+          b.addEventListener("click", () => {
+            subjFilter = s.id;
+            draw();
+          });
+          row.appendChild(b);
+        });
+        card.appendChild(row);
+        const startBtn = createHtmlEl("button", "btn btn-primary btn-3d", "開始計時配對消消樂");
+        startBtn.type = "button";
+        startBtn.addEventListener("click", startGame);
+        card.appendChild(startBtn);
+        root.appendChild(card);
+        this.container.appendChild(root);
+        return;
+      }
+
+      if (phase === "done") {
+        const finalSec = Number((elapsedDeci / 10 + penaltySec).toFixed(1));
+        const isRecord = this.gamification.recordMatchBestTime(finalSec);
+        const stars = finalSec <= 25 ? 3 : finalSec <= 45 ? 2 : 1;
+        this.gamification.grantBonusXP(80, "完成配對消消樂", { completedAny: true });
+
+        root.appendChild(
+          this._buildCelebrationCard({
+            title: isRecord ? `刷新個人最佳紀錄：${finalSec} 秒！` : `配對全清完成：${finalSec} 秒`,
+            subtitle: `成功消除 ${totalPairs} 組核心考點（含錯誤罰時 +${penaltySec.toFixed(1)} 秒）`,
+            stars,
+            xpText: "獲得 +80 XP 記憶獎勵！",
+            primaryLabel: "再玩一局挑戰更快秒數",
+            onPrimary: startGame
+          })
+        );
+        this.container.appendChild(root);
+        return;
+      }
+
+      // 遊玩進行中
+      const hud = createHtmlEl("div", "game-hud");
+      const totalSecStr = (elapsedDeci / 10 + penaltySec).toFixed(1);
+      hud.appendChild(createHtmlEl("span", "match-timer-pill", `計時 ${totalSecStr} 秒（罰時 +${penaltySec.toFixed(1)} 秒）`));
+      hud.appendChild(createHtmlEl("span", "", `已消除：${matchedPairCount} / ${totalPairs} 組`));
+      const comboBadge = createHtmlEl("span", "game-combo-badge", `連消 ${combo}`);
+      comboBadge.dataset.comboPulse = String(combo >= 2);
+      hud.appendChild(comboBadge);
+      root.appendChild(hud);
+
+      const grid = createHtmlEl("div", "match-grid");
+      for (const tile of tiles) {
+        let state = "idle";
+        if (tile.matched) state = "matched";
+        else if (wrongTileIds.has(tile.uid)) state = "wrong";
+        else if (selectedTileId === tile.uid) state = "selected";
+
+        const btn = createHtmlEl("button", "match-tile btn-3d");
+        btn.type = "button";
+        btn.dataset.state = state;
+        btn.disabled = tile.matched;
+        btn.appendChild(createHtmlEl("span", "match-tile-tag", `${tile.tag}・${tile.side}`));
+        btn.appendChild(createHtmlEl("span", "match-tile-text", tile.text));
+
+        btn.addEventListener("click", () => {
+          if (tile.matched) return;
+          wrongTileIds.clear();
+          if (!selectedTileId) {
+            selectedTileId = tile.uid;
+            draw();
+            return;
+          }
+          if (selectedTileId === tile.uid) {
+            selectedTileId = null;
+            draw();
+            return;
+          }
+          const firstTile = tiles.find((t) => t.uid === selectedTileId);
+          selectedTileId = null;
+          if (firstTile && firstTile.pairId === tile.pairId && firstTile.side !== tile.side) {
+            firstTile.matched = true;
+            tile.matched = true;
+            matchedPairCount += 1;
+            combo += 1;
+            if (matchedPairCount >= totalPairs) {
+              this._clearTimersAndChildren();
+              phase = "done";
+            }
+          } else {
+            combo = 0;
+            penaltySec += 1.5;
+            if (firstTile) wrongTileIds.add(firstTile.uid);
+            wrongTileIds.add(tile.uid);
+          }
+          draw();
+        });
+        grid.appendChild(btn);
+      }
+      root.appendChild(grid);
+      this.container.appendChild(root);
+    };
+
+    draw();
+  }
+
+  /* ---------- 模式四：地理探險定位賽 ---------- */
   _startGeoExplorer() {
     const tasks = [...BUILTIN_GEO_EXPLORER_MISSION.tasks];
     let idx = 0;
@@ -1098,15 +2422,16 @@ export class ChallengeRunner {
         if (stars > 0) {
           this.gamification.grantBonusXP(bonusXp, "完成地理探險定位賽", { geoStars: stars, completedAny: true });
         }
-        const summary = createHtmlEl("div", "game-stage");
-        summary.appendChild(createHtmlEl("h4", "", passed ? `探險任務完成！獲得 ${stars} 星評價` : "體力耗盡，探險暫停"));
-        summary.appendChild(createHtmlEl("p", "", `答對關卡：${score} / ${tasks.length} ｜ 剩餘體力：${hearts} ｜ 獲得獎勵：+${bonusXp} XP`));
-        const retryBtn = createHtmlEl("button", "geo-layer-btn", "再次挑戰");
-        retryBtn.type = "button";
-        retryBtn.dataset.active = "true";
-        retryBtn.addEventListener("click", () => this._startGeoExplorer());
-        summary.appendChild(retryBtn);
-        root.appendChild(summary);
+        root.appendChild(
+          this._buildCelebrationCard({
+            title: passed ? `探險任務完成！獲得 ${stars} 星評價` : "體力耗盡，探險暫停",
+            subtitle: `答對關卡：${score} / ${tasks.length} ｜ 剩餘體力：${hearts} / 3`,
+            stars,
+            xpText: stars > 0 ? `獲得探險獎勵 +${bonusXp} XP` : "再試一次奪取三星！",
+            primaryLabel: "再次挑戰地理探險",
+            onPrimary: () => this._startGeoExplorer()
+          })
+        );
         this.container.appendChild(root);
         return;
       }
@@ -1114,7 +2439,7 @@ export class ChallengeRunner {
       const task = tasks[idx];
       const hud = createHtmlEl("div", "game-hud");
       hud.appendChild(createHtmlEl("span", "", `第 ${idx + 1} / ${tasks.length} 關`));
-      hud.appendChild(createHtmlEl("span", "game-hearts", `剩餘體力：${hearts} / 3`));
+      hud.appendChild(createHtmlEl("span", "game-hearts", `護心玉：${hearts} / 3`));
       const comboBadge = createHtmlEl("span", "game-combo-badge", `連擊 ${combo}`);
       comboBadge.dataset.comboPulse = String(combo >= 2);
       hud.appendChild(comboBadge);
@@ -1153,7 +2478,7 @@ export class ChallengeRunner {
           });
           feedbackMsg = `定位正確！${task.explanation}`;
           const nextRow = createHtmlEl("div", "game-next-row");
-          const nextBtn = createHtmlEl("button", "geo-layer-btn", idx + 1 < tasks.length ? "前往下一站" : "檢視探險結算");
+          const nextBtn = createHtmlEl("button", "geo-layer-btn btn-3d", idx + 1 < tasks.length ? "前往下一站" : "檢視探險結算");
           nextBtn.type = "button";
           nextBtn.dataset.active = "true";
           nextBtn.addEventListener("click", () => {
@@ -1171,7 +2496,7 @@ export class ChallengeRunner {
           explorer.setItemState(selectedId, "wrong");
           feedbackMsg = `位置不符！提示：${task.hint}`;
           promptBox.querySelector(".geo-info-detail").textContent = feedbackMsg;
-          hud.querySelector(".game-hearts").textContent = `剩餘體力：${hearts} / 3`;
+          hud.querySelector(".game-hearts").textContent = `護心玉：${hearts} / 3`;
           if (hearts <= 0) {
             finished = true;
             draw();
@@ -1186,7 +2511,7 @@ export class ChallengeRunner {
     draw();
   }
 
-  /* ---------- 模式二：歷史時空斷代偵探 ---------- */
+  /* ---------- 模式五：歷史時空斷代偵探（升級四色選項卡） ---------- */
   _startHistDetective() {
     const cases = [...BUILTIN_HIST_DETECTIVE_CASES];
     let idx = 0;
@@ -1208,15 +2533,16 @@ export class ChallengeRunner {
         if (stars > 0) {
           this.gamification.grantBonusXP(bonusXp, "完成歷史時空斷代偵探", { histStars: stars, completedAny: true });
         }
-        const summary = createHtmlEl("div", "game-stage");
-        summary.appendChild(createHtmlEl("h4", "", `斷代偵探結案！獲得 ${stars} 星評價`));
-        summary.appendChild(createHtmlEl("p", "", `成功破案：${correctCount} / ${cases.length} 件史料 ｜ 獲得獎勵：+${bonusXp} XP`));
-        const retryBtn = createHtmlEl("button", "geo-layer-btn", "重新挑戰偵探案件");
-        retryBtn.type = "button";
-        retryBtn.dataset.active = "true";
-        retryBtn.addEventListener("click", () => this._startHistDetective());
-        summary.appendChild(retryBtn);
-        root.appendChild(summary);
+        root.appendChild(
+          this._buildCelebrationCard({
+            title: `斷代偵探結案！獲得 ${stars} 星評價`,
+            subtitle: `成功破案：${correctCount} / ${cases.length} 件史料`,
+            stars,
+            xpText: stars > 0 ? `獲得破案獎勵 +${bonusXp} XP` : "再挑戰一次！",
+            primaryLabel: "重新挑戰偵探案件",
+            onPrimary: () => this._startHistDetective()
+          })
+        );
         this.container.appendChild(root);
         return;
       }
@@ -1248,49 +2574,46 @@ export class ChallengeRunner {
       stage.appendChild(srcBox);
 
       stage.appendChild(createHtmlEl("h5", "game-question-stem", item.question));
-      const optList = createHtmlEl("div", "game-options-list");
-      item.options.forEach((opt) => {
-        const btn = createHtmlEl("button", "game-option-btn", `(${opt.key}) ${opt.text}`);
-        btn.type = "button";
-        if (submitted) {
-          if (opt.key === item.answer) btn.dataset.judge = "correct";
-          else if (opt.key === selectedKey) btn.dataset.judge = "wrong";
+      const handlePick = (chosenKey) => {
+        if (submitted) return;
+        selectedKey = chosenKey;
+        submitted = true;
+        const isOk = chosenKey === item.answer;
+        if (isOk) {
+          correctCount += 1;
+          combo += 1;
         } else {
-          btn.dataset.selected = String(selectedKey === opt.key);
+          combo = 0;
         }
-        btn.disabled = submitted;
-        btn.addEventListener("click", () => {
-          if (submitted) return;
-          selectedKey = opt.key;
-          submitted = true;
-          const isOk = opt.key === item.answer;
-          if (isOk) {
-            correctCount += 1;
-            combo += 1;
-          } else {
-            combo = 0;
-          }
-          this.gamification.awardAnswer({
-            isCorrect: isOk,
-            subject: "history",
-            grade: idx < 3 ? 7 : 9,
-            unitId: idx === 0 ? "H-7A-02" : idx === 1 ? "H-7B-01" : idx === 2 ? "H-7B-03" : "H-9B-01",
-            combo,
-            radarDimension: idx === 3 ? "world_hist" : "tw_hist",
-            reason: "歷史斷代偵探作答"
-          });
-          draw();
+        this.gamification.awardAnswer({
+          isCorrect: isOk,
+          subject: "history",
+          grade: idx < 3 ? 7 : 9,
+          unitId: idx === 0 ? "H-7A-02" : idx === 1 ? "H-7B-01" : idx === 2 ? "H-7B-03" : "H-9B-01",
+          combo,
+          radarDimension: idx === 3 ? "world_hist" : "tw_hist",
+          reason: "歷史斷代偵探作答"
         });
-        optList.appendChild(btn);
-      });
-      stage.appendChild(optList);
+        draw();
+      };
 
-      if (submitted) {
+      stage.appendChild(
+        createFourColorChoiceGrid(item.options || [], {
+          selectedKey,
+          answerKey: item.answer,
+          submitted,
+          onSelect: handlePick
+        })
+      );
+
+      if (!submitted) {
+        this._cleanupKeyFn = attachDigitShortcuts(handlePick);
+      } else {
         const isOk = selectedKey === item.answer;
         const fb = createHtmlEl("div", "diagram-info-box");
         fb.appendChild(createHtmlEl("strong", "", isOk ? "斷代正確！" : `判斷有誤，正確選項為 (${item.answer})。`));
         fb.appendChild(createHtmlEl("p", "", item.explanation));
-        const nextBtn = createHtmlEl("button", "geo-layer-btn", idx + 1 < cases.length ? "偵辦下一件史料" : "檢視結案報告");
+        const nextBtn = createHtmlEl("button", "geo-layer-btn btn-3d", idx + 1 < cases.length ? "偵辦下一件史料" : "檢視結案報告");
         nextBtn.type = "button";
         nextBtn.dataset.active = "true";
         nextBtn.addEventListener("click", () => {
@@ -1311,11 +2634,11 @@ export class ChallengeRunner {
     draw();
   }
 
-  /* ---------- 模式三：限時連擊搶答 ---------- */
+  /* ---------- 模式六：限時連擊搶答（升級四色選項卡＋1-4快捷鍵） ---------- */
   _startSpeedCombo() {
     let subjectFilter = "all";
     let gradeFilter = "all";
-    let phase = "setup"; // "setup" | "running" | "result"
+    let phase = "setup";
     let pool = [];
     let qIdx = 0;
     let timeLeft = 90;
@@ -1324,15 +2647,16 @@ export class ChallengeRunner {
     let correctCount = 0;
     let totalAnswered = 0;
     let earnedSessionXp = 0;
-    let sessionSeenIds = new Set();
+    let lastFeedback = null;
+    const sessionSeenIds = new Set();
 
     const getEligiblePool = () => {
-      const all = this._getAllQuestions().filter((q) => {
+      const all = this._getStandaloneSingleQuestions((q) => {
         if (subjectFilter !== "all" && q.subject !== subjectFilter) return false;
         if (gradeFilter !== "all" && Number(q.grade) !== Number(gradeFilter)) return false;
-        return q.type === "single" || !q.passage;
+        return true;
       });
-      return all.length > 0 ? all : this._getAllQuestions();
+      return all.length > 0 ? all : this._getStandaloneSingleQuestions();
     };
 
     const startRound = () => {
@@ -1349,6 +2673,7 @@ export class ChallengeRunner {
       correctCount = 0;
       totalAnswered = 0;
       earnedSessionXp = 0;
+      lastFeedback = null;
       phase = "running";
       draw();
 
@@ -1369,6 +2694,9 @@ export class ChallengeRunner {
     const draw = () => {
       if (phase !== "running") {
         this._clearTimersAndChildren();
+      } else if (typeof this._cleanupKeyFn === "function") {
+        this._cleanupKeyFn();
+        this._cleanupKeyFn = null;
       }
       this.container.innerHTML = "";
       const root = createHtmlEl("div", "challenge-stage-wrap");
@@ -1378,7 +2706,7 @@ export class ChallengeRunner {
         const eligible = getEligiblePool();
         const cov = this.gamification.getPoolCoverageStats(eligible);
         const card = createHtmlEl("div", "game-stage");
-        card.appendChild(createHtmlEl("h4", "", "選擇搶答科目與年級範圍（限時 90 秒・優先抽取未作答與錯題）"));
+        card.appendChild(createHtmlEl("h4", "", "選擇搶答科目與年級範圍（限時 90 秒・四色選項卡＋1-4快捷鍵）"));
 
         const covBox = createHtmlEl("div", "diagram-info-box");
         covBox.appendChild(
@@ -1429,9 +2757,8 @@ export class ChallengeRunner {
         });
         card.appendChild(gradeRow);
 
-        const goBtn = createHtmlEl("button", "geo-layer-btn", "開始 90 秒搶答");
+        const goBtn = createHtmlEl("button", "btn btn-primary btn-3d", "開始 90 秒搶答");
         goBtn.type = "button";
-        goBtn.dataset.active = "true";
         goBtn.addEventListener("click", startRound);
         card.appendChild(goBtn);
         root.appendChild(card);
@@ -1442,26 +2769,21 @@ export class ChallengeRunner {
       if (phase === "result") {
         this.gamification.grantBonusXP(0, "限時連擊搶答結算", { combo: maxCombo, completedAny: true });
         const acc = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
-        const card = createHtmlEl("div", "game-stage");
-        card.appendChild(createHtmlEl("h4", "", "限時搶答時間到！戰績結算"));
-        card.appendChild(
-          createHtmlEl(
-            "p",
-            "",
-            `共作答 ${totalAnswered} 題 ｜ 答對 ${correctCount} 題（正確率 ${acc}%）｜ 最高連擊 ${maxCombo} ｜ 本回合獲得 +${earnedSessionXp} XP`
-          )
+        const stars = acc >= 85 && correctCount >= 6 ? 3 : acc >= 60 && correctCount >= 3 ? 2 : 1;
+        root.appendChild(
+          this._buildCelebrationCard({
+            title: "限時搶答戰績結算！",
+            subtitle: `共作答 ${totalAnswered} 題 ｜ 答對 ${correctCount} 題（正確率 ${acc}%）｜ 最高連擊 ${maxCombo}`,
+            stars,
+            xpText: `本回合累積獲得 +${earnedSessionXp} XP`,
+            primaryLabel: "再挑戰一回合",
+            onPrimary: startRound
+          })
         );
-        const againBtn = createHtmlEl("button", "geo-layer-btn", "再挑戰一回合");
-        againBtn.type = "button";
-        againBtn.dataset.active = "true";
-        againBtn.addEventListener("click", startRound);
-        card.appendChild(againBtn);
-        root.appendChild(card);
         this.container.appendChild(root);
         return;
       }
 
-      // 進行中畫面
       if (qIdx >= pool.length && pool.length > 0) {
         const eligible = getEligiblePool();
         pool = this.gamification.selectSmartQuestions(eligible, {
@@ -1492,41 +2814,46 @@ export class ChallengeRunner {
       root.appendChild(hud);
 
       const stage = createHtmlEl("div", "game-stage");
+      if (lastFeedback) {
+        const fbPill = createHtmlEl("span", "geo-info-tag", lastFeedback.text);
+        fbPill.dataset.feedback = lastFeedback.ok ? "correct" : "wrong";
+        stage.appendChild(fbPill);
+      }
       stage.appendChild(createHtmlEl("span", "geo-info-tag", `${q.subject === "history" ? "歷史" : "地理"} ・ ${q.unitName || q.unitId}`));
       stage.appendChild(createHtmlEl("h4", "game-question-stem", q.stem));
 
-      const optList = createHtmlEl("div", "game-options-list");
-      (q.options || []).forEach((opt) => {
-        const btn = createHtmlEl("button", "game-option-btn", `(${opt.key}) ${opt.text}`);
-        btn.type = "button";
-        btn.addEventListener("click", () => {
-          totalAnswered += 1;
-          const isOk = opt.key === q.answer;
-          if (isOk) {
-            correctCount += 1;
-            combo += 1;
-            maxCombo = Math.max(maxCombo, combo);
-          } else {
-            combo = 0;
-          }
-          const res = this.gamification.awardAnswer({
-            isCorrect: isOk,
-            subject: q.subject,
-            grade: q.grade,
-            unitId: q.unitId,
-            questionId: q.id,
-            userChoice: opt.key,
-            combo,
-            radarDimension: q.radarDimension,
-            reason: "限時連擊搶答"
-          });
-          earnedSessionXp += res.earnedXp;
-          qIdx += 1;
-          draw();
+      const handlePick = (chosenKey) => {
+        totalAnswered += 1;
+        const isOk = chosenKey === q.answer;
+        if (isOk) {
+          correctCount += 1;
+          combo += 1;
+          maxCombo = Math.max(maxCombo, combo);
+        } else {
+          combo = 0;
+        }
+        const res = this.gamification.awardAnswer({
+          isCorrect: isOk,
+          subject: q.subject,
+          grade: q.grade,
+          unitId: q.unitId,
+          questionId: q.id,
+          userChoice: chosenKey,
+          combo,
+          radarDimension: q.radarDimension,
+          reason: "限時連擊搶答"
         });
-        optList.appendChild(btn);
-      });
-      stage.appendChild(optList);
+        earnedSessionXp += res.earnedXp;
+        lastFeedback = {
+          ok: isOk,
+          text: isOk ? `上一題命中！+${res.earnedXp} XP` : `上一題正解為 (${q.answer})，已收入錯題本`
+        };
+        qIdx += 1;
+        draw();
+      };
+
+      stage.appendChild(createFourColorChoiceGrid(q.options || [], { onSelect: handlePick }));
+      this._cleanupKeyFn = attachDigitShortcuts(handlePick);
       root.appendChild(stage);
       this.container.appendChild(root);
     };
@@ -1534,7 +2861,7 @@ export class ChallengeRunner {
     draw();
   }
 
-  /* ---------- 模式四：知識卡片翻轉記憶 ---------- */
+  /* ---------- 模式七：知識卡片翻轉記憶 ---------- */
   _startFlashcardMemory() {
     const lessons = this._getAllLessons();
     let subjFilter = "all";
@@ -1656,19 +2983,21 @@ export class ChallengeRunner {
           this.stateManager.updateState((s) => ({ ...s, cardsMastered: newTotal }));
         }
         this.gamification.grantBonusXP(60, "完成一組知識翻轉記憶", { cardsMastered: newTotal, completedAny: true });
+        this.gamification.recordDailyProgress({ type: "challenge" });
 
-        const doneBox = createHtmlEl("div", "game-stage");
-        doneBox.appendChild(createHtmlEl("h4", "", "恭喜！本組知識卡片已全部記熟！"));
-        doneBox.appendChild(createHtmlEl("p", "", `本次完成 ${masteredCount} 張核心卡片記憶，獲得 +60 XP！`));
-        const restartBtn = createHtmlEl("button", "geo-layer-btn", "重新抽選一組卡片");
-        restartBtn.type = "button";
-        restartBtn.dataset.active = "true";
-        restartBtn.addEventListener("click", () => {
-          buildQueue();
-          draw();
-        });
-        doneBox.appendChild(restartBtn);
-        root.appendChild(doneBox);
+        root.appendChild(
+          this._buildCelebrationCard({
+            title: "本組知識卡片已全部記熟！",
+            subtitle: `本次完成 ${masteredCount} 張核心卡片記憶，累計已熟記 ${newTotal} 張`,
+            stars: 3,
+            xpText: "獲得 +60 XP 記憶獎勵！",
+            primaryLabel: "重新抽選一組卡片",
+            onPrimary: () => {
+              buildQueue();
+              draw();
+            }
+          })
+        );
         this.container.appendChild(root);
         return;
       }
@@ -1726,7 +3055,7 @@ export class ChallengeRunner {
         draw();
       });
 
-      const gotItBtn = createHtmlEl("button", "geo-layer-btn", "已記熟（完成本卡）");
+      const gotItBtn = createHtmlEl("button", "geo-layer-btn btn-3d", "已記熟（完成本卡）");
       gotItBtn.type = "button";
       gotItBtn.dataset.active = "true";
       gotItBtn.addEventListener("click", () => {

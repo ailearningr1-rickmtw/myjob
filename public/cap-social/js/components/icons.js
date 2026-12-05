@@ -143,6 +143,30 @@ const ICON_PATHS = {
   refresh: `
     <polyline points="23 4 23 10 17 10"></polyline>
     <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+  `,
+  flame: `
+    <path d="M12 2c1 4 5 6 5 11a5 5 0 1 1-10 0c0-2.5 1.2-4.7 2.5-6.5.2 1.8 1.2 2.8 2.2 3.2C11.4 7.5 11.4 4.8 12 2z"></path>
+  `,
+  eyeOff: `
+    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+    <line x1="1" y1="1" x2="23" y2="23"></line>
+  `,
+  eye: `
+    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+    <circle cx="12" cy="12" r="3"></circle>
+  `,
+  sword: `
+    <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"></polyline>
+    <line x1="13" y1="19" x2="19" y2="13"></line>
+    <line x1="16" y1="16" x2="20" y2="20"></line>
+    <line x1="19" y1="21" x2="21" y2="19"></line>
+  `,
+  chest: `
+    <rect x="3" y="8" width="18" height="12" rx="2"></rect>
+    <path d="M3 12h18"></path>
+    <path d="M12 10v4"></path>
+    <path d="M5 8V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"></path>
   `
 };
 

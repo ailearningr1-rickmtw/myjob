@@ -805,6 +805,7 @@
   padding: 16px 20px;
   border-radius: var(--radius-md);
   border: 2px solid var(--border-default);
+  background: none;
   background-color: var(--paper-frost);
   color: var(--text-primary);
   font-size: 19px;
@@ -822,13 +823,14 @@
 .exam-option-btn.is-selected {
   border-color: var(--color-primary);
   background-color: var(--color-primary-soft);
+  color: var(--ink-indigo-900);
   font-weight: 700;
 }
 
 .exam-option-btn[data-judge="correct"] {
   border-color: var(--jade-600);
   background-color: var(--bg-success);
-  color: var(--jade-700);
+  color: var(--jade-800);
 }
 
 .exam-option-btn[data-judge="wrong"] {
@@ -1619,4 +1621,604 @@
   .timezone-select-row {
     grid-template-columns: 1fr;
   }
+}
+
+
+/* ==========================================================================
+   7. 新國風高黏著度遊戲化大改版樣式（山河征途、魔王對決、配對消消樂、四色選項）
+   嚴格零 Inline CSS，全部狀態以 CSS class 與 data-* 控制
+   ========================================================================== */
+
+@keyframes softPulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 138, 46, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(200, 138, 46, 0); }
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+@keyframes sealStampPop {
+  0% { transform: scale(1.6) rotate(-12deg); opacity: 0; }
+  65% { transform: scale(0.95) rotate(-4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+}
+
+/* 7.1 每日任務面板與寶箱按鈕 */
+.daily-quest-panel {
+  padding: var(--space-5);
+  margin-bottom: var(--space-5);
+  background: linear-gradient(135deg, #FCFBF8 0%, #F4EFE2 100%);
+  border: 2px solid var(--gold-600);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.quest-chest-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--gold-800);
+  background: linear-gradient(180deg, var(--gold-500) 0%, var(--amber-700) 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: var(--shadow-3d-gold);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.quest-chest-btn[data-ready="true"] {
+  animation: softPulseGlow 1.8s infinite;
+}
+
+.quest-chest-btn[data-ready="false"] {
+  background: var(--paper-moon);
+  border-color: var(--border-strong);
+  color: var(--text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.quest-chest-btn[data-claimed="true"] {
+  background: var(--jade-600);
+  border-color: var(--jade-800);
+  color: #FFFFFF;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* 7.2 山河征途／時空闖關地圖（Duolingo 蛇形路徑 + PaGamO 領地征服） */
+.quest-path-wrap {
+  position: relative;
+  padding: var(--space-5);
+  background: linear-gradient(180deg, #EAF3F6 0%, #E7F2EC 50%, #F6EFE2 100%);
+  border: 2px solid var(--mineral-green-700);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  overflow-x: auto;
+}
+
+.quest-path-svg {
+  width: 100%;
+  min-width: 600px;
+  height: auto;
+  display: block;
+}
+
+.quest-node {
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.quest-node-ring {
+  fill: var(--paper-frost);
+  stroke: var(--charcoal-300);
+  stroke-width: 4;
+  transition: fill var(--transition-fast), stroke var(--transition-fast);
+}
+
+.quest-node[data-status="conquered"] .quest-node-ring {
+  fill: var(--jade-600);
+  stroke: var(--gold-500);
+}
+
+.quest-node[data-status="active"] .quest-node-ring {
+  fill: var(--ink-indigo-800);
+  stroke: var(--gold-500);
+  stroke-width: 5;
+}
+
+.quest-node[data-status="locked"] .quest-node-ring {
+  fill: #DCE2E8;
+  stroke: #AEB6BF;
+}
+
+.quest-node[data-status="boss"] .quest-node-ring {
+  fill: var(--cinnabar-700);
+  stroke: var(--gold-500);
+  stroke-width: 5;
+}
+
+.quest-node-label {
+  fill: var(--charcoal-900);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: rgba(252, 251, 248, 0.94);
+  stroke-width: 4px;
+}
+
+.quest-node-code {
+  fill: var(--charcoal-900);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.quest-node[data-status="conquered"] .quest-node-code,
+.quest-node[data-status="active"] .quest-node-code,
+.quest-node[data-status="boss"] .quest-node-code {
+  fill: #FFFFFF;
+}
+
+.quest-node[data-status="locked"] .quest-node-code {
+  fill: var(--charcoal-700);
+}
+
+.quest-stage-drawer {
+  margin-top: var(--space-4);
+  padding: var(--space-5);
+  background-color: var(--paper-frost);
+  border: 2px solid var(--color-primary);
+  border-left: 6px solid var(--gold-600);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 7.3 會考魔王對決（Boss Battle） */
+.boss-arena {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.boss-card {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: center;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #2B1A1D 0%, #4A2328 55%, #1E3A5F 100%);
+  border: 2px solid var(--gold-500);
+  color: var(--paper-frost);
+  box-shadow: var(--shadow-md);
+}
+
+.boss-emblem-svg {
+  width: 124px;
+  height: 124px;
+  display: block;
+}
+
+.boss-hp-bar,
+.player-hearts-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.heart-jade {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1.5px solid #FDEAA8;
+  color: #56D3A0;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.heart-jade[data-lost="true"] {
+  opacity: 0.28;
+  color: #AEB6BF;
+  border-color: #6C757D;
+  transform: scale(0.86);
+}
+
+.combo-multiplier-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--cinnabar-700);
+  border: 1.5px solid var(--gold-500);
+  color: #FDEAA8;
+  font-weight: 700;
+}
+
+.seal-stamp {
+  display: inline-block;
+  padding: 6px 18px;
+  border: 3px double var(--cinnabar-700);
+  border-radius: 6px;
+  color: var(--cinnabar-700);
+  background-color: rgba(252, 251, 248, 0.94);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  animation: sealStampPop 340ms ease-out forwards;
+}
+
+.seal-stamp[data-rank="godly"] {
+  border-color: var(--cinnabar-700);
+  color: var(--cinnabar-700);
+}
+
+.seal-stamp[data-rank="great"] {
+  border-color: var(--gold-800);
+  color: var(--gold-800);
+}
+
+.seal-stamp[data-rank="dominate"] {
+  border-color: var(--ink-indigo-800);
+  color: var(--ink-indigo-800);
+}
+
+/* 7.4 配對消消樂（Match Rush） */
+.match-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background-color: var(--ink-indigo-900);
+  border: 2px solid var(--gold-500);
+  color: #FDEAA8;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: var(--space-4);
+}
+
+.match-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 112px;
+  padding: 14px;
+  text-align: center;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-strong);
+  background: none;
+  background-color: var(--paper-frost);
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 700;
+  box-shadow: 0 4px 0 var(--charcoal-200);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-normal);
+}
+
+.match-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+}
+
+.match-tile[data-state="selected"] {
+  border-color: var(--gold-700);
+  background-color: var(--amber-50);
+  box-shadow: 0 4px 0 var(--gold-700);
+  transform: translateY(-2px);
+}
+
+.match-tile[data-state="matched"] {
+  border-color: var(--jade-600);
+  background-color: var(--jade-100);
+  color: var(--jade-800);
+  opacity: 0.36;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.match-tile[data-state="wrong"] {
+  border-color: var(--cinnabar-600);
+  background-color: var(--cinnabar-100);
+  color: var(--cinnabar-800);
+  animation: gentleShake 300ms ease-in-out;
+}
+
+/* 7.5 Kahoot / Quizizz 風格國畫四色高辨識選項卡（石青/石綠/藤黃/硃砂） */
+.choice-4color-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: var(--space-4) 0;
+}
+
+.choice-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 15px 18px;
+  text-align: left;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-default);
+  background: none;
+  background-color: var(--paper-frost);
+  color: var(--text-primary);
+  font-size: 18.5px;
+  font-weight: 700;
+  box-shadow: 0 4px 0 var(--charcoal-200);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.choice-key-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.choice-card[data-color="azure"] {
+  border-left: 6px solid #1F5D8C;
+}
+.choice-card[data-color="azure"] .choice-key-chip {
+  background-color: #1F5D8C;
+}
+.choice-card[data-color="azure"]:hover {
+  background-color: #EEF5FB;
+  border-color: #1F5D8C;
+}
+
+.choice-card[data-color="emerald"] {
+  border-left: 6px solid #2D7D5E;
+}
+.choice-card[data-color="emerald"] .choice-key-chip {
+  background-color: #2D7D5E;
+}
+.choice-card[data-color="emerald"]:hover {
+  background-color: #ECF7F2;
+  border-color: #2D7D5E;
+}
+
+.choice-card[data-color="gold"] {
+  border-left: 6px solid #B87A14;
+}
+.choice-card[data-color="gold"] .choice-key-chip {
+  background-color: #B87A14;
+}
+.choice-card[data-color="gold"]:hover {
+  background-color: #FDF6E6;
+  border-color: #B87A14;
+}
+
+.choice-card[data-color="cinnabar"] {
+  border-left: 6px solid #B83B3B;
+}
+.choice-card[data-color="cinnabar"] .choice-key-chip {
+  background-color: #B83B3B;
+}
+.choice-card[data-color="cinnabar"]:hover {
+  background-color: #FCEFEF;
+  border-color: #B83B3B;
+}
+
+.choice-card[data-selected="true"] {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--ink-indigo-800);
+  background-color: var(--ink-indigo-50);
+  border-color: var(--ink-indigo-800);
+}
+
+.choice-card[data-judge="correct"] {
+  background-color: var(--jade-100);
+  border-color: var(--jade-600);
+  color: var(--jade-800);
+  box-shadow: 0 4px 0 var(--jade-700);
+  animation: softPulseGlow 520ms ease-out;
+}
+
+.choice-card[data-judge="wrong"] {
+  background-color: var(--cinnabar-100);
+  border-color: var(--cinnabar-600);
+  color: var(--cinnabar-800);
+  box-shadow: 0 4px 0 var(--cinnabar-800);
+  animation: gentleShake 320ms ease-in-out;
+}
+
+/* 模擬考四色選項角標對接 */
+.exam-option-btn[data-color="azure"] { border-left: 6px solid #1F5D8C; }
+.exam-option-btn[data-color="emerald"] { border-left: 6px solid #2D7D5E; }
+.exam-option-btn[data-color="gold"] { border-left: 6px solid #B87A14; }
+.exam-option-btn[data-color="cinnabar"] { border-left: 6px solid #B83B3B; }
+
+/* 通關慶祝彈窗 */
+.celebration-modal {
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, #FCFBF8 0%, #FDF4DC 100%);
+  border: 3px solid var(--gold-600);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .match-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .choice-4color-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .boss-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .match-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* 7.6 補充新國風 SVG 與版面排版微調（連勝火焰、星等、魔王選卡、四色捷徑提示與消消樂標籤） */
+.boss-select-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--gold-600);
+  background: linear-gradient(180deg, #FDF9F0 0%, var(--paper-frost) 100%);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.boss-select-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.boss-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.boss-meta h4 {
+  color: #FDEAA8;
+  margin-bottom: 6px;
+}
+
+.boss-meta p {
+  color: #EAE4D8;
+  margin-bottom: 0;
+  font-size: 16.5px;
+}
+
+.choice-key-letter {
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.choice-shape-svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.9;
+}
+
+.choice-text {
+  flex: 1;
+  line-height: 1.55;
+}
+
+.choice-shortcut-hint {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-default);
+  background-color: var(--paper-moon);
+}
+
+.match-tile-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  background-color: var(--ink-indigo-50);
+  color: var(--color-primary);
+  border: 1px solid var(--border-default);
+}
+
+.match-tile-text {
+  font-size: 16.5px;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.celebration-stars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: var(--space-3);
+  color: var(--gold-600);
+}
+
+.celebration-title {
+  font-size: 28px;
+  color: var(--cinnabar-700);
+  margin-bottom: 8px;
+}
+
+.celebration-subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-3);
+}
+
+.streak-flame-svg .flame-outer {
+  fill: #F59E0B;
+}
+
+.streak-flame-svg .flame-inner {
+  fill: #FEF08A;
+}
+
+.streak-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.streak-days {
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.streak-label {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.daily-quest-title {
+  font-size: 16.5px;
+}
+
+.daily-quest-progress {
+  font-size: 14.5px;
+  color: var(--text-secondary);
 }

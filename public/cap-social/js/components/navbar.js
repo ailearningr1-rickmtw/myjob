@@ -1,6 +1,6 @@
 /**
  * 頂部明確標題列與跨科切換導覽元件（navbar.js）
- * 支援自動偵測 AERO-NEXUS /cap-social/ 子目錄整合環境並提供返回入口
+ * 新增：每日連勝火焰徽章、3D 立體質感與 AERO-NEXUS /cap-social/ 雙向返回入口
  * 遵循規範：繁體中文、零表情符號、零 Inline CSS
  */
 
@@ -19,11 +19,11 @@ export function renderNavbar(headerEl, stripEl, { subjectsConfig, state, current
   if (!headerEl) return;
 
   const lvl = resolveLevelInfo(state.xp);
+  const streakDays = Math.max(1, Number(state.streak?.count) || 1);
   const pendingMistakes = Array.isArray(state.mistakeBook)
     ? state.mistakeBook.filter((m) => !m.cleared).length
     : 0;
 
-  // 檢查是否部署於上層工作中樞子路徑（如 /cap-social/）
   const pathname = window.location.pathname || '';
   const isSubApp = pathname.includes('/cap-social');
 
@@ -45,7 +45,7 @@ export function renderNavbar(headerEl, stripEl, { subjectsConfig, state, current
     },
     { id: 'explore-map', href: '#/explore/map', label: '地圖氣候室', icon: 'map', match: (p) => p === '/explore/map' },
     { id: 'explore-time', href: '#/explore/timeline', label: '三軸時間軸', icon: 'timeline', match: (p) => p === '/explore/timeline' },
-    { id: 'arena', href: '#/arena', label: '遊戲闖關', icon: 'gamepad', match: (p) => p.startsWith('/arena') },
+    { id: 'arena', href: '#/arena', label: '山河闖關', icon: 'gamepad', match: (p) => p.startsWith('/arena') },
     { id: 'exam', href: '#/exam', label: '會考模擬考', icon: 'clipboard', match: (p) => p.startsWith('/exam') },
     {
       id: 'notebook',
@@ -61,7 +61,7 @@ export function renderNavbar(headerEl, stripEl, { subjectsConfig, state, current
       const active = item.match(currentPath);
       return `
         <a href="${item.href}" class="nav-link${active ? ' is-active' : ''}" data-active="${active}">
-          ${getIconSvg(item.icon, 19)}
+          ${getIconSvg(item.icon, 18)}
           <span>${escapeHtml(item.label)}</span>
         </a>
       `;
@@ -71,10 +71,10 @@ export function renderNavbar(headerEl, stripEl, { subjectsConfig, state, current
   headerEl.innerHTML = `
     <div class="header-inner">
       <a href="#/home" class="brand-block">
-        <span class="brand-emblem">${getIconSvg('academy', 26)}</span>
+        <span class="brand-emblem">${getIconSvg('academy', 24)}</span>
         <span class="brand-titles">
-          <span class="brand-main-title">台灣國中教育會考整合學習平台</span>
-          <span class="brand-sub-title">108課綱對齊 ・ 社會領域（地理／歷史）與跨科精熟系統</span>
+          <span class="brand-main-title">台灣國中會考社會學園</span>
+          <span class="brand-sub-title">新國風青綠山水 ・ 108 課綱 240 題精熟系統</span>
         </span>
       </a>
 
@@ -91,6 +91,10 @@ export function renderNavbar(headerEl, stripEl, { subjectsConfig, state, current
               </a>`
             : ''
         }
+        <a href="#/arena/quest_map" class="streak-flame-badge" title="連續學習天數與每日任務">
+          ${getIconSvg('flame', 18)}
+          <span>連勝 ${streakDays} 天</span>
+        </a>
         <a href="#/profile" class="user-pill" title="檢視個人成就徽章與能力雷達">
           <span class="user-pill-level">Lv.${lvl.level}</span>
           <span>${escapeHtml(lvl.levelTitle)}</span>
@@ -104,9 +108,7 @@ export function renderNavbar(headerEl, stripEl, { subjectsConfig, state, current
   if (stripEl && subjectsConfig && Array.isArray(subjectsConfig.subjects)) {
     const pillsHtml = subjectsConfig.subjects
       .map((subj) => {
-        const isActive =
-          currentPath.startsWith(`/learn/${subj.id}`) ||
-          (currentPath === '/subjects' && false);
+        const isActive = currentPath.startsWith(`/learn/${subj.id}`);
         const href =
           subj.status === 'active'
             ? `#/learn/${subj.id}`

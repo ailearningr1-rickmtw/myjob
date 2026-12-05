@@ -6,7 +6,7 @@
 
 import { GeoMapExplorer, ClimateChartWidget, GeoDiagramWidget } from "./geoVisuals.js";
 import { SourceCardViewer } from "./histVisuals.js";
-import { GamificationService } from "./gamification.js";
+import { GamificationService, CHOICE_COLOR_MAP, attachDigitShortcuts } from "./gamification.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -79,6 +79,7 @@ export class MockExamEngine {
 
     this._timerId = null;
     this._childWidgets = [];
+    this._cleanupKeyFn = null;
 
     // 測驗狀態
     this.phase = options.mode && options.mode !== "lobby" && options.mode !== "custom" ? "setup_quick" : "lobby";
@@ -108,6 +109,10 @@ export class MockExamEngine {
     if (this._timerId !== null) {
       clearInterval(this._timerId);
       this._timerId = null;
+    }
+    if (typeof this._cleanupKeyFn === "function") {
+      this._cleanupKeyFn();
+      this._cleanupKeyFn = null;
     }
     this._childWidgets.forEach((w) => {
       if (w && typeof w.destroy === "function") w.destroy();
@@ -597,9 +602,8 @@ export class MockExamEngine {
       card.appendChild(createHtmlEl("p", "challenge-mode-desc", mc.desc));
       card.appendChild(createHtmlEl("p", "geo-info-detail", `本回出題 ${mc.targetCount} 題（待探索新題尚有 ${mc.unseenCount} 題）`));
 
-      const btn = createHtmlEl("button", "geo-layer-btn", "進入考場開始測驗");
+      const btn = createHtmlEl("button", "btn btn-primary btn-3d", "進入考場開始測驗");
       btn.type = "button";
-      btn.dataset.active = "true";
       btn.addEventListener("click", () => {
         this._startExam({
           mode: mc.mode,
@@ -770,11 +774,10 @@ export class MockExamEngine {
     const startRow = createHtmlEl("div", "geo-layer-group");
     const startCustomBtn = createHtmlEl(
       "button",
-      "geo-layer-btn",
+      "btn btn-primary btn-3d",
       `開始自訂測驗（符合範圍共 ${previewMatching.length} 題）`
     );
     startCustomBtn.type = "button";
-    startCustomBtn.dataset.active = "true";
     startCustomBtn.addEventListener("click", () => {
       const estCount = this.examConfig.targetCount === "all"
         ? previewMatching.length
@@ -795,6 +798,10 @@ export class MockExamEngine {
 
   /* ---------- 階段二：雙欄考場與作答卡 ---------- */
   _renderTesting() {
+    if (typeof this._cleanupKeyFn === "function") {
+      this._cleanupKeyFn();
+      this._cleanupKeyFn = null;
+    }
     this._childWidgets.forEach((w) => {
       if (w && typeof w.destroy === "function") w.destroy();
     });
@@ -817,9 +824,8 @@ export class MockExamEngine {
       rightBar.appendChild(createHtmlEl("span", "exam-timer", "自由練習模式（不計時）"));
     }
 
-    const submitTrigger = createHtmlEl("button", "geo-layer-btn", "交卷結算");
+    const submitTrigger = createHtmlEl("button", "btn btn-primary btn-3d", "交卷結算");
     submitTrigger.type = "button";
-    submitTrigger.dataset.active = "true";
     submitTrigger.addEventListener("click", () => {
       this.confirmModalOpen = true;
       this.render();
@@ -877,9 +883,17 @@ export class MockExamEngine {
     const currentAns = this.answers.get(this.currentIndex) || null;
     const optList = createHtmlEl("div", "exam-options-list");
     (q.options || []).forEach((opt) => {
-      const btn = createHtmlEl("button", "exam-option-btn", `(${opt.key}) ${opt.text}`);
+      const colorMeta = CHOICE_COLOR_MAP[opt.key] || CHOICE_COLOR_MAP.A;
+      const btn = createHtmlEl("button", "exam-option-btn choice-card btn-3d");
       btn.type = "button";
+      btn.dataset.color = colorMeta.color;
       btn.dataset.selected = String(currentAns === opt.key);
+
+      const chip = createHtmlEl("span", "choice-key-chip", opt.key);
+      btn.appendChild(chip);
+      btn.appendChild(createHtmlEl("span", "choice-text", opt.text || ""));
+      btn.appendChild(createHtmlEl("span", "choice-shortcut-hint", `[${colorMeta.num}]`));
+
       btn.addEventListener("click", () => {
         this.answers.set(this.currentIndex, opt.key);
         this.render();
@@ -887,6 +901,15 @@ export class MockExamEngine {
       optList.appendChild(btn);
     });
     qPane.appendChild(optList);
+
+    if (!this.confirmModalOpen) {
+      this._cleanupKeyFn = attachDigitShortcuts((mappedKey) => {
+        if ((q.options || []).some((o) => o.key === mappedKey)) {
+          this.answers.set(this.currentIndex, mappedKey);
+          this.render();
+        }
+      });
+    }
 
     // 導覽按鈕列
     const navRow = createHtmlEl("div", "exam-nav-row");
@@ -980,7 +1003,7 @@ export class MockExamEngine {
         this.confirmModalOpen = false;
         this.render();
       });
-      const confirmBtn = createHtmlEl("button", "geo-layer-btn", "確定交卷批改");
+      const confirmBtn = createHtmlEl("button", "btn btn-primary btn-3d", "確定交卷批改");
       confirmBtn.type = "button";
       confirmBtn.dataset.active = "true";
       confirmBtn.addEventListener("click", () => this._submitExam(false));

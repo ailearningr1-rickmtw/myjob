@@ -1,6 +1,10 @@
 /**
  * 課綱深度互動學習視圖（lessonView.js）
- * 整合：國七至國九課綱單元樹、重點圖文、斑馬紋比較表、八大動態視覺掛載、因果引導題、翻轉卡與隨堂精選練習
+ * 重點標示大改版：
+ * 1. 本單元 30 秒必考速覽卡（色帶聚焦）＋ 高對比朱砂／赤金印章標籤（必考核心／歷屆高頻／易錯陷阱）
+ * 2. 自動對關鍵名詞、年代、條約、引號重點套用 <mark class="kw-highlight"> 螢光底線高亮
+ * 3. 一鍵切換「遮罩背誦模式（Cloze 挖空自測）」，學生可逐一點擊遮罩方塊翻開核對記憶
+ * 4. 朱筆提醒盒與分步驟因果流程卡 + Kahoot 國畫四色高辨識隨堂演練
  * 遵循規範：繁體中文、零表情符號、零 Inline CSS
  */
 
@@ -15,6 +19,76 @@ function escapeHtml(text) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+/**
+ * 自動擷取單元關鍵詞並將課文內重點名詞／書名／年代／專有名詞轉為高亮標記 <mark class="kw-highlight">
+ */
+function buildKeywordDictionary(lesson) {
+  const dict = new Set();
+
+  // 從單元標籤、速記卡正面與關鍵字提示收集核心名詞
+  if (Array.isArray(lesson.tags)) {
+    lesson.tags.forEach((t) => {
+      if (t && t.length >= 2) dict.add(String(t).trim());
+    });
+  }
+  if (Array.isArray(lesson.flashcards)) {
+    lesson.flashcards.forEach((fc) => {
+      if (fc.tag && fc.tag.length >= 2) dict.add(String(fc.tag).trim());
+    });
+  }
+
+  // 常見高頻考點詞庫補強（涵蓋台灣108課綱史地專有名詞）
+  const commonExamTerms = [
+    '北回歸線', '東北季風', '西南季風', '迎風面', '背風面', '焚風', '地形雨',
+    '中央山脈', '雪山山脈', '花東縱谷', '嘉南平原', '沙岸', '岬灣海岸', '珊瑚礁海岸', '斷層海岸',
+    '等高線', '山脊', '山谷', '鞍部', '比例尺', '經緯度', '國際換日線', '扶養比', '人口金字塔',
+    '少子化', '高齡化', '集村', '散村', '地層下陷', '土石流', '三級階梯', '秦嶺－淮河',
+    '黑河－騰衝線', '經濟特區', '熱帶栽培業', '麻六甲海峽', '荷姆茲海峽', '蘇伊士運河',
+    '地中海型氣候', '溫帶海洋性氣候', '溫帶大陸性氣候', '熱帶莽原氣候', '北大西洋暖流',
+    '垂直氣候帶', '微笑曲線', '碳足跡', '長濱文化', '大坌坑文化', '卑南文化', '十三行文化',
+    '南島語族', '熱蘭遮城', '贌社', '王田制', '屯田制', '渡台禁令', '劃界封山', '土牛紅線',
+    '一府二鹿三艋舺', '開港通商', '牡丹社事件', '開山撫番', '六三法', '保甲制度', '嘉南大圳',
+    '蓬萊米', '皇民化運動', '台灣文化協會', '二二八事件', '三七五減租', '耕者有其田', '加工出口區',
+    '十大建設', '新竹科學園區', '解除戒嚴', '封建制度', '郡縣制', '百家爭鳴', '科舉制',
+    '東亞文化圈', '市舶司', '行省制', '隆慶開關', '廣州一口通商', '南京條約', '馬關條約',
+    '辛丑和約', '自強運動', '戊戌變法', '武昌起義', '五四運動', '文藝復興', '地理大發現',
+    '宗教改革', '科學革命', '啟蒙運動', '三權分立', '工業革命', '法國大革命', '新帝國主義',
+    '凡爾賽條約', '經濟大恐慌', '冷戰', '馬歇爾計畫'
+  ];
+  commonExamTerms.forEach((term) => dict.add(term));
+
+  return Array.from(dict)
+    .filter((w) => w.length >= 2 && w.length <= 14)
+    .sort((a, b) => b.length - a.length);
+}
+
+function highlightExamText(rawText, keywordsList) {
+  const escaped = escapeHtml(rawText);
+  if (!escaped) return '';
+
+  // 先保護書名號《...》、引號『...』／「...」與西元年代／溫度百分比數字，避免巢狀替換
+  const patternParts = [
+    '《[^《》]{2,18}》',
+    '『[^『』]{2,16}』',
+    '「[^「」]{2,16}」',
+    '\\b\\d{3,4}年\\b',
+    '(?:1[0-9]{3}|20[0-2][0-9])年'
+  ];
+
+  for (const kw of keywordsList.slice(0, 45)) {
+    const safeKw = escapeHtml(kw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    patternParts.push(safeKw);
+  }
+
+  const combinedRe = new RegExp(`(${patternParts.join('|')})`, 'g');
+  let markCounter = 0;
+
+  return escaped.replace(combinedRe, (matched) => {
+    markCounter += 1;
+    return `<mark class="kw-highlight" tabindex="0" role="button" data-revealed="false" data-mark-id="${markCounter}" title="遮罩背誦模式下點擊翻開核對">${matched}</mark>`;
+  });
 }
 
 function buildTableHtml(tableObj) {
@@ -97,11 +171,10 @@ function instantiateVisualWidget(hostEl, visualSpec, context) {
 }
 
 export function renderLessonView(container, context) {
-  const { dataset, stateManager, gamification, route, router, toast } = context;
+  const { dataset, stateManager, gamification, route, toast } = context;
   const subjectId = route.params.subjectId || 'geography';
   const subjectMeta = (dataset.subjectsConfig.subjects || []).find((s) => s.id === subjectId);
 
-  // 若為預留擴充科目（如公民、國文、英語、數學、自然），引導至跨科擴充說明卡
   if (!subjectMeta || subjectMeta.status !== 'active') {
     const displayName = subjectMeta ? subjectMeta.name : '擴充科目';
     container.innerHTML = `
@@ -132,11 +205,7 @@ export function renderLessonView(container, context) {
     container.innerHTML = `
       <div class="empty-state">
         <h2>正在準備${escapeHtml(subjectMeta.name)}課程資料</h2>
-        <p>課綱單元資料尚未載入或建置中，請稍候重新整理或先體驗互動探索與闖關功能。</p>
-        <div class="filter-row">
-          <a href="#/explore/map" class="btn btn-primary">互動地圖探索</a>
-          <a href="#/explore/timeline" class="btn btn-outline">三軸歷史時間軸</a>
-        </div>
+        <p>課綱單元資料尚未載入或建置中，請稍候重新整理。</p>
       </div>
     `;
     return null;
@@ -156,6 +225,7 @@ export function renderLessonView(container, context) {
   stateManager.setLastVisitedUnit(subjectId, currentLesson.id);
 
   let gradeFilter = route.query?.grade ? String(route.query.grade) : 'all';
+  let clozeMode = false;
   const mountedWidgets = [];
 
   const cleanupWidgets = () => {
@@ -171,8 +241,8 @@ export function renderLessonView(container, context) {
     cleanupWidgets();
     const latestProgress = stateManager.getUnitProgress(currentLesson.id);
     const isRead = Boolean(latestProgress.read || latestProgress.readCompleted);
+    const keywordsDict = buildKeywordDictionary(currentLesson);
 
-    // 依年級分組建立左側單元樹
     const gradesToShow = gradeFilter === 'all' ? [7, 8, 9] : [Number(gradeFilter)];
     const gradeLabels = {
       7: subjectId === 'history' ? '國七：台灣史' : '國七：台灣地理',
@@ -213,28 +283,52 @@ export function renderLessonView(container, context) {
       })
       .join('');
 
-    // 正規化重點觀念（相容 keyPoints 與 key_concepts）
     const rawKeyPoints = currentLesson.keyPoints || currentLesson.key_concepts || [];
+
+    // 30 秒必考速覽卡：擷取本單元最核心考點與會考破題關鍵
+    const quickBriefItems = rawKeyPoints.slice(0, 4).map((kp, i) => {
+      const tip = kp.examTip || kp.exam_tip || kp.content || '';
+      return `
+        <li class="unit-quick-brief-item">
+          <div>
+            <span class="seal-tag" data-seal="${i === 0 ? 'core' : i === 1 ? 'highfreq' : 'trap'}">
+              ${i === 0 ? '必考核心' : i === 1 ? '歷屆高頻' : '關鍵辨析'}
+            </span>
+            <strong> ${escapeHtml(kp.title || '')}</strong>
+          </div>
+          <p>${highlightExamText(tip, keywordsDict)}</p>
+        </li>
+      `;
+    });
+
     const conceptsHtml = rawKeyPoints
       .map((kp, idx) => {
         const bullets = kp.highlights || kp.bullet_points || [];
         const tip = kp.examTip || kp.exam_tip || '';
         const tbl = kp.table || kp.comparison_table || null;
+        const sealType = idx === 0 ? 'core' : idx === 1 ? 'highfreq' : 'trap';
+        const sealLabel = idx === 0 ? '必考核心' : idx === 1 ? '歷屆高頻' : '易錯陷阱';
+
         return `
           <article class="concept-card" data-subject="${escapeHtml(subjectId)}">
-            <h3 class="concept-title">${idx + 1}. ${escapeHtml(kp.title || '重點觀念')}</h3>
-            <p class="concept-body">${escapeHtml(kp.content || kp.description || '')}</p>
+            <div class="concept-header-row">
+              <h3 class="concept-title">${idx + 1}. ${escapeHtml(kp.title || '重點觀念')}</h3>
+              <span class="seal-tag" data-seal="${sealType}">${sealLabel}</span>
+            </div>
+            <p class="concept-body">${highlightExamText(kp.content || kp.description || '', keywordsDict)}</p>
             ${
               bullets.length > 0
-                ? `<ul>${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
+                ? `<ul class="concept-bullets-list">${bullets
+                    .map((b) => `<li class="concept-bullet-item">${highlightExamText(b, keywordsDict)}</li>`)
+                    .join('')}</ul>`
                 : ''
             }
             ${tbl ? buildTableHtml(tbl) : ''}
             ${
               tip
-                ? `<div class="exam-tip-callout">
-                    <div>${getIconSvg('lightbulb', 20)}</div>
-                    <div><strong>會考破題關鍵：</strong>${escapeHtml(tip)}</div>
+                ? `<div class="cinnabar-callout">
+                    <div>${getIconSvg('alertTriangle', 20)}</div>
+                    <div><strong>朱筆易錯提醒：</strong>${highlightExamText(tip, keywordsDict)}</div>
                   </div>`
                 : ''
             }
@@ -243,48 +337,55 @@ export function renderLessonView(container, context) {
       })
       .join('');
 
-    // 頂層獨立比較表（若有）
     const extraTables = Array.isArray(currentLesson.comparisonTables)
       ? currentLesson.comparisonTables.map((t) => buildTableHtml(t)).join('')
       : '';
 
-    // 動態視覺容器插槽
     const visualsList = currentLesson.visuals || currentLesson.interactive_visuals || [];
     const visualSlotsHtml = visualsList
       .map(
-        (vis, idx) => `
-        <div class="lesson-visual-slot" id="lesson-visual-slot-${idx}"></div>
-      `
+        (_vis, idx) => `<div class="lesson-visual-slot" id="lesson-visual-slot-${idx}"></div>`
       )
       .join('');
 
-    // 因果思考引導題（相容 causalPrompts 與 causal_prompts）
     const causalPrompts = currentLesson.causalPrompts || currentLesson.causal_prompts || [];
     const causalHtml = causalPrompts
       .map((cp, idx) => {
         const steps = cp.steps || cp.reasoning_steps || [];
         return `
           <article class="causal-prompt-card" data-prompt-idx="${idx}">
-            <span class="tag tag-warning">因果推論思辨題 ${idx + 1}</span>
+            <span class="seal-tag" data-seal="highfreq">因果推論思辨題 ${idx + 1}</span>
             <h4>${escapeHtml(cp.question)}</h4>
             ${cp.hint ? `<p class="section-subtitle">思考線索：${escapeHtml(cp.hint)}</p>` : ''}
             <button type="button" class="btn btn-outline btn-sm js-toggle-causal" data-target="causal-ans-${idx}">
-              展開完整因果推導解析
+              展開分步驟因果推導流程
             </button>
             <div class="causal-answer-panel is-hidden" id="causal-ans-${idx}">
               ${
                 steps.length > 0
-                  ? `<ol>${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ol>`
+                  ? `<ol class="causal-step-list">${steps
+                      .map(
+                        (s, sIdx) => `
+                        <li class="causal-step-item">
+                          <span class="causal-step-num">${sIdx + 1}</span>
+                          <span>${highlightExamText(s, keywordsDict)}</span>
+                        </li>
+                      `
+                      )
+                      .join('')}</ol>`
                   : ''
               }
-              ${cp.conclusion ? `<p><strong>核心結論：</strong>${escapeHtml(cp.conclusion)}</p>` : ''}
+              ${
+                cp.conclusion
+                  ? `<p><strong>核心結論：</strong>${highlightExamText(cp.conclusion, keywordsDict)}</p>`
+                  : ''
+              }
             </div>
           </article>
         `;
       })
       .join('');
 
-    // 單元內嵌速記翻轉卡
     const flashcards = Array.isArray(currentLesson.flashcards) ? currentLesson.flashcards : [];
     const flashcardsHtml =
       flashcards.length > 0
@@ -323,8 +424,11 @@ export function renderLessonView(container, context) {
         `
         : '';
 
-    // 篩選本單元對應之會考題庫題目（支援全部單元刷題或重抽，不再限縮於前 4 題）
-    const unitQuestions = questions.filter((q) => (q.unitId || q.unit_id) === currentLesson.id);
+    // 單元隨堂演練僅呈現獨立單題（避免無共同閱讀文本之題組子題單獨出現）
+    const unitQuestions = questions.filter(
+      (q) => (q.unitId || q.unit_id) === currentLesson.id && q.type !== 'group' && !q.groupId
+    );
+    const colorOrder = ['azure', 'emerald', 'gold', 'cinnabar'];
     const unitQuizHtml =
       unitQuestions.length > 0
         ? `
@@ -332,7 +436,7 @@ export function renderLessonView(container, context) {
             <div class="section-header">
               <div>
                 <h2 class="section-title">${getIconSvg('clipboard', 22)} 單元會考精選隨堂演練（共 ${unitQuestions.length} 題）</h2>
-                <p class="section-subtitle">立即檢驗本單元全部會考精選試題，作答結果將同步更新單元熟練度、能力雷達與錯題本</p>
+                <p class="section-subtitle">採用高辨識國畫四色選項卡，作答結果同步更新單元熟練度、每日任務與錯題本</p>
               </div>
               <a href="#/exam?preset=custom" class="btn btn-outline btn-sm">前往完整模擬考</a>
             </div>
@@ -346,16 +450,18 @@ export function renderLessonView(container, context) {
                       ${q.examStyle ? `<span class="tag">${escapeHtml(q.examStyle)}</span>` : ''}
                     </div>
                     <p class="question-stem">${escapeHtml(q.stem)}</p>
-                    <div class="game-options-list">
+                    <div class="choice-4color-grid">
                       ${(q.options || [])
                         .map(
-                          (opt) => `
+                          (opt, optIdx) => `
                           <button type="button"
-                                  class="game-option-btn js-unit-quiz-opt"
+                                  class="choice-card js-unit-quiz-opt"
+                                  data-color="${colorOrder[optIdx % 4]}"
                                   data-qid="${escapeHtml(q.id)}"
                                   data-choice="${escapeHtml(opt.key)}"
                                   data-answer="${escapeHtml(q.answer)}">
-                            (${escapeHtml(opt.key)}) ${escapeHtml(opt.text)}
+                            <span class="choice-key-chip">${escapeHtml(opt.key)}</span>
+                            <span>${escapeHtml(opt.text)}</span>
                           </button>
                         `
                         )
@@ -411,8 +517,8 @@ export function renderLessonView(container, context) {
           ${unitTreeHtml}
         </aside>
 
-        <!-- 右側主課程圖文與動態互動區 -->
-        <div class="lesson-main-column">
+        <!-- 右側主課程圖文與重點聚焦學習區 -->
+        <div class="lesson-main-column" id="lesson-main-column">
           <section class="page-title-banner" data-subject="${escapeHtml(subjectId)}">
             <div>
               <div class="page-banner-meta">
@@ -422,7 +528,7 @@ export function renderLessonView(container, context) {
               <h1 class="page-banner-heading">${escapeHtml(currentLesson.id)} ${escapeHtml(currentLesson.title)}</h1>
               <p class="page-banner-desc">${escapeHtml(currentLesson.summary || '')}</p>
               <div class="svg-progress-wrap">
-                ${buildSvgProgressBar(latestProgress.masteryPct, subjectId === 'history' ? 'amber' : 'indigo')}
+                ${buildSvgProgressBar(latestProgress.masteryPct, subjectId === 'history' ? 'amber' : 'jade')}
                 <div class="kpi-subtext">
                   <span>本單元熟練度：${latestProgress.masteryPct}%（${escapeHtml(latestProgress.statusLabel)}）</span>
                 </div>
@@ -434,21 +540,60 @@ export function renderLessonView(container, context) {
                 ${getIconSvg('checkCircle', 19)}
                 <span>${isRead ? '已完成重點閱讀' : '標記重點已讀 (+25 XP)'}</span>
               </button>
-              <a href="#/arena/${subjectId === 'history' ? 'hist_detective' : 'geo_explorer'}" class="btn btn-outline">
-                ${getIconSvg('gamepad', 19)}
-                <span>進入${escapeHtml(subjectMeta.short_name)}闖關挑戰</span>
+              <a href="#/arena/quest_map" class="btn btn-gold">
+                ${getIconSvg('sword', 19)}
+                <span>前往本單元闖關奪星</span>
               </a>
             </div>
           </section>
 
-          <!-- 核心圖文重點與斑馬紋比較表 -->
-          <section class="card" aria-label="課綱重點知識與比較表">
+          <!-- 本單元 30 秒必考速覽卡 -->
+          ${
+            quickBriefItems.length > 0
+              ? `
+                <section class="unit-quick-brief" aria-label="本單元30秒必考速覽卡">
+                  <div class="unit-quick-brief-header">
+                    <div>
+                      <h2 class="section-title">${getIconSvg('zap', 22)} 本單元 30 秒必考速覽卡</h2>
+                      <p class="section-subtitle">快速掌握必考核心與會考出題陷阱</p>
+                    </div>
+                    <span class="seal-tag" data-seal="core">考前必讀</span>
+                  </div>
+                  <ul class="unit-quick-brief-list">
+                    ${quickBriefItems.join('')}
+                  </ul>
+                </section>
+              `
+              : ''
+          }
+
+          <!-- 核心圖文重點 ＋ 一鍵遮罩背誦模式切換 -->
+          <section class="card ${clozeMode ? 'is-cloze-mode' : ''}" id="lesson-concepts-section" aria-label="課綱重點知識與遮罩背誦">
             <div class="section-header">
               <div>
-                <h2 class="section-title">${getIconSvg('book', 22)} 課綱結構化重點與圖表整理</h2>
-                <p class="section-subtitle">對齊台灣 108 課綱學習內容與 108–115 會考高頻命題焦點</p>
+                <h2 class="section-title">${getIconSvg('book', 22)} 課綱重點精讀與比較表</h2>
+                <p class="section-subtitle">所有必考專有名詞、條約與年代皆以秋香螢光底線自動標示</p>
               </div>
             </div>
+
+            <div class="cloze-toolbar">
+              <div>
+                <strong>重點記憶法：</strong>
+                <span>${clozeMode ? '已開啟「遮罩背誦模式」，請點擊下方深藍色遮罩方塊，翻開核對關鍵詞記憶！' : '可切換「遮罩背誦模式」，將全部螢光高亮關鍵詞隱藏進行自我挖空檢測。'}</span>
+              </div>
+              <div class="filter-row">
+                <button type="button" id="btn-toggle-cloze" class="btn ${clozeMode ? 'btn-warning' : 'btn-primary'} btn-sm">
+                  ${getIconSvg(clozeMode ? 'eye' : 'eyeOff', 18)}
+                  <span>${clozeMode ? '關閉遮罩（顯示全部重點）' : '開啟一鍵遮罩背誦模式'}</span>
+                </button>
+                ${
+                  clozeMode
+                    ? `<button type="button" id="btn-reveal-all-cloze" class="btn btn-outline btn-sm">全部翻開核對</button>`
+                    : ''
+                }
+              </div>
+            </div>
+
             ${conceptsHtml}
             ${extraTables}
           </section>
@@ -521,7 +666,40 @@ export function renderLessonView(container, context) {
       });
     });
 
-    // 2. 綁定標記已讀按鈕
+    // 2. 綁定一鍵遮罩背誦模式切換與單詞點擊翻開
+    const clozeBtn = container.querySelector('#btn-toggle-cloze');
+    if (clozeBtn) {
+      clozeBtn.addEventListener('click', () => {
+        clozeMode = !clozeMode;
+        renderFullPage();
+      });
+    }
+
+    const revealAllBtn = container.querySelector('#btn-reveal-all-cloze');
+    if (revealAllBtn) {
+      revealAllBtn.addEventListener('click', () => {
+        container.querySelectorAll('.kw-highlight').forEach((markEl) => {
+          markEl.setAttribute('data-revealed', 'true');
+        });
+      });
+    }
+
+    container.querySelectorAll('.kw-highlight').forEach((markEl) => {
+      const toggleReveal = () => {
+        if (!clozeMode) return;
+        const cur = markEl.getAttribute('data-revealed') === 'true';
+        markEl.setAttribute('data-revealed', String(!cur));
+      };
+      markEl.addEventListener('click', toggleReveal);
+      markEl.addEventListener('keydown', (e) => {
+        if (clozeMode && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          toggleReveal();
+        }
+      });
+    });
+
+    // 3. 綁定標記已讀按鈕
     const readBtn = container.querySelector('#btn-mark-lesson-read');
     if (readBtn) {
       readBtn.addEventListener('click', () => {
@@ -530,7 +708,7 @@ export function renderLessonView(container, context) {
           gamification.evaluateBadges({ completedAny: true });
           toast.show({
             title: '完成單元重點閱讀',
-            message: `已獲得 +25 XP，${currentLesson.id} 熟練度提升至 ${res.masteryPct}%！`,
+            message: `已獲得 +25 XP，並推進今日任務進度！`,
             variant: 'success'
           });
         }
@@ -538,7 +716,7 @@ export function renderLessonView(container, context) {
       });
     }
 
-    // 3. 掛載動態互動視覺元件
+    // 4. 掛載動態互動視覺元件
     visualsList.forEach((vis, idx) => {
       const slot = container.querySelector(`#lesson-visual-slot-${idx}`);
       if (slot) {
@@ -549,7 +727,7 @@ export function renderLessonView(container, context) {
       }
     });
 
-    // 4. 綁定因果推論展開按鈕
+    // 5. 綁定因果推論展開按鈕
     container.querySelectorAll('.js-toggle-causal').forEach((btn) => {
       btn.addEventListener('click', () => {
         const targetId = btn.getAttribute('data-target');
@@ -557,12 +735,12 @@ export function renderLessonView(container, context) {
         if (panel) {
           const willShow = panel.classList.contains('is-hidden');
           panel.classList.toggle('is-hidden', !willShow);
-          btn.textContent = willShow ? '收合因果推導解析' : '展開完整因果推導解析';
+          btn.textContent = willShow ? '收合因果推導流程' : '展開分步驟因果推導流程';
         }
       });
     });
 
-    // 5. 綁定內嵌翻轉卡 3D 翻面
+    // 6. 綁定內嵌翻轉卡 3D 翻面
     container.querySelectorAll('.js-inline-flashcard').forEach((cardEl) => {
       const toggleFlip = () => {
         const cur = cardEl.getAttribute('data-flipped') === 'true';
@@ -577,7 +755,7 @@ export function renderLessonView(container, context) {
       });
     });
 
-    // 6. 綁定單元隨堂演練作答事件
+    // 7. 綁定單元四色高辨識隨堂演練作答事件
     container.querySelectorAll('.js-unit-quiz-opt').forEach((optBtn) => {
       optBtn.addEventListener('click', () => {
         const qid = optBtn.getAttribute('data-qid');
@@ -620,7 +798,7 @@ export function renderLessonView(container, context) {
         if (isCorrect) {
           toast.show({
             title: '隨堂演練答對！',
-            message: `獲得 +${reward.earnedXp} XP，單元熟練度同步提升。`,
+            message: `獲得 +${reward.earnedXp} XP，單元熟練度與每日任務同步推進。`,
             variant: 'success'
           });
         } else {

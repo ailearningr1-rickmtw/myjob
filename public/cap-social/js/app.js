@@ -528,7 +528,10 @@ function renderArenaPage(container, context) {
     'geo-expedition': 'geo_explorer',
     'hist-detective': 'hist_detective',
     blitz: 'speed_combo',
-    flashcards: 'flashcard_memory'
+    flashcards: 'flashcard_memory',
+    quest: 'quest_map',
+    boss: 'boss_battle',
+    match: 'match_rush'
   };
   const resolvedMode = modeAliasMap[rawMode] || rawMode;
 
@@ -537,16 +540,18 @@ function renderArenaPage(container, context) {
       <div>
         <div class="page-banner-meta">
           ${getIconSvg('gamepad', 18)}
-          <span>遊戲化任務闖關與間隔記憶訓練系統</span>
+          <span>新國風高黏著度遊戲化引擎 ・ 致敬 Duolingo / PaGamO / Quizlet / Kahoot</span>
         </div>
-        <h1 class="page-banner-heading">社會科素養闖關競技場</h1>
+        <h1 class="page-banner-heading">千里江山史地闖關競技場</h1>
         <p class="page-banner-desc">
-          透過「地理探險定位賽」、「歷史時空斷代偵探」、「90秒限時連擊搶答」與「知識卡片翻轉記憶」四大模式累積經驗值、衝刺高連擊並解鎖榮譽徽章。
+          挑戰「山河征途／時空闖關地圖」、「會考魔王對決」、「配對消消樂」及「限時連擊／翻轉記憶」，累積連勝天數、解鎖每日國風寶箱與雙倍 XP 稱號！
         </p>
       </div>
       <div class="page-banner-actions">
-        <a href="#/profile" class="btn btn-outline">檢視徽章與雷達圖</a>
-        <a href="#/exam" class="btn btn-primary">前往模擬考實戰</a>
+        <a href="#/arena/quest_map" class="btn btn-gold btn-sm">山河征途地圖</a>
+        <a href="#/arena/boss_battle" class="btn btn-danger btn-sm">會考魔王對決</a>
+        <a href="#/arena/match_rush" class="btn btn-primary btn-sm">配對消消樂</a>
+        <a href="#/profile" class="btn btn-outline btn-sm">徽章與雷達</a>
       </div>
     </section>
     <div id="arena-runner-mount"></div>
