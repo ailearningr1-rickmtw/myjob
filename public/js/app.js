@@ -2828,9 +2828,16 @@ class WorkspaceApp {
             </button>
         `).join("");
 
-        this.navTabsContainer.innerHTML = overviewBtnHtml + themeBtnsHtml;
+        const capSocialNavHtml = `
+            <a href="./cap-social/index.html" class="nav-tab-btn" id="nav-cap-social-link">
+                <span class="nav-tab-code">05</span>
+                <span>國中會考</span>
+            </a>
+        `;
 
-        this.navTabsContainer.querySelectorAll(".nav-tab-btn").forEach((btn) => {
+        this.navTabsContainer.innerHTML = overviewBtnHtml + themeBtnsHtml + capSocialNavHtml;
+
+        this.navTabsContainer.querySelectorAll(".nav-tab-btn[data-route]").forEach((btn) => {
             btn.addEventListener("click", () => {
                 const targetRoute = btn.getAttribute("data-route");
                 window.location.hash = targetRoute === "overview" ? "overview" : targetRoute;

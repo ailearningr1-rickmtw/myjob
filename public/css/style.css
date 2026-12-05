@@ -172,8 +172,8 @@ body.is-festive-gala-mode .festive-side-hangings {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.85rem;
-    flex-wrap: nowrap;
+    gap: 0.65rem;
+    flex-wrap: wrap;
 }
 
 .brand-group {
@@ -231,9 +231,9 @@ body.is-festive-gala-mode .festive-side-hangings {
     padding: 0.25rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border-subtle);
-    overflow-x: auto;
+    flex-wrap: wrap;
+    overflow-x: visible;
     max-width: 100%;
-    scrollbar-width: none;
 }
 
 .nav-tabs::-webkit-scrollbar {
@@ -280,7 +280,8 @@ body.is-festive-gala-mode .festive-side-hangings {
 .navbar-actions {
     display: flex;
     align-items: center;
-    gap: 0.85rem;
+    gap: 0.6rem;
+    flex-shrink: 0;
 }
 
 .system-clock {
@@ -6512,18 +6513,26 @@ html[data-theme="dark"] .rpa-step-badge {
 }
 
 .nav-tab-btn {
-    font-size: 1.05rem !important;
-    padding: 0.55rem 1.15rem !important;
+    font-size: 0.92rem !important;
+    padding: 0.4rem 0.72rem !important;
     font-weight: 700 !important;
+    text-decoration: none;
 }
 
 .nav-tab-code {
-    font-size: 0.85rem !important;
+    font-size: 0.76rem !important;
 }
 
 .system-clock {
-    font-size: 1rem !important;
-    padding: 0.5rem 1rem !important;
+    font-size: 0.86rem !important;
+    padding: 0.4rem 0.75rem !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.nav-passcode-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 /* 首頁英雄橫幅與數據看板 */

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="融合科技與清新美學的多功能模組化工作中樞平台，支援五大核心主題彈性擴充與 GitHub Pages 自動化部署。" />
     <title>AERO-NEXUS | 多功能科技清新工作中樞</title>
+    <link rel="icon" type="image/svg+xml" href="./cap-social/favicon.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="stylesheet" href="./css/style.css?v=20261114v1" />
 </head>
@@ -34,7 +35,12 @@
             </a>
 
             <!-- 動態五大主題與總覽切換標籤 -->
-            <nav class="nav-tabs" id="nav-tabs" aria-label="主要主題導覽"></nav>
+            <nav class="nav-tabs" id="nav-tabs" aria-label="主要主題導覽">
+                <a href="./cap-social/index.html" class="nav-tab-btn" id="nav-cap-social-link">
+                    <span class="nav-tab-code">05</span>
+                    <span>國中會考學園</span>
+                </a>
+            </nav>
 
             <!-- 系統時間與亮暗模式切換 -->
             <div class="navbar-actions">
@@ -127,8 +133,29 @@
                 </div>
             </section>
 
-            <!-- 四大主題網格容器 (每列2個放大展示) -->
-            <section class="themes-grid" id="themes-grid" aria-label="四大核心主題列表"></section>
+            <!-- 五大核心主題網格容器 (每列2個放大展示) -->
+            <section class="themes-grid" id="themes-grid" aria-label="核心主題列表"></section>
+
+            <!-- 跨平台專題入口：台灣國中教育會考整合學習平台 -->
+            <section class="overview-ai-youtube-section" id="overview-cap-social-section" aria-labelledby="overview-cap-social-title">
+                <div class="overview-yt-header">
+                    <div class="overview-yt-title-group">
+                        <div class="theme-meta-tags">
+                            <span class="theme-code-badge">MOD-05 // CAP SOCIAL</span>
+                            <span class="theme-status-badge">108 課綱地理與歷史 240 題庫已就緒</span>
+                        </div>
+                        <h2 class="section-heading" id="overview-cap-social-title">台灣國中教育會考整合學習平台（國七至國九社會科）</h2>
+                        <p class="section-subheading">
+                            完整對齊台灣 108 課綱與 108–115 年會考命題趨勢：涵蓋地理科 23 單元（120 題）與歷史科 32 單元（120 題）、SVG 互動地圖與氣候圖、三軸同步時間軸、四大遊戲闖關與 70 分鐘模擬考系統。
+                        </p>
+                    </div>
+                    <div class="overview-yt-actions">
+                        <a href="./cap-social/index.html" class="primary-btn" id="enter-cap-social-hub-btn">
+                            進入會考整合學習平台
+                        </a>
+                    </div>
+                </div>
+            </section>
 
             <!-- 首頁精選：最新 YouTube AI 科技影音與線上課程精選 (僅收錄繁中 AI 最新資訊與教學) -->
             <section class="overview-ai-youtube-section" id="overview-ai-youtube-section" aria-labelledby="overview-youtube-title">

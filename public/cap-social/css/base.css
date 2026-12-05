@@ -1,0 +1,265 @@
+/* ==========================================================================
+   基礎排版、無障礙重置與全站斑馬紋表格規範（base.css）
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 18px;
+  font-family: 'Times New Roman', 'Microsoft JhengHei', '微軟正黑體', sans-serif;
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-base);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(30, 58, 95, 0.04) 0%, transparent 38%),
+    radial-gradient(circle at 88% 92%, rgba(122, 75, 42, 0.04) 0%, transparent 42%);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  margin-bottom: var(--space-3);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  color: var(--color-primary);
+  letter-spacing: 0.02em;
+}
+
+h1 {
+  font-size: var(--text-2xl);
+}
+
+h2 {
+  font-size: var(--text-xl);
+}
+
+h3 {
+  font-size: var(--text-lg);
+}
+
+h4 {
+  font-size: var(--text-md);
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: var(--space-4);
+}
+
+ul,
+ol {
+  margin-top: 0;
+  margin-bottom: var(--space-4);
+  padding-left: var(--space-5);
+}
+
+li {
+  margin-bottom: var(--space-2);
+}
+
+a {
+  color: var(--color-primary-hover);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-base);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* 清晰鍵盤導覽焦點外框 */
+:focus-visible {
+  outline: 3px solid var(--color-primary-hover);
+  outline-offset: 2px;
+}
+
+svg {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* 原生進度條國畫色系美化（供零 Inline CSS 進度條使用） */
+progress {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 12px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-alt);
+  overflow: hidden;
+}
+
+progress::-webkit-progress-bar {
+  background-color: var(--bg-surface-alt);
+  border-radius: var(--radius-pill);
+}
+
+progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--jade-600) 100%);
+  border-radius: var(--radius-pill);
+  transition: width var(--transition-normal);
+}
+
+progress::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--jade-600) 100%);
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   全站強制表格斑馬紋（Zebra Striping）與高可讀內距規範
+   ========================================================================== */
+
+.table-responsive {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: var(--space-5);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+table,
+.zebra-table,
+.stimulus-table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-family: var(--font-base);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  background-color: var(--bg-surface);
+}
+
+table caption,
+.zebra-table caption {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--color-primary);
+  background-color: var(--paper-warm);
+  border-bottom: 2px solid var(--color-primary);
+  text-align: left;
+}
+
+thead th {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-primary);
+  color: var(--text-inverse);
+  font-weight: 700;
+  text-align: left;
+  border-bottom: 2px solid var(--ink-indigo-900);
+  white-space: nowrap;
+}
+
+tbody td,
+tbody th {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-default);
+  color: var(--text-primary);
+  vertical-align: top;
+}
+
+/* 奇數列霜白、偶數列月白斑馬紋交替底色 */
+tbody tr:nth-child(odd) {
+  background-color: var(--paper-frost);
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--paper-zebra);
+}
+
+tbody tr:hover {
+  background-color: var(--paper-zebra-hover);
+}
+
+/* 數字對齊輔助 */
+.num-col,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 通用顯示控制修飾類別 */
+.is-hidden,
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 17px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  thead th,
+  tbody td,
+  tbody th {
+    padding: 10px 8px;
+    font-size: 15.5px;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+}

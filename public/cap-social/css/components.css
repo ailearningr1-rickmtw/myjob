@@ -1,0 +1,541 @@
+/* ==========================================================================
+   共用 UI 元件樣式（components.css）：卡片、按鈕、標籤、單元樹、重點圖文與通知
+   ========================================================================== */
+
+/* 1. 通用卡片容器 */
+.card,
+.surface-card {
+  min-width: 0;
+  max-width: 100%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-6);
+  box-shadow: var(--shadow-sm);
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 640px) {
+  .card,
+  .surface-card,
+  .subject-hub-card {
+    padding: 16px;
+  }
+
+  .btn,
+  .btn-lg {
+    padding: 10px 16px;
+    font-size: 16px;
+    max-width: 100%;
+  }
+}
+
+.card-interactive {
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-hover);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: var(--text-xl);
+  color: var(--color-primary);
+}
+
+.section-subtitle {
+  margin: 4px 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* 2. 按鈕系統（黛藍主按鈕、竹青確認鈕、琥珀提示鈕、硃砂危險鈕） */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 22px;
+  font-size: var(--text-base);
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  border: 1.5px solid transparent;
+  background-color: var(--bg-surface);
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  user-select: none;
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn.is-disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--paper-frost);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  color: #FFFFFF;
+}
+
+.btn-secondary {
+  background-color: var(--color-primary-soft);
+  border-color: var(--ink-indigo-500);
+  color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+  background-color: #D7E5F2;
+}
+
+.btn-outline {
+  background-color: var(--paper-frost);
+  border-color: var(--border-strong);
+  color: var(--color-primary);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-primary);
+  background-color: var(--paper-moon);
+}
+
+.btn-success {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+  color: #FFFFFF;
+}
+
+.btn-success:hover {
+  background-color: var(--color-success-hover);
+}
+
+.btn-warning {
+  background-color: var(--amber-700);
+  border-color: var(--amber-700);
+  color: #FFFFFF;
+}
+
+.btn-danger {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger);
+  color: #FFFFFF;
+}
+
+.btn-danger:hover {
+  background-color: var(--color-danger-dark);
+}
+
+.btn-sm {
+  padding: 8px 15px;
+  font-size: var(--text-sm);
+}
+
+.btn-lg {
+  padding: 15px 28px;
+  font-size: var(--text-md);
+}
+
+/* 3. 切換標籤與篩選膠囊 */
+.tab-group,
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tab-btn,
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-default);
+  background-color: var(--paper-frost);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.tab-btn:hover,
+.filter-chip:hover {
+  border-color: var(--color-primary-hover);
+  color: var(--color-primary);
+  background-color: var(--paper-moon);
+}
+
+.tab-btn.is-active,
+.tab-btn[data-active="true"],
+.filter-chip.is-active,
+.filter-chip[data-active="true"] {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--paper-frost);
+}
+
+/* 跨科切換膠囊 */
+.subject-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-default);
+  background-color: var(--paper-frost);
+  color: var(--text-primary);
+  font-size: 16.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.subject-pill:hover {
+  border-color: var(--color-primary);
+  text-decoration: none;
+}
+
+.subject-pill.is-active,
+.subject-pill[data-active="true"] {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.subject-pill[data-status="planned"] {
+  background-color: var(--paper-moon);
+  color: var(--text-secondary);
+  border-style: dashed;
+}
+
+/* 4. 語意化標籤與徽章（Tags & Status Chips） */
+.tag,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  background-color: var(--paper-moon);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+}
+
+.tag-geo {
+  background-color: var(--color-geo-soft);
+  color: var(--color-geo);
+  border-color: #BDD0E2;
+}
+
+.tag-hist {
+  background-color: var(--color-hist-soft);
+  color: var(--color-hist);
+  border-color: #DFC6B4;
+}
+
+.tag-civics {
+  background-color: var(--color-civics-soft);
+  color: var(--color-civics);
+  border-color: #B9D6D4;
+}
+
+.tag-success {
+  background-color: var(--bg-success);
+  color: var(--jade-700);
+  border-color: #B7D9C9;
+}
+
+.tag-warning {
+  background-color: var(--bg-warning);
+  color: var(--amber-800);
+  border-color: #E7CE9E;
+}
+
+.tag-danger {
+  background-color: var(--bg-danger);
+  color: var(--cinnabar-700);
+  border-color: #E8B8B8;
+}
+
+/* 5. 純 SVG 進度條元件（100% 零 Inline CSS） */
+.svg-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.svg-progress {
+  width: 100%;
+  height: 12px;
+  display: block;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+}
+
+.svg-progress-track {
+  fill: var(--paper-moon);
+}
+
+.svg-progress-fill {
+  fill: var(--color-primary);
+  transition: width var(--transition-normal);
+}
+
+.svg-progress[data-tone="jade"] .svg-progress-fill {
+  fill: var(--jade-600);
+}
+
+.svg-progress[data-tone="amber"] .svg-progress-fill {
+  fill: var(--amber-700);
+}
+
+/* 6. 課綱單元樹側邊欄（Unit Tree Navigation） */
+.unit-tree-group {
+  margin-bottom: var(--space-4);
+}
+
+.unit-grade-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background-color: var(--paper-warm);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: var(--text-base);
+  color: var(--color-primary);
+}
+
+.unit-tree-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.unit-tree-item {
+  margin: 0;
+}
+
+.unit-tree-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  color: var(--text-primary);
+  font-size: 16.5px;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.unit-tree-link:hover {
+  background-color: var(--paper-moon);
+  border-color: var(--border-default);
+  text-decoration: none;
+}
+
+.unit-tree-link.is-active,
+.unit-tree-link[data-active="true"] {
+  background-color: var(--color-primary);
+  color: var(--paper-frost);
+  font-weight: 700;
+  box-shadow: var(--shadow-xs);
+}
+
+.unit-mastery-dot {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  background-color: var(--paper-moon);
+  color: var(--text-muted);
+}
+
+.unit-mastery-dot[data-mastery="mastered"] {
+  background-color: var(--bg-success);
+  color: var(--jade-700);
+}
+
+.unit-mastery-dot[data-mastery="familiar"] {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.unit-mastery-dot[data-mastery="learning"] {
+  background-color: var(--bg-warning);
+  color: var(--amber-800);
+}
+
+/* 7. 課程重點圖文與因果思考卡片 */
+.concept-card {
+  padding: var(--space-5);
+  margin-bottom: var(--space-4);
+  background-color: var(--paper-frost);
+  border: 1px solid var(--border-default);
+  border-left: 5px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.concept-card[data-subject="history"] {
+  border-left-color: var(--color-hist);
+}
+
+.concept-title {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-3);
+  color: var(--color-primary);
+}
+
+.concept-body {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-3);
+}
+
+.exam-tip-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: var(--space-3) var(--space-4);
+  margin-top: var(--space-3);
+  background-color: var(--amber-50);
+  border: 1px solid #E8CFA1;
+  border-left: 4px solid var(--amber-700);
+  border-radius: var(--radius-md);
+  color: var(--charcoal-900);
+  font-size: var(--text-sm);
+}
+
+.causal-prompt-card {
+  padding: var(--space-5);
+  background-color: var(--paper-warm);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-4);
+}
+
+.causal-answer-panel {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  background-color: var(--paper-frost);
+  border: 1px solid var(--border-default);
+  border-left: 4px solid var(--jade-600);
+  border-radius: var(--radius-md);
+}
+
+/* 8. 跨科擴充卡片（Subject Registry Hub） */
+.subject-hub-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-5);
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.subject-hub-card[data-status="active"] {
+  border-top: 5px solid var(--color-primary);
+}
+
+.subject-hub-card[data-status="planned"] {
+  border-top: 5px solid var(--charcoal-300);
+  background-color: #FAF9F5;
+}
+
+/* 9. 空狀態與載入提示 */
+.empty-state {
+  text-align: center;
+  padding: var(--space-7) var(--space-5);
+  background-color: var(--bg-surface);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+}
+
+/* 10. Toast 回饋通知列 */
+.toast-container {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+}
+
+.toast-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  background-color: var(--paper-frost);
+  border: 1.5px solid var(--color-primary);
+  border-left-width: 6px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  color: var(--text-primary);
+}
+
+.toast-item[data-variant="success"],
+.toast-item[data-variant="achievement"] {
+  border-color: var(--jade-600);
+}
+
+.toast-item[data-variant="warning"] {
+  border-color: var(--amber-700);
+}
+
+.toast-item[data-variant="danger"] {
+  border-color: var(--cinnabar-600);
+}

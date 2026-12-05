@@ -1,0 +1,203 @@
+/* ==========================================================================
+   台灣國中會考整合式學習平台 — Design Tokens（中國傳統色／國畫色系定案）
+   零表情符號、零行內樣式、高對比大字體閱讀規範
+   ========================================================================== */
+
+:root {
+  /* 1. 字體堆疊：英數強制使用 Times New Roman，繁體中文使用微軟正黑體 */
+  --font-base: 'Times New Roman', 'Microsoft JhengHei', '微軟正黑體', sans-serif;
+  --font-heading: 'Times New Roman', 'Microsoft JhengHei', '微軟正黑體', sans-serif;
+  --font-numeric: 'Times New Roman', 'Microsoft JhengHei', sans-serif;
+
+  /* 2. 放大字級尺度（基礎內文 18px，確保長時間閱讀與圖表判讀清晰） */
+  --text-xs: 15px;
+  --text-sm: 16.5px;
+  --text-base: 18px;
+  --text-md: 19.5px;
+  --text-lg: 22px;
+  --text-xl: 26px;
+  --text-2xl: 32px;
+  --text-3xl: 38px;
+
+  /* 行高與字距 */
+  --leading-tight: 1.38;
+  --leading-normal: 1.75;
+  --leading-relaxed: 1.85;
+
+  /* 3. 中國傳統色／國畫色系核心色盤 */
+  /* 黛藍／靛青／青黛（主強調色、標題、主按鈕） */
+  --ink-indigo-900: #162B47;
+  --ink-indigo-800: #1E3A5F;
+  --ink-indigo-700: #2B4C7E;
+  --ink-indigo-600: #2F4F6F;
+  --ink-indigo-500: #3E658C;
+  --ink-indigo-100: #E6EEF5;
+  --ink-indigo-50: #F1F5F9;
+
+  /* 宣紙白／霜白／月白（畫布、卡片表面、斑馬紋底色） */
+  --paper-xuan: #F8F5EE;
+  --paper-warm: #F2EDE1;
+  --paper-frost: #FCFBF8;
+  --paper-moon: #F2F5F7;
+  --paper-zebra: #EBF0F4;
+  --paper-zebra-hover: #F3EFE3;
+
+  /* 竹青／松花綠（成功、正確、精熟狀態） */
+  --jade-700: #2E6149;
+  --jade-600: #3D7A5E;
+  --jade-500: #4A8B6F;
+  --jade-100: #E4F1EB;
+  --jade-50: #F0F7F4;
+
+  /* 琥珀／秋香／赭黃（警示、考點提示、標記待檢查、歷史古籍點綴） */
+  --amber-800: #8C5311;
+  --amber-700: #B8731A;
+  --amber-600: #C88A2E;
+  --amber-100: #FAEFD8;
+  --amber-50: #FDF8ED;
+
+  /* 赭石／檀褐（歷史科代表色） */
+  --ochre-800: #633B20;
+  --ochre-700: #7A4B2A;
+  --ochre-600: #96603B;
+  --ochre-100: #F6ECE4;
+
+  /* 硃砂／胭脂／絳紅（錯誤、危險、待加強警示） */
+  --cinnabar-800: #872120;
+  --cinnabar-700: #A62C2B;
+  --cinnabar-600: #B83B3B;
+  --cinnabar-100: #FCE9E9;
+  --cinnabar-50: #FEF4F4;
+
+  /* 蒼翠／青碧（公民與跨科擴充色） */
+  --teal-700: #2D5A56;
+  --teal-600: #3B736E;
+  --teal-100: #E5F1F0;
+
+  /* 濃墨／墨灰／煙灰（文字與邊框） */
+  --charcoal-900: #1C2228;
+  --charcoal-700: #4A525A;
+  --charcoal-500: #6C757D;
+  --charcoal-300: #AEB6BF;
+  --charcoal-200: #D4D8DC;
+  --charcoal-100: #E5E8EB;
+
+  /* 4. 語意化對應變數（供全站元件與 SVG 圖表統一引用） */
+  --bg-canvas: var(--paper-xuan);
+  --bg-surface: var(--paper-frost);
+  --bg-surface-alt: var(--paper-moon);
+  --bg-surface-warm: var(--paper-warm);
+  --bg-elevated: #FFFFFF;
+
+  --text-primary: var(--charcoal-900);
+  --text-secondary: var(--charcoal-700);
+  --text-muted: var(--charcoal-500);
+  --text-inverse: var(--paper-frost);
+
+  --border-subtle: var(--charcoal-100);
+  --border-default: var(--charcoal-200);
+  --border-strong: var(--charcoal-300);
+  --border-accent: var(--ink-indigo-700);
+
+  --color-primary: var(--ink-indigo-800);
+  --color-primary-hover: var(--ink-indigo-700);
+  --color-primary-soft: var(--ink-indigo-100);
+  --color-accent: var(--amber-700);
+
+  --color-geo: var(--ink-indigo-600);
+  --color-geo-soft: var(--ink-indigo-100);
+  --color-hist: var(--ochre-700);
+  --color-hist-soft: var(--ochre-100);
+  --color-civics: var(--teal-700);
+  --color-civics-soft: var(--teal-100);
+
+  --color-success: var(--jade-600);
+  --color-success-hover: var(--jade-500);
+  --bg-success: var(--jade-100);
+
+  --color-warning: var(--amber-700);
+  --color-warning-hover: var(--amber-600);
+  --bg-warning: var(--amber-100);
+
+  --color-danger: var(--cinnabar-600);
+  --color-danger-dark: var(--cinnabar-700);
+  --bg-danger: var(--cinnabar-100);
+
+  /* 5. 會考七等級印章專用色（國畫色階對映） */
+  --grade-a-pp: #1E3A5F;
+  --grade-a-p: #2B4C7E;
+  --grade-a: #2F5D7C;
+  --grade-b-pp: #3D7A5E;
+  --grade-b-p: #4A8B6F;
+  --grade-b: #B8731A;
+  --grade-c: #B83B3B;
+
+  /* 6. SVG 動態視覺與圖表專用色彩變數 */
+  --svg-map-ocean: #E6EFF6;
+  --svg-map-land: #EFECE2;
+  --svg-map-land-stroke: #7A8B99;
+  --svg-map-region: #D6E3EE;
+  --svg-map-region-hover: #ADC6DC;
+  --svg-map-region-active: #2B4C7E;
+  --svg-map-pin: #B83B3B;
+  --svg-map-pin-active: #1E3A5F;
+
+  --svg-climate-rain: #3E658C;
+  --svg-climate-rain-alt: #5E8B7E;
+  --svg-climate-temp: #B83B3B;
+  --svg-climate-temp-alt: #B8731A;
+  --svg-grid-stroke: #D4D8DC;
+
+  --svg-pyramid-male: #2B4C7E;
+  --svg-pyramid-female: #B85D43;
+
+  --svg-timeline-tw: #2F4F6F;
+  --svg-timeline-ea: #7A4B2A;
+  --svg-timeline-world: #3D7A5E;
+
+  --svg-radar-fill: rgba(43, 76, 126, 0.24);
+  --svg-radar-stroke: #1E3A5F;
+  --svg-radar-grid: #C8D0D8;
+
+  /* 7. 充裕間距與圓角、陰影尺度 */
+  --space-1: 6px;
+  --space-2: 10px;
+  --space-3: 14px;
+  --space-4: 18px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 52px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 3px rgba(28, 34, 40, 0.06);
+  --shadow-sm: 0 4px 12px rgba(30, 58, 95, 0.07);
+  --shadow-md: 0 8px 24px rgba(30, 58, 95, 0.10);
+  --shadow-lg: 0 16px 38px rgba(30, 58, 95, 0.14);
+
+  --transition-fast: 160ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-normal: 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* 學科區域主題微調支援 */
+[data-subject-theme="geography"],
+[data-subject-theme="geo"] {
+  --subject-accent: var(--color-geo);
+  --subject-accent-soft: var(--color-geo-soft);
+}
+
+[data-subject-theme="history"],
+[data-subject-theme="hist"] {
+  --subject-accent: var(--color-hist);
+  --subject-accent-soft: var(--color-hist-soft);
+}
+
+[data-subject-theme="civics"] {
+  --subject-accent: var(--color-civics);
+  --subject-accent-soft: var(--color-civics-soft);
+}
