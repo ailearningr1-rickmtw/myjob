@@ -1,19 +1,20 @@
 /**
- * 全域學習狀態、經驗等級、單元熟練度、能力雷達、錯題本與模擬考紀錄管理（state.js）
+ * 全域學習狀態、經驗等級、單元熟練度、能力雷達、錯題本與英語學習歷程管理（state.js）
  * 儲存機制：localStorage（鍵名 cap_social_state_v1）
- * 100% 對齊 GamificationService 與 MockExamEngine 之狀態結構（繁體中文、零表情符號、零 Inline CSS）
+ * 擴充支援：英語單字 SRS 間隔重複、單字錯字本、聽寫與寫作紀錄、英語六維度能力指標
+ * 100% 對齊 GamificationService、MockExamEngine 與英語模組契約（繁體中文、零表情符號、零 Inline CSS）
  */
 
 const STORAGE_KEY = 'cap_social_state_v1';
 
 export const LEVEL_LADDER = [
-  { level: 1, minXp: 0, title: '社會科見習生' },
-  { level: 2, minXp: 150, title: '史地探索員' },
-  { level: 3, minXp: 400, title: '圖表判讀手' },
-  { level: 4, minXp: 800, title: '經緯領航員' },
-  { level: 5, minXp: 1300, title: '時空考據家' },
+  { level: 1, minXp: 0, title: '會考見習生' },
+  { level: 2, minXp: 150, title: '跨科探索員' },
+  { level: 3, minXp: 400, title: '圖表語法手' },
+  { level: 4, minXp: 800, title: '經緯詞彙航員' },
+  { level: 5, minXp: 1300, title: '時空文獻考據家' },
   { level: 6, minXp: 2000, title: '會考素養達人' },
-  { level: 7, minXp: 3000, title: '全能社會宗師' }
+  { level: 7, minXp: 3000, title: '全能會考宗師' }
 ];
 
 export const RADAR_DIMENSIONS = [
@@ -24,6 +25,32 @@ export const RADAR_DIMENSIONS = [
   { id: 'world_hist', label: '世界史因果' },
   { id: 'civic_lit', label: '跨科史料素養' }
 ];
+
+export const ENG_RADAR_DIMENSIONS = [
+  { id: 'eng_vocab', label: '字彙搭配' },
+  { id: 'eng_grammar', label: '文法規則' },
+  { id: 'eng_syntax', label: '句型結構' },
+  { id: 'eng_listening', label: '聽力辨識' },
+  { id: 'eng_reading', label: '閱讀素養' },
+  { id: 'eng_writing', label: '聽寫與寫作' }
+];
+
+const SKILL_DIM_ALIAS_MAP = {
+  vocabulary: 'eng_vocab',
+  vocab: 'eng_vocab',
+  grammar: 'eng_grammar',
+  sentence: 'eng_syntax',
+  syntax: 'eng_syntax',
+  listening: 'eng_listening',
+  reading: 'eng_reading',
+  writing: 'eng_writing'
+};
+
+function normalizeRadarDim(dim) {
+  if (!dim) return '';
+  const key = String(dim).trim();
+  return SKILL_DIM_ALIAS_MAP[key] || key;
+}
 
 function getTodayIsoDate() {
   const now = new Date();
@@ -36,6 +63,15 @@ function getTodayIsoDate() {
 function getYesterdayIsoDate() {
   const d = new Date();
   d.setDate(d.getDate() - 1);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function addDaysIsoDate(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + Math.max(0, Math.round(Number(days) || 0)));
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
@@ -57,27 +93,31 @@ function createDefaultStreakState() {
   };
 }
 
-function createInitialState() {
+function createInitialDimensionStats() {
   const initialDims = {};
-  for (const dim of RADAR_DIMENSIONS) {
+  for (const dim of [...RADAR_DIMENSIONS, ...ENG_RADAR_DIMENSIONS]) {
     initialDims[dim.id] = { total: 0, attempted: 0, correct: 0 };
   }
+  return initialDims;
+}
 
+function createInitialState() {
   return {
-    version: '1.2.0',
+    version: '1.3.0',
     xp: 0,
     level: 1,
-    levelTitle: '社會科見習生',
+    levelTitle: '會考見習生',
     currentCombo: 0,
     bestCombo: 0,
     cardsMastered: 0,
     lastVisitedUnit: {
       geography: 'G7-U1',
-      history: 'H-7A-01'
+      history: 'H-7A-01',
+      english: 'eng-g7-u01'
     },
     badges: [],
     unitProgress: {},
-    dimensionStats: initialDims,
+    dimensionStats: createInitialDimensionStats(),
     mistakeBook: [],
     examHistory: [],
     questionHistory: {},
@@ -85,7 +125,10 @@ function createInitialState() {
     streak: createDefaultStreakState(),
     stageStars: {},
     defeatedBosses: [],
-    matchBestTimeSec: null
+    matchBestTimeSec: null,
+    engVocabSrs: {},
+    engVocabMistakes: {},
+    engWritingLog: []
   };
 }
 
@@ -169,6 +212,7 @@ export class StateManager {
       const merged = {
         ...fallback,
         ...parsed,
+        version: '1.3.0',
         xp: Math.max(0, Number(parsed.xp) || 0),
         bestCombo: Math.max(0, Number(parsed.bestCombo) || 0),
         cardsMastered: Math.max(0, Number(parsed.cardsMastered) || 0),
@@ -198,7 +242,10 @@ export class StateManager {
         },
         stageStars: parsed.stageStars && typeof parsed.stageStars === 'object' ? parsed.stageStars : {},
         defeatedBosses: Array.isArray(parsed.defeatedBosses) ? parsed.defeatedBosses : [],
-        matchBestTimeSec: typeof parsed.matchBestTimeSec === 'number' ? parsed.matchBestTimeSec : null
+        matchBestTimeSec: typeof parsed.matchBestTimeSec === 'number' ? parsed.matchBestTimeSec : null,
+        engVocabSrs: parsed.engVocabSrs && typeof parsed.engVocabSrs === 'object' ? parsed.engVocabSrs : {},
+        engVocabMistakes: parsed.engVocabMistakes && typeof parsed.engVocabMistakes === 'object' ? parsed.engVocabMistakes : {},
+        engWritingLog: Array.isArray(parsed.engWritingLog) ? parsed.engWritingLog : []
       };
 
       const lvl = resolveLevelInfo(merged.xp);
@@ -258,6 +305,9 @@ export class StateManager {
 
   setLastVisitedUnit(subject, unitId) {
     if (!subject || !unitId) return;
+    if (!this._state.lastVisitedUnit || typeof this._state.lastVisitedUnit !== 'object') {
+      this._state.lastVisitedUnit = {};
+    }
     this._state.lastVisitedUnit[subject] = unitId;
     this._persist();
   }
@@ -389,11 +439,12 @@ export class StateManager {
       this._recalcUnitMastery(entry);
     }
 
-    if (radarDimension) {
-      if (!this._state.dimensionStats[radarDimension]) {
-        this._state.dimensionStats[radarDimension] = { total: 0, attempted: 0, correct: 0 };
+    const normalizedDim = normalizeRadarDim(radarDimension);
+    if (normalizedDim) {
+      if (!this._state.dimensionStats[normalizedDim]) {
+        this._state.dimensionStats[normalizedDim] = { total: 0, attempted: 0, correct: 0 };
       }
-      const dimStat = this._state.dimensionStats[radarDimension];
+      const dimStat = this._state.dimensionStats[normalizedDim];
       dimStat.total = (Number(dimStat.total) || 0) + 1;
       dimStat.attempted = dimStat.total;
       if (isCorrect) {
@@ -490,6 +541,176 @@ export class StateManager {
     });
   }
 
+  /* ---------- 英語單字 SRS 間隔重複與單字錯字本 ---------- */
+
+  getVocabSrsEntry(wordId) {
+    const map = this._state.engVocabSrs || {};
+    const entry = map[wordId];
+    if (!entry) {
+      return {
+        wordId,
+        easiness: 2.5,
+        interval: 0,
+        repetitions: 0,
+        nextReview: null,
+        lastReviewedAt: null,
+        lastQuality: null
+      };
+    }
+    return { ...entry };
+  }
+
+  recordVocabSrsReview(wordId, quality = 4) {
+    if (!wordId) return null;
+    if (!this._state.engVocabSrs || typeof this._state.engVocabSrs !== 'object') {
+      this._state.engVocabSrs = {};
+    }
+
+    const q = Math.max(0, Math.min(5, Math.round(Number(quality) || 0)));
+    const prev = this.getVocabSrsEntry(wordId);
+    let easiness = Number(prev.easiness) || 2.5;
+    let interval = Number(prev.interval) || 0;
+    let repetitions = Number(prev.repetitions) || 0;
+
+    if (q < 3) {
+      repetitions = 0;
+      interval = 1;
+    } else {
+      if (repetitions === 0) {
+        interval = 1;
+      } else if (repetitions === 1) {
+        interval = 6;
+      } else {
+        interval = Math.max(1, Math.round(interval * easiness));
+      }
+      repetitions += 1;
+    }
+
+    easiness = easiness + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02));
+    if (easiness < 1.3) easiness = 1.3;
+    easiness = Math.round(easiness * 100) / 100;
+
+    const updated = {
+      wordId,
+      easiness,
+      interval,
+      repetitions,
+      nextReview: addDaysIsoDate(interval),
+      lastReviewedAt: new Date().toISOString(),
+      lastQuality: q
+    };
+    this._state.engVocabSrs[wordId] = updated;
+
+    // 同步紀錄英語字彙維度與每日進度
+    const isCorrect = q >= 3;
+    this.recordUnitAnswer('', isCorrect, 'eng_vocab');
+    if (isCorrect) {
+      this._state.cardsMastered = (Number(this._state.cardsMastered) || 0) + 1;
+    }
+    if (this._state.streak && this._state.streak.dailyQuests) {
+      this._state.streak.dailyQuests.lessonOrChallenge = true;
+    }
+    this._persist();
+    return { ...updated };
+  }
+
+  getDueVocabIds(wordIds = []) {
+    const today = getTodayIsoDate();
+    const map = this._state.engVocabSrs || {};
+    return (Array.isArray(wordIds) ? wordIds : []).filter((id) => {
+      const entry = map[id];
+      if (!entry || !entry.nextReview) return true;
+      return entry.nextReview <= today;
+    });
+  }
+
+  recordVocabMistake(wordId, word = '', userInput = '') {
+    if (!wordId) return null;
+    if (!this._state.engVocabMistakes || typeof this._state.engVocabMistakes !== 'object') {
+      this._state.engVocabMistakes = {};
+    }
+    const prev = this._state.engVocabMistakes[wordId];
+    const next = {
+      wordId,
+      word: word || prev?.word || '',
+      wrongCount: (Number(prev?.wrongCount) || 0) + 1,
+      consecutiveCorrect: 0,
+      cleared: false,
+      lastWrongInput: String(userInput || prev?.lastWrongInput || ''),
+      lastWrongAt: new Date().toISOString()
+    };
+    this._state.engVocabMistakes[wordId] = next;
+    this._persist();
+    return { ...next };
+  }
+
+  resolveVocabMistake(wordId, isCorrect) {
+    if (!wordId || !this._state.engVocabMistakes) return null;
+    const item = this._state.engVocabMistakes[wordId];
+    if (!item) return null;
+    if (isCorrect) {
+      item.consecutiveCorrect = (Number(item.consecutiveCorrect) || 0) + 1;
+      if (item.consecutiveCorrect >= 2) {
+        item.cleared = true;
+      }
+    } else {
+      item.wrongCount = (Number(item.wrongCount) || 0) + 1;
+      item.consecutiveCorrect = 0;
+      item.cleared = false;
+      item.lastWrongAt = new Date().toISOString();
+    }
+    this._persist();
+    return { ...item };
+  }
+
+  getVocabMistakes(filters = {}) {
+    const list = Object.values(this._state.engVocabMistakes || {});
+    return list.filter((item) => {
+      if (filters.status === 'pending' && item.cleared) return false;
+      if (filters.status === 'cleared' && !item.cleared) return false;
+      return true;
+    });
+  }
+
+  /* ---------- 英語聽寫、造句與句構實驗室紀錄 ---------- */
+
+  recordEngWriting(entry) {
+    if (!entry || typeof entry !== 'object') return null;
+    if (!Array.isArray(this._state.engWritingLog)) {
+      this._state.engWritingLog = [];
+    }
+    const score = Math.max(0, Math.min(100, Math.round(Number(entry.score) || 0)));
+    const record = {
+      id: entry.id || `eng-write-${Date.now()}`,
+      timestamp: entry.timestamp || new Date().toISOString(),
+      mode: entry.mode || 'writing',
+      unitId: entry.unitId || '',
+      prompt: String(entry.prompt || ''),
+      userInput: String(entry.userInput || ''),
+      score,
+      issuesCount: Number(entry.issuesCount) || 0,
+      feedbackSummary: String(entry.feedbackSummary || '')
+    };
+
+    this._state.engWritingLog.unshift(record);
+    if (this._state.engWritingLog.length > 50) {
+      this._state.engWritingLog = this._state.engWritingLog.slice(0, 50);
+    }
+
+    const skillDim = entry.mode === 'dictation' ? 'eng_listening' : entry.mode === 'syntax' ? 'eng_syntax' : 'eng_writing';
+    this.recordUnitAnswer(entry.unitId || '', score >= 70, skillDim);
+    if (entry.mode === 'dictation') {
+      this.recordUnitAnswer('', score >= 70, 'eng_writing');
+    }
+
+    this._persist();
+    return record;
+  }
+
+  getEngWritingLog() {
+    return Array.isArray(this._state.engWritingLog) ? [...this._state.engWritingLog] : [];
+  }
+
   unlockBadge(badgeId) {
     if (!badgeId) return false;
     if (!Array.isArray(this._state.badges)) {
@@ -510,7 +731,8 @@ export class StateManager {
     const record = {
       id: examReport.id || `exam-${Date.now()}`,
       date: examReport.date || examReport.timestamp || new Date().toISOString(),
-      modeName: examReport.modeName || examReport.title || '國中會考社會科模擬測驗',
+      modeName: examReport.modeName || examReport.title || '國中會考模擬測驗',
+      subject: examReport.subject || 'social',
       total,
       totalCount: total,
       correctCount,

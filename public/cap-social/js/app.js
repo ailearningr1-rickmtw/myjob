@@ -1,9 +1,9 @@
 /**
  * 台灣國中教育會考整合學習平台 — 應用主控制器（app.js）
  * 職責：
- * 1. 非同步相對路徑讀取並正規化 subjects / lessons / questions JSON 資料集（含安全離線備援）
+ * 1. 非同步相對路徑讀取並正規化 subjects / lessons / vocab / questions JSON 資料集（含安全離線備援）
  * 2. 協調頂部明確標題導覽列、跨科切換列與個人即時 XP 狀態同步
- * 3. 完整串接路由與 geoVisuals、histVisuals、gamification、mockExam 四大核心引擎
+ * 3. 完整串接路由與 geoVisuals、histVisuals、gamification、mockExam 及英語模組（engAudio、engGrammarLab、engVocabGame）
  * 嚴格遵守：繁體中文（台灣）、零表情符號、零 Inline CSS、全相對路徑
  */
 
@@ -140,16 +140,31 @@ const FALLBACK_SUBJECTS_CONFIG = {
       domain_id: 'english_lang',
       name: '英語文科',
       short_name: '英語',
-      status: 'planned',
+      status: 'active',
       grades: [7, 8, 9],
       grade_themes: {
-        7: '基礎核心字彙、日常溝通句型與現在過去時態應用',
-        8: '連接詞子句、動狀詞、比較級與生活圖表短文閱讀',
-        9: '關係代名詞、被動語態、完成式與會考長篇閱讀克漏字整合'
+        7: '基礎核心字彙、be動詞與一般動詞時態、祈使句、疑問詞與日常溝通句型',
+        8: '過去進行式與未來式、不定詞動名詞、比較級最高級、感官使役動詞與連接詞子句',
+        9: '現在完成式、被動語態、關係代名詞、間接問句與會考長篇閱讀克漏字整合'
       },
       icon_id: 'language',
       theme_token: 'english',
-      data_endpoints: null
+      data_endpoints: {
+        lessons: './data/english_lessons.json',
+        vocab: './data/english_vocab.json',
+        questions: './data/english_questions.json'
+      },
+      capabilities: [
+        'unit_tree',
+        'audio_tts',
+        'sentence_blueprint',
+        'grammar_lab',
+        'vocab_srs',
+        'paragraph_memory',
+        'listening_exam',
+        'flashcards',
+        'mock_exam'
+      ]
     },
     {
       id: 'math',
@@ -193,6 +208,14 @@ async function fetchJsonSafe(relativeUrl, fallbackValue) {
     return await res.json();
   } catch (_err) {
     return fallbackValue;
+  }
+}
+
+async function importModuleSafe(relativeModulePath) {
+  try {
+    return await import(relativeModulePath);
+  } catch (_err) {
+    return null;
   }
 }
 
@@ -260,14 +283,25 @@ function normalizeLessonItem(ls, defaultSubject) {
 }
 
 async function loadAllDatasets() {
-  const [subjectsRaw, geoLessonsRaw, geoQuestionsRaw, histLessonsRaw, histQuestionsRaw] =
-    await Promise.all([
-      fetchJsonSafe('./data/subjects.json', FALLBACK_SUBJECTS_CONFIG),
-      fetchJsonSafe('./data/geography_lessons.json', { lessons: [] }),
-      fetchJsonSafe('./data/geography_questions.json', { question_groups: [], questions: [] }),
-      fetchJsonSafe('./data/history_lessons.json', { lessons: [] }),
-      fetchJsonSafe('./data/history_questions.json', { question_groups: [], questions: [] })
-    ]);
+  const [
+    subjectsRaw,
+    geoLessonsRaw,
+    geoQuestionsRaw,
+    histLessonsRaw,
+    histQuestionsRaw,
+    engLessonsRaw,
+    engQuestionsRaw,
+    engVocabRaw
+  ] = await Promise.all([
+    fetchJsonSafe('./data/subjects.json', FALLBACK_SUBJECTS_CONFIG),
+    fetchJsonSafe('./data/geography_lessons.json', { lessons: [] }),
+    fetchJsonSafe('./data/geography_questions.json', { question_groups: [], questions: [] }),
+    fetchJsonSafe('./data/history_lessons.json', { lessons: [] }),
+    fetchJsonSafe('./data/history_questions.json', { question_groups: [], questions: [] }),
+    fetchJsonSafe('./data/english_lessons.json', { lessons: [] }),
+    fetchJsonSafe('./data/english_questions.json', { question_groups: [], questions: [] }),
+    fetchJsonSafe('./data/english_vocab.json', { levels: [], paragraphs: [], words: [] })
+  ]);
 
   const subjectsConfig =
     subjectsRaw && Array.isArray(subjectsRaw.subjects) ? subjectsRaw : FALLBACK_SUBJECTS_CONFIG;
@@ -278,12 +312,18 @@ async function loadAllDatasets() {
   const historyLessonsList = extractArray(histLessonsRaw, 'lessons', ['units', 'data']).map((u) =>
     normalizeLessonItem(u, 'history')
   );
+  const englishLessonsList = extractArray(engLessonsRaw, 'lessons', ['units', 'data']).map((u) =>
+    normalizeLessonItem(u, 'english')
+  );
 
   const geographyQuestionsList = extractArray(geoQuestionsRaw, 'questions', ['items', 'data']).map(
     (q) => normalizeQuestionItem(q, 'geography')
   );
   const historyQuestionsList = extractArray(histQuestionsRaw, 'questions', ['items', 'data']).map(
     (q) => normalizeQuestionItem(q, 'history')
+  );
+  const englishQuestionsList = extractArray(engQuestionsRaw, 'questions', ['items', 'data']).map(
+    (q) => normalizeQuestionItem(q, 'english')
   );
 
   const geographyGroupsList = extractArray(geoQuestionsRaw, 'question_groups', [
@@ -294,15 +334,29 @@ async function loadAllDatasets() {
     'questionGroups',
     'groups'
   ]).map((g) => normalizeGroupItem(g, 'history'));
+  const englishGroupsList = extractArray(engQuestionsRaw, 'question_groups', [
+    'questionGroups',
+    'groups'
+  ]).map((g) => normalizeGroupItem(g, 'english'));
+
+  const englishVocabData = {
+    levels: Array.isArray(engVocabRaw?.levels) ? engVocabRaw.levels : [],
+    paragraphs: Array.isArray(engVocabRaw?.paragraphs) ? engVocabRaw.paragraphs : [],
+    words: extractArray(engVocabRaw, 'words', ['vocab', 'items', 'data'])
+  };
 
   return {
     subjectsConfig,
     geographyLessonsList,
     historyLessonsList,
+    englishLessonsList,
     geographyQuestionsList,
     historyQuestionsList,
+    englishQuestionsList,
     geographyGroupsList,
-    historyGroupsList
+    historyGroupsList,
+    englishGroupsList,
+    englishVocabData
   };
 }
 
@@ -311,7 +365,6 @@ function renderGeoExplorePage(container, context) {
   const { dataset, stateManager, gamification, router, toast } = context;
   const widgets = [];
 
-  // 彙整課程內氣候測站供探索室使用
   const collectedStations = [];
   for (const ls of dataset.geographyLessonsList) {
     const visuals = ls.visuals || ls.interactive_visuals || [];
@@ -415,7 +468,6 @@ function renderHistExplorePage(container, context) {
   const { dataset, stateManager, gamification, router, toast } = context;
   const widgets = [];
 
-  // 彙整歷史課程內所有時間軸事件、因果圖與史料卡
   const mergedEvents = [];
   const seenIds = new Set();
   let sampleCausal = null;
@@ -520,6 +572,130 @@ function renderHistExplorePage(container, context) {
   };
 }
 
+/* ---------- 英語 4000 單字遊戲與段落記憶館（#/english/vocab） ---------- */
+async function renderEnglishVocabPage(container, context) {
+  const { dataset, stateManager, gamification, route, router, toast } = context;
+  const mode = route.params.mode || route.query?.mode || 'srs';
+  const level = route.query?.level || 'all';
+  const unitId = route.query?.unit || null;
+
+  container.innerHTML = `
+    <section class="page-title-banner" data-subject="english">
+      <div>
+        <div class="page-banner-meta">
+          ${getIconSvg('cards', 18)}
+          <span>1200 / 2000 / 3000 / 4000 分級詞彙 ・ SM-2 間隔重複與段落語境記憶</span>
+        </div>
+        <h1 class="page-banner-heading">英語 4000 單字遊戲與段落記憶館</h1>
+        <p class="page-banner-desc">
+          整合教育部會考必備 1200/2000 字至進階 4000 字，提供 SM-2 間隔重複排程、真實短文段落語境記憶、聽音拼寫、閃卡例句朗讀、英中配對消消樂與錯字特訓。
+        </p>
+      </div>
+      <div class="page-banner-actions">
+        <a href="#/learn/english" class="btn btn-turquoise">前往英語文法課程</a>
+        <a href="#/english/lab" class="btn btn-outline">聽寫寫作實驗室</a>
+        <a href="#/exam/english_full" class="btn btn-outline">英語全真模擬考</a>
+      </div>
+    </section>
+    <div id="english-vocab-mount"></div>
+  `;
+
+  const mount = container.querySelector('#english-vocab-mount');
+  if (!mount) return null;
+
+  const [vocabMod, audioMod] = await Promise.all([
+    importModuleSafe('./modules/engVocabGame.js'),
+    importModuleSafe('./modules/engAudio.js')
+  ]);
+
+  if (!vocabMod || typeof vocabMod.EngVocabGame !== 'function') {
+    mount.innerHTML = `
+      <div class="empty-state">
+        <h3>正在初始化 4000 單字遊戲與段落記憶引擎</h3>
+        <p>單字遊戲互動模組（engVocabGame.js）尚未載入或同步建置中，請稍候重新整理，或先前往英語課程與模擬評量中心。</p>
+      </div>
+    `;
+    return null;
+  }
+
+  const game = new vocabMod.EngVocabGame(mount, {
+    mode,
+    level,
+    unitId,
+    vocabData: dataset.englishVocabData,
+    lessons: dataset.englishLessonsList,
+    stateManager,
+    gamification,
+    audioService: audioMod?.engAudio || null,
+    onNavigate: (h) => router.navigate(h),
+    onNotify: (m) => toast.show(m)
+  });
+  game.render();
+  return game;
+}
+
+/* ---------- 英語聽寫與寫作校正實驗室（#/english/lab） ---------- */
+async function renderEnglishLabPage(container, context) {
+  const { dataset, stateManager, gamification, route, router, toast } = context;
+  const mode = route.params.mode || route.query?.mode || 'dictation';
+  const unitId = route.query?.unit || stateManager.getState().lastVisitedUnit?.english || null;
+  const lessons = dataset.englishLessonsList || [];
+  const activeLesson = unitId ? lessons.find((l) => l.id === unitId) || null : null;
+
+  container.innerHTML = `
+    <section class="page-title-banner" data-subject="english">
+      <div>
+        <div class="page-banner-meta">
+          ${getIconSvg('headphones', 18)}
+          <span>Web Speech 原音朗讀 ・ 逐字聽寫比對 ・ 即時規則式語法與台式英文校正</span>
+        </div>
+        <h1 class="page-banner-heading">英語聽寫與寫作校正實驗室</h1>
+        <p class="page-banner-desc">
+          透過慢速與常速語音重複聆聽句子進行聽寫訓練，並練習英語造句與句子重組，系統即時偵測主詞動詞一致、時態標記、冠詞與常見台式英文並給予具體修改建議。
+        </p>
+      </div>
+      <div class="page-banner-actions">
+        <a href="#/learn/english" class="btn btn-turquoise">返回英語文法課程</a>
+        <a href="#/english/vocab" class="btn btn-outline">4000 單字記憶館</a>
+        <a href="#/profile" class="btn btn-outline">查看寫作練習紀錄</a>
+      </div>
+    </section>
+    <div id="english-lab-mount"></div>
+  `;
+
+  const mount = container.querySelector('#english-lab-mount');
+  if (!mount) return null;
+
+  const [labMod, audioMod] = await Promise.all([
+    importModuleSafe('./modules/engGrammarLab.js'),
+    importModuleSafe('./modules/engAudio.js')
+  ]);
+
+  if (!labMod || typeof labMod.EngGrammarLab !== 'function') {
+    mount.innerHTML = `
+      <div class="empty-state">
+        <h3>正在初始化英語聽寫與寫作校正實驗室</h3>
+        <p>文法實驗室模組（engGrammarLab.js）尚未載入或同步建置中，請稍候重新整理。</p>
+      </div>
+    `;
+    return null;
+  }
+
+  const lab = new labMod.EngGrammarLab(mount, {
+    mode,
+    unitId,
+    lesson: activeLesson,
+    lessons,
+    stateManager,
+    gamification,
+    audioService: audioMod?.engAudio || null,
+    onNavigate: (h) => router.navigate(h),
+    onNotify: (m) => toast.show(m)
+  });
+  lab.render();
+  return lab;
+}
+
 /* ---------- 遊戲闖關區（#/arena 與 #/arena/:mode） ---------- */
 function renderArenaPage(container, context) {
   const { dataset, stateManager, gamification, route, router, toast } = context;
@@ -551,7 +727,7 @@ function renderArenaPage(container, context) {
         <a href="#/arena/quest_map" class="btn btn-gold btn-sm">山河征途地圖</a>
         <a href="#/arena/boss_battle" class="btn btn-danger btn-sm">會考魔王對決</a>
         <a href="#/arena/match_rush" class="btn btn-primary btn-sm">配對消消樂</a>
-        <a href="#/profile" class="btn btn-outline btn-sm">徽章與雷達</a>
+        <a href="#/english/vocab" class="btn btn-turquoise btn-sm">英語單字記憶館</a>
       </div>
     </section>
     <div id="arena-runner-mount"></div>
@@ -568,8 +744,10 @@ function renderArenaPage(container, context) {
     data: {
       geographyLessons: dataset.geographyLessonsList,
       historyLessons: dataset.historyLessonsList,
+      englishLessons: dataset.englishLessonsList,
       geographyQuestions: dataset.geographyQuestionsList,
-      historyQuestions: dataset.historyQuestionsList
+      historyQuestions: dataset.historyQuestionsList,
+      englishQuestions: dataset.englishQuestionsList
     },
     onNavigate: (h) => router.navigate(h),
     onNotify: (m) => toast.show(m)
@@ -580,25 +758,27 @@ function renderArenaPage(container, context) {
 }
 
 /* ---------- 仿 108–115 國中會考模擬考系統（#/exam 與 #/exam/:mode） ---------- */
-function renderExamPage(container, context) {
+async function renderExamPage(container, context) {
   const { dataset, stateManager, gamification, route, router, toast } = context;
   const presetMode = route.params.mode || route.query?.preset || 'lobby';
+  const isEnglishPreset = String(presetMode).startsWith('english');
 
   container.innerHTML = `
-    <section class="page-title-banner">
+    <section class="page-title-banner" data-subject="${isEnglishPreset ? 'english' : 'social'}">
       <div>
         <div class="page-banner-meta">
           ${getIconSvg('clipboard', 18)}
           <span>108–115 年國民中學教育會考（CAP）擬真評量與七等級估算系統</span>
         </div>
-        <h1 class="page-banner-heading">國中教育會考社會科模擬評量中心</h1>
+        <h1 class="page-banner-heading">國中教育會考跨科模擬評量中心</h1>
         <p class="page-banner-desc">
-          完整支援「單題＋閱讀圖表史料題組」雙欄考卷配置、擬真題號作答卡、標記待檢查、70分鐘倒數計時及 A++ 至 C 等級換算與單元弱點診斷。
+          支援社會科全真模擬考（地理＋歷史），以及英語科全真聽力閱讀模擬、108–115 歷屆真題演練與跨單元文法主題測驗，交卷即時換算 A++ 至 C 等級與弱點診斷。
         </p>
       </div>
       <div class="page-banner-actions">
-        <a href="#/notebook" class="btn btn-outline">開啟智慧錯題本</a>
-        <a href="#/profile" class="btn btn-outline">查閱歷史成績單</a>
+        <a href="#/exam/english_full" class="btn btn-turquoise btn-sm">英語全真聽讀模考</a>
+        <a href="#/exam/english_past" class="btn btn-outline btn-sm">英語歷屆真題</a>
+        <a href="#/notebook" class="btn btn-outline btn-sm">開啟智慧錯題本</a>
       </div>
     </section>
     <div id="mock-exam-mount"></div>
@@ -607,17 +787,25 @@ function renderExamPage(container, context) {
   const mount = container.querySelector('#mock-exam-mount');
   if (!mount) return null;
 
+  const audioMod = await importModuleSafe('./modules/engAudio.js');
+
   const engine = new MockExamEngine(mount, {
     mode: presetMode,
+    yearFilter: route.query?.year || null,
+    topicFilter: route.query?.topic || null,
     stateManager,
     gamification,
+    audioService: audioMod?.engAudio || null,
     data: {
       geographyLessons: dataset.geographyLessonsList,
       historyLessons: dataset.historyLessonsList,
+      englishLessons: dataset.englishLessonsList,
       geographyQuestions: dataset.geographyQuestionsList,
       historyQuestions: dataset.historyQuestionsList,
+      englishQuestions: dataset.englishQuestionsList,
       geographyGroups: dataset.geographyGroupsList,
-      historyGroups: dataset.historyGroupsList
+      historyGroups: dataset.historyGroupsList,
+      englishGroups: dataset.englishGroupsList
     },
     onNavigate: (h) => router.navigate(h),
     onNotify: (m) => toast.show(m)
@@ -675,6 +863,10 @@ async function bootstrapApp() {
     .register('/subjects', (r) => renderSubjectHubView(mainEl, buildContext(r)))
     .register('/learn/:subjectId', (r) => renderLessonView(mainEl, buildContext(r)))
     .register('/learn/:subjectId/:unitId', (r) => renderLessonView(mainEl, buildContext(r)))
+    .register('/english/vocab', (r) => renderEnglishVocabPage(mainEl, buildContext(r)))
+    .register('/english/vocab/:mode', (r) => renderEnglishVocabPage(mainEl, buildContext(r)))
+    .register('/english/lab', (r) => renderEnglishLabPage(mainEl, buildContext(r)))
+    .register('/english/lab/:mode', (r) => renderEnglishLabPage(mainEl, buildContext(r)))
     .register('/explore/map', (r) => renderGeoExplorePage(mainEl, buildContext(r)))
     .register('/explore/timeline', (r) => renderHistExplorePage(mainEl, buildContext(r)))
     .register('/arena', (r) => renderArenaPage(mainEl, buildContext(r)))

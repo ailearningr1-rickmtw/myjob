@@ -1,17 +1,71 @@
 /**
  * 課綱深度互動學習視圖（lessonView.js）
- * 重點標示大改版：
- * 1. 本單元 30 秒必考速覽卡（色帶聚焦）＋ 高對比朱砂／赤金印章標籤（必考核心／歷屆高頻／易錯陷阱）
- * 2. 自動對關鍵名詞、年代、條約、引號重點套用 <mark class="kw-highlight"> 螢光底線高亮
- * 3. 一鍵切換「遮罩背誦模式（Cloze 挖空自測）」，學生可逐一點擊遮罩方塊翻開核對記憶
- * 4. 朱筆提醒盒與分步驟因果流程卡 + Kahoot 國畫四色高辨識隨堂演練
- * 遵循規範：繁體中文、零表情符號、零 Inline CSS
+ * 跨科支援：地理科、歷史科、英語文科（文法句構理解、台式英文診斷、語音朗讀、內嵌聽寫造句校正）
+ * 遵循規範：繁體中文、零表情符號、零 Inline CSS、全相對路徑
  */
 
 import { getIconSvg } from './icons.js';
 import { buildSvgProgressBar } from './kpiBanner.js';
 import { GeoMapExplorer, ClimateChartWidget, GeoDiagramWidget } from '../modules/geoVisuals.js';
 import { HistTimelineWidget, CausalGraphWidget, SourceCardViewer } from '../modules/histVisuals.js';
+
+let cachedEngAudioMod = null;
+let cachedEngLabMod = null;
+
+async function loadEngAudioModule() {
+  if (cachedEngAudioMod !== null) return cachedEngAudioMod;
+  try {
+    cachedEngAudioMod = await import('../modules/engAudio.js');
+  } catch (_err) {
+    cachedEngAudioMod = false;
+  }
+  return cachedEngAudioMod;
+}
+
+async function loadEngLabModule() {
+  if (cachedEngLabMod !== null) return cachedEngLabMod;
+  try {
+    cachedEngLabMod = await import('../modules/engGrammarLab.js');
+  } catch (_err) {
+    cachedEngLabMod = false;
+  }
+  return cachedEngLabMod;
+}
+
+async function speakEnglishFallback(text, rate = 0.95) {
+  const cleanText = String(text || '').trim();
+  if (!cleanText) return false;
+  const mod = await loadEngAudioModule();
+  if (mod && mod.engAudio && typeof mod.engAudio.speak === 'function') {
+    await mod.engAudio.speak(cleanText, { rate });
+    return true;
+  }
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = 'en-US';
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
+      return true;
+    } catch (_err) {
+      return false;
+    }
+  }
+  return false;
+}
+
+function stopEnglishSpeech() {
+  if (cachedEngAudioMod && cachedEngAudioMod.engAudio && typeof cachedEngAudioMod.engAudio.stop === 'function') {
+    cachedEngAudioMod.engAudio.stop();
+  } else if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch (_err) {
+      // 忽略環境不支援錯誤
+    }
+  }
+}
 
 function escapeHtml(text) {
   return String(text ?? '')
@@ -21,13 +75,9 @@ function escapeHtml(text) {
     .replace(/"/g, '&quot;');
 }
 
-/**
- * 自動擷取單元關鍵詞並將課文內重點名詞／書名／年代／專有名詞轉為高亮標記 <mark class="kw-highlight">
- */
-function buildKeywordDictionary(lesson) {
+function buildKeywordDictionary(lesson, subjectId) {
   const dict = new Set();
 
-  // 從單元標籤、速記卡正面與關鍵字提示收集核心名詞
   if (Array.isArray(lesson.tags)) {
     lesson.tags.forEach((t) => {
       if (t && t.length >= 2) dict.add(String(t).trim());
@@ -39,25 +89,35 @@ function buildKeywordDictionary(lesson) {
     });
   }
 
-  // 常見高頻考點詞庫補強（涵蓋台灣108課綱史地專有名詞）
-  const commonExamTerms = [
-    '北回歸線', '東北季風', '西南季風', '迎風面', '背風面', '焚風', '地形雨',
-    '中央山脈', '雪山山脈', '花東縱谷', '嘉南平原', '沙岸', '岬灣海岸', '珊瑚礁海岸', '斷層海岸',
-    '等高線', '山脊', '山谷', '鞍部', '比例尺', '經緯度', '國際換日線', '扶養比', '人口金字塔',
-    '少子化', '高齡化', '集村', '散村', '地層下陷', '土石流', '三級階梯', '秦嶺－淮河',
-    '黑河－騰衝線', '經濟特區', '熱帶栽培業', '麻六甲海峽', '荷姆茲海峽', '蘇伊士運河',
-    '地中海型氣候', '溫帶海洋性氣候', '溫帶大陸性氣候', '熱帶莽原氣候', '北大西洋暖流',
-    '垂直氣候帶', '微笑曲線', '碳足跡', '長濱文化', '大坌坑文化', '卑南文化', '十三行文化',
-    '南島語族', '熱蘭遮城', '贌社', '王田制', '屯田制', '渡台禁令', '劃界封山', '土牛紅線',
-    '一府二鹿三艋舺', '開港通商', '牡丹社事件', '開山撫番', '六三法', '保甲制度', '嘉南大圳',
-    '蓬萊米', '皇民化運動', '台灣文化協會', '二二八事件', '三七五減租', '耕者有其田', '加工出口區',
-    '十大建設', '新竹科學園區', '解除戒嚴', '封建制度', '郡縣制', '百家爭鳴', '科舉制',
-    '東亞文化圈', '市舶司', '行省制', '隆慶開關', '廣州一口通商', '南京條約', '馬關條約',
-    '辛丑和約', '自強運動', '戊戌變法', '武昌起義', '五四運動', '文藝復興', '地理大發現',
-    '宗教改革', '科學革命', '啟蒙運動', '三權分立', '工業革命', '法國大革命', '新帝國主義',
-    '凡爾賽條約', '經濟大恐慌', '冷戰', '馬歇爾計畫'
-  ];
-  commonExamTerms.forEach((term) => dict.add(term));
+  if (subjectId === 'english') {
+    const englishTerms = [
+      '主詞', 'be動詞', '一般動詞', '助動詞', '現在簡單式', '過去簡單式', '現在進行式',
+      '過去進行式', '未來式', '現在完成式', '被動語態', '關係代名詞', '名詞子句',
+      '間接問句', '不定詞', '動名詞', '感官動詞', '使役動詞', '比較級', '最高級',
+      '附和句', '附加問句', '條件句', '連接詞', '介系詞', '可數名詞', '不可數名詞',
+      '第三人稱單數', '過去分詞', '現在分詞', '先行詞', '受格', '所有格'
+    ];
+    englishTerms.forEach((term) => dict.add(term));
+  } else {
+    const commonExamTerms = [
+      '北回歸線', '東北季風', '西南季風', '迎風面', '背風面', '焚風', '地形雨',
+      '中央山脈', '雪山山脈', '花東縱谷', '嘉南平原', '沙岸', '岬灣海岸', '珊瑚礁海岸', '斷層海岸',
+      '等高線', '山脊', '山谷', '鞍部', '比例尺', '經緯度', '國際換日線', '扶養比', '人口金字塔',
+      '少子化', '高齡化', '集村', '散村', '地層下陷', '土石流', '三級階梯', '秦嶺－淮河',
+      '黑河－騰衝線', '經濟特區', '熱帶栽培業', '麻六甲海峽', '荷姆茲海峽', '蘇伊士運河',
+      '地中海型氣候', '溫帶海洋性氣候', '溫帶大陸性氣候', '熱帶莽原氣候', '北大西洋暖流',
+      '垂直氣候帶', '微笑曲線', '碳足跡', '長濱文化', '大坌坑文化', '卑南文化', '十三行文化',
+      '南島語族', '熱蘭遮城', '贌社', '王田制', '屯田制', '渡台禁令', '劃界封山', '土牛紅線',
+      '一府二鹿三艋舺', '開港通商', '牡丹社事件', '開山撫番', '六三法', '保甲制度', '嘉南大圳',
+      '蓬萊米', '皇民化運動', '台灣文化協會', '二二八事件', '三七五減租', '耕者有其田', '加工出口區',
+      '十大建設', '新竹科學園區', '解除戒嚴', '封建制度', '郡縣制', '百家爭鳴', '科舉制',
+      '東亞文化圈', '市舶司', '行省制', '隆慶開關', '廣州一口通商', '南京條約', '馬關條約',
+      '辛丑和約', '自強運動', '戊戌變法', '武昌起義', '五四運動', '文藝復興', '地理大發現',
+      '宗教改革', '科學革命', '啟蒙運動', '三權分立', '工業革命', '法國大革命', '新帝國主義',
+      '凡爾賽條約', '經濟大恐慌', '冷戰', '馬歇爾計畫'
+    ];
+    commonExamTerms.forEach((term) => dict.add(term));
+  }
 
   return Array.from(dict)
     .filter((w) => w.length >= 2 && w.length <= 14)
@@ -68,7 +128,6 @@ function highlightExamText(rawText, keywordsList) {
   const escaped = escapeHtml(rawText);
   if (!escaped) return '';
 
-  // 先保護書名號《...》、引號『...』／「...」與西元年代／溫度百分比數字，避免巢狀替換
   const patternParts = [
     '《[^《》]{2,18}》',
     '『[^『』]{2,16}』',
@@ -112,7 +171,89 @@ function buildTableHtml(tableObj) {
   `;
 }
 
-function instantiateVisualWidget(hostEl, visualSpec, context) {
+function renderFallbackEnglishVisual(hostEl, visualSpec) {
+  const type = String(visualSpec?.type || visualSpec?.visualType || '').toLowerCase();
+  const title = escapeHtml(visualSpec?.title || '英語句構邏輯圖解');
+  const caption = escapeHtml(visualSpec?.caption || '');
+  let bodyHtml = '';
+
+  if (type === 'sentence_blueprint' && Array.isArray(visualSpec.tokens)) {
+    const chips = visualSpec.tokens
+      .map(
+        (tk) => `
+          <div class="eng-slot-chip" data-role="${escapeHtml(tk.role || 'modifier')}">
+            <strong>${escapeHtml(tk.text || '')}</strong>
+            <span class="section-subtitle">${escapeHtml(tk.labelZh || tk.role || '')}</span>
+          </div>
+        `
+      )
+      .join('');
+    bodyHtml = `
+      ${visualSpec.pattern ? `<p class="eng-formula-pattern">${escapeHtml(visualSpec.pattern)}</p>` : ''}
+      <div class="eng-formula-slots">${chips}</div>
+    `;
+  } else if (type === 'grammar_matrix' && Array.isArray(visualSpec.axes)) {
+    const nodes = visualSpec.axes
+      .map(
+        (ax) => `
+          <div class="eng-tense-node">
+            <strong>${escapeHtml(ax.tenseOrRule || '')}</strong>
+            <div class="section-subtitle">${escapeHtml(ax.formula || '')}</div>
+            <p>${escapeHtml(ax.exampleEn || '')}</p>
+            <div class="section-subtitle">${escapeHtml(ax.exampleZh || '')}</div>
+          </div>
+        `
+      )
+      .join('');
+    bodyHtml = `<div class="eng-tense-axis">${nodes}</div>`;
+  } else if (type === 'error_clinic' && Array.isArray(visualSpec.cases)) {
+    const cards = visualSpec.cases
+      .map(
+        (c) => `
+          <div class="eng-error-case-card">
+            <div><span class="eng-chinglish-wrong">${escapeHtml(c.wrongEn || '')}</span></div>
+            <div><span class="eng-chinglish-right">${escapeHtml(c.rightEn || '')}</span></div>
+            <p>${escapeHtml(c.diagnosisZh || '')}</p>
+          </div>
+        `
+      )
+      .join('');
+    bodyHtml = `<div>${cards}</div>`;
+  } else if (type === 'dialogue_lab' && Array.isArray(visualSpec.turns)) {
+    const turns = visualSpec.turns
+      .map(
+        (t) => `
+          <div class="eng-example-row">
+            <div>
+              <strong>${escapeHtml(t.name || t.speaker || 'Speaker')}:</strong>
+              <span>${escapeHtml(t.en || '')}</span>
+              <div class="section-subtitle">${escapeHtml(t.zh || '')}</div>
+            </div>
+            <button type="button" class="eng-audio-btn js-eng-speak-btn" data-speak="${escapeHtml(t.en || '')}">
+              ${getIconSvg('volume', 16)}
+              <span>朗讀</span>
+            </button>
+          </div>
+        `
+      )
+      .join('');
+    bodyHtml = `<div>${turns}</div>`;
+  }
+
+  hostEl.innerHTML = `
+    <div class="eng-diagram-stage">
+      <div class="section-header">
+        <div>
+          <h3 class="section-title">${title}</h3>
+          ${caption ? `<p class="section-subtitle">${caption}</p>` : ''}
+        </div>
+      </div>
+      ${bodyHtml}
+    </div>
+  `;
+}
+
+async function instantiateVisualWidget(hostEl, visualSpec, context, audioMod) {
   const rawType = String(visualSpec?.type || visualSpec?.visualType || visualSpec?.visual_type || '').toLowerCase();
   const payload = visualSpec?.data && typeof visualSpec.data === 'object'
     ? { ...visualSpec, ...visualSpec.data }
@@ -122,6 +263,7 @@ function instantiateVisualWidget(hostEl, visualSpec, context) {
     data: payload,
     stateManager: context.stateManager,
     gamification: context.gamification,
+    audioService: audioMod && audioMod.engAudio ? audioMod.engAudio : null,
     onNavigate: (hash) => context.router.navigate(hash),
     onNotify: (msg) => context.toast.show(msg)
   };
@@ -167,7 +309,133 @@ function instantiateVisualWidget(hostEl, visualSpec, context) {
     return w;
   }
 
+  if (['sentence_blueprint', 'grammar_matrix', 'error_clinic', 'dialogue_lab'].includes(rawType)) {
+    const labMod = await loadEngLabModule();
+    if (labMod && typeof labMod.EngSentenceDiagramWidget === 'function') {
+      const w = new labMod.EngSentenceDiagramWidget(hostEl, opts);
+      w.render();
+      return w;
+    }
+    renderFallbackEnglishVisual(hostEl, payload);
+    return null;
+  }
+
   return null;
+}
+
+function buildEnglishFormulasHtml(lesson) {
+  const formulas = Array.isArray(lesson.sentenceFormulas) ? lesson.sentenceFormulas : [];
+  if (formulas.length === 0) return '';
+
+  const cardsHtml = formulas
+    .map((f) => {
+      const slotsHtml = Array.isArray(f.breakdown)
+        ? `<div class="eng-formula-slots">${f.breakdown
+            .map(
+              (b) => `
+              <div class="eng-slot-chip" data-role="${escapeHtml(b.roleKey || 'modifier')}">
+                <strong>${escapeHtml(b.slot || '')}</strong>
+                <span class="section-subtitle">${escapeHtml(b.role || '')}</span>
+                <span>${escapeHtml(b.example || '')}</span>
+              </div>
+            `
+            )
+            .join('')}</div>`
+        : '';
+
+      const examplesHtml = Array.isArray(f.examples)
+        ? f.examples
+            .map(
+              (ex) => `
+              <div class="eng-example-row">
+                <div>
+                  <strong>${escapeHtml(ex.en || '')}</strong>
+                  <div class="section-subtitle">${escapeHtml(ex.zh || '')}</div>
+                </div>
+                <button type="button" class="eng-audio-btn js-eng-speak-btn" data-speak="${escapeHtml(ex.en || '')}">
+                  ${getIconSvg('volume', 16)}
+                  <span>朗讀例句</span>
+                </button>
+              </div>
+            `
+            )
+            .join('')
+        : '';
+
+      return `
+        <article class="eng-formula-card">
+          <span class="tag tag-english">${escapeHtml(f.label || '句型結構')}</span>
+          <div class="eng-formula-pattern">${escapeHtml(f.pattern || '')}</div>
+          ${slotsHtml}
+          ${examplesHtml}
+        </article>
+      `;
+    })
+    .join('');
+
+  return `
+    <section class="card card-english" aria-label="核心句型公式拆解與語音示範">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">${getIconSvg('puzzle', 22)} 句型結構公式拆解與原音示範</h2>
+          <p class="section-subtitle">透過語意積木理解句子組成位置，點擊右側按鈕可聆聽自然發音</p>
+        </div>
+      </div>
+      ${cardsHtml}
+    </section>
+  `;
+}
+
+function buildEnglishTrapsHtml(lesson) {
+  const traps = Array.isArray(lesson.chinglishTraps) ? lesson.chinglishTraps : [];
+  if (traps.length === 0) return '';
+
+  const rowsHtml = traps
+    .map(
+      (t) => `
+        <tr>
+          <td><span class="eng-chinglish-wrong">${escapeHtml(t.wrongEn || '')}</span></td>
+          <td>
+            <div class="filter-row">
+              <span class="eng-chinglish-right">${escapeHtml(t.rightEn || '')}</span>
+              <button type="button" class="eng-audio-btn js-eng-speak-btn" data-speak="${escapeHtml(t.rightEn || '')}">
+                ${getIconSvg('volume', 15)}
+                <span>聽正解</span>
+              </button>
+            </div>
+          </td>
+          <td>
+            <div>${escapeHtml(t.reasonZh || '')}</div>
+            ${t.tipZh ? `<div class="section-subtitle">破題提醒：${escapeHtml(t.tipZh)}</div>` : ''}
+          </td>
+        </tr>
+      `
+    )
+    .join('');
+
+  return `
+    <section class="card" aria-label="台式英文易錯陷阱對照表">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">${getIconSvg('alertTriangle', 22)} 台式英文常見誤區與正確句型對照表</h2>
+          <p class="section-subtitle">辨識中式直譯錯誤，避開會考高頻誘答選項</p>
+        </div>
+        <span class="seal-tag" data-seal="trap">必避陷阱</span>
+      </div>
+      <div class="table-responsive">
+        <table class="zebra-table">
+          <thead>
+            <tr>
+              <th>台式英文誤寫</th>
+              <th>道地正確寫法</th>
+              <th>語法成因與破解提示</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    </section>
+  `;
 }
 
 export function renderLessonView(container, context) {
@@ -183,11 +451,12 @@ export function renderLessonView(container, context) {
           <div class="page-banner-meta">Subject Registry 跨科擴充預留模組</div>
           <h1 class="page-banner-heading">${escapeHtml(displayName)} — 課綱架構預覽</h1>
           <p class="page-banner-desc">
-            本期核心實作為社會領域「地理科」與「歷史科」完整內容；「${escapeHtml(displayName)}」已完成路由、狀態儲存與題庫 Schema 對接預留。
+            目前開放完整內容為社會領域「地理科」、「歷史科」與語文領域「英語文科」；「${escapeHtml(displayName)}」已完成路由與題庫介面預留。
           </p>
         </div>
         <div class="page-banner-actions">
           <a href="#/subjects?focus=${encodeURIComponent(subjectId)}" class="btn btn-primary">檢視跨科課綱藍圖</a>
+          <a href="#/learn/english" class="btn btn-turquoise">前往英語科</a>
           <a href="#/learn/geography" class="btn btn-outline">前往地理科</a>
           <a href="#/learn/history" class="btn btn-outline">前往歷史科</a>
         </div>
@@ -196,17 +465,32 @@ export function renderLessonView(container, context) {
     return null;
   }
 
-  const lessons =
-    subjectId === 'history' ? dataset.historyLessonsList : dataset.geographyLessonsList;
-  const questions =
-    subjectId === 'history' ? dataset.historyQuestionsList : dataset.geographyQuestionsList;
+  let lessons = dataset.geographyLessonsList || [];
+  let questions = dataset.geographyQuestionsList || [];
+  if (subjectId === 'history') {
+    lessons = dataset.historyLessonsList || [];
+    questions = dataset.historyQuestionsList || [];
+  } else if (subjectId === 'english') {
+    lessons = dataset.englishLessonsList || [];
+    questions = dataset.englishQuestionsList || [];
+  }
 
   if (!lessons || lessons.length === 0) {
     container.innerHTML = `
-      <div class="empty-state">
-        <h2>正在準備${escapeHtml(subjectMeta.name)}課程資料</h2>
-        <p>課綱單元資料尚未載入或建置中，請稍候重新整理。</p>
-      </div>
+      <section class="page-title-banner" data-subject="${escapeHtml(subjectId)}">
+        <div>
+          <div class="page-banner-meta">${escapeHtml(subjectMeta.name)}教材同步準備中</div>
+          <h1 class="page-banner-heading">正在準備${escapeHtml(subjectMeta.name)}課綱單元資料</h1>
+          <p class="page-banner-desc">
+            英語單元教材檔案尚未載入完成；您可先前往 4000 單字遊戲館、聽寫寫作實驗室，或切換至地理與歷史課程。
+          </p>
+        </div>
+        <div class="page-banner-actions">
+          <a href="#/english/vocab" class="btn btn-turquoise">前往 4000 單字記憶館</a>
+          <a href="#/english/lab" class="btn btn-primary">前往聽寫寫作實驗室</a>
+          <a href="#/home" class="btn btn-outline">返回總覽</a>
+        </div>
+      </section>
     `;
     return null;
   }
@@ -229,6 +513,7 @@ export function renderLessonView(container, context) {
   const mountedWidgets = [];
 
   const cleanupWidgets = () => {
+    stopEnglishSpeech();
     while (mountedWidgets.length > 0) {
       const w = mountedWidgets.pop();
       if (w && typeof w.destroy === 'function') {
@@ -241,14 +526,27 @@ export function renderLessonView(container, context) {
     cleanupWidgets();
     const latestProgress = stateManager.getUnitProgress(currentLesson.id);
     const isRead = Boolean(latestProgress.read || latestProgress.readCompleted);
-    const keywordsDict = buildKeywordDictionary(currentLesson);
+    const keywordsDict = buildKeywordDictionary(currentLesson, subjectId);
 
     const gradesToShow = gradeFilter === 'all' ? [7, 8, 9] : [Number(gradeFilter)];
-    const gradeLabels = {
-      7: subjectId === 'history' ? '國七：台灣史' : '國七：台灣地理',
-      8: subjectId === 'history' ? '國八：中國與東亞史' : '國八：中國與亞洲區域',
-      9: subjectId === 'history' ? '國九：世界史' : '國九：歐美非澳與全球永續'
+    const gradeLabelsBySubject = {
+      geography: {
+        7: '國七：台灣地理',
+        8: '國八：中國與亞洲區域',
+        9: '國九：歐美非澳與全球永續'
+      },
+      history: {
+        7: '國七：台灣史',
+        8: '國八：中國與東亞史',
+        9: '國九：世界史'
+      },
+      english: {
+        7: '國七：基礎核心與時態',
+        8: '國八：動狀詞與子句',
+        9: '國九：完成式與長文素養'
+      }
     };
+    const gradeLabels = gradeLabelsBySubject[subjectId] || gradeLabelsBySubject.geography;
 
     const unitTreeHtml = gradesToShow
       .map((g) => {
@@ -285,7 +583,6 @@ export function renderLessonView(container, context) {
 
     const rawKeyPoints = currentLesson.keyPoints || currentLesson.key_concepts || [];
 
-    // 30 秒必考速覽卡：擷取本單元最核心考點與會考破題關鍵
     const quickBriefItems = rawKeyPoints.slice(0, 4).map((kp, i) => {
       const tip = kp.examTip || kp.exam_tip || kp.content || '';
       return `
@@ -354,11 +651,11 @@ export function renderLessonView(container, context) {
         const steps = cp.steps || cp.reasoning_steps || [];
         return `
           <article class="causal-prompt-card" data-prompt-idx="${idx}">
-            <span class="seal-tag" data-seal="highfreq">因果推論思辨題 ${idx + 1}</span>
+            <span class="seal-tag" data-seal="highfreq">${subjectId === 'english' ? '語法邏輯推導' : '因果推論思辨題'} ${idx + 1}</span>
             <h4>${escapeHtml(cp.question)}</h4>
             ${cp.hint ? `<p class="section-subtitle">思考線索：${escapeHtml(cp.hint)}</p>` : ''}
             <button type="button" class="btn btn-outline btn-sm js-toggle-causal" data-target="causal-ans-${idx}">
-              展開分步驟因果推導流程
+              展開分步驟推導流程
             </button>
             <div class="causal-answer-panel is-hidden" id="causal-ans-${idx}">
               ${
@@ -394,10 +691,10 @@ export function renderLessonView(container, context) {
             <div class="section-header">
               <div>
                 <h2 class="section-title">${getIconSvg('layers', 22)} 核心知識速記翻轉卡（點擊卡片翻面）</h2>
-                <p class="section-subtitle">共 ${flashcards.length} 張重點記憶卡，亦可進入全螢幕間隔記憶闖關模式</p>
+                <p class="section-subtitle">共 ${flashcards.length} 張重點記憶卡${subjectId === 'english' ? '，可點擊發音鈕聆聽英文例句' : '，亦可進入全螢幕間隔記憶闖關模式'}</p>
               </div>
-              <a href="#/arena/flashcard_memory?unit=${encodeURIComponent(currentLesson.id)}" class="btn btn-secondary btn-sm">
-                全螢幕記憶闖關
+              <a href="${subjectId === 'english' ? `#/english/vocab?mode=flashcard&unit=${encodeURIComponent(currentLesson.id)}` : `#/arena/flashcard_memory?unit=${encodeURIComponent(currentLesson.id)}`}" class="btn btn-secondary btn-sm">
+                ${subjectId === 'english' ? '前往 4000 單字記憶館' : '全螢幕記憶闖關'}
               </a>
             </div>
             <div class="balanced-grid-2">
@@ -409,6 +706,15 @@ export function renderLessonView(container, context) {
                       <div class="flashcard-face flashcard-front">
                         <span class="tag">${escapeHtml(fc.tag || fc.category || '核心概念')}</span>
                         <p>${escapeHtml(fc.front)}</p>
+                        ${fc.phonetic ? `<span class="eng-phonetic">${escapeHtml(fc.phonetic)}</span>` : ''}
+                        ${
+                          fc.audioText
+                            ? `<button type="button" class="eng-audio-btn js-eng-speak-btn" data-speak="${escapeHtml(fc.audioText)}">
+                                ${getIconSvg('volume', 16)}
+                                <span>朗讀示範</span>
+                              </button>`
+                            : ''
+                        }
                         <span class="section-subtitle">點擊查看解答</span>
                       </div>
                       <div class="flashcard-face flashcard-back">
@@ -424,7 +730,6 @@ export function renderLessonView(container, context) {
         `
         : '';
 
-    // 單元隨堂演練僅呈現獨立單題（避免無共同閱讀文本之題組子題單獨出現）
     const unitQuestions = questions.filter(
       (q) => (q.unitId || q.unit_id) === currentLesson.id && q.type !== 'group' && !q.groupId
     );
@@ -438,7 +743,7 @@ export function renderLessonView(container, context) {
                 <h2 class="section-title">${getIconSvg('clipboard', 22)} 單元會考精選隨堂演練（共 ${unitQuestions.length} 題）</h2>
                 <p class="section-subtitle">採用高辨識國畫四色選項卡，作答結果同步更新單元熟練度、每日任務與錯題本</p>
               </div>
-              <a href="#/exam?preset=custom" class="btn btn-outline btn-sm">前往完整模擬考</a>
+              <a href="${subjectId === 'english' ? '#/exam/english_topic' : '#/exam?preset=custom'}" class="btn btn-outline btn-sm">前往進階模擬考</a>
             </div>
             <div id="unit-inline-quiz-list" class="exam-shell">
               ${unitQuestions
@@ -446,8 +751,16 @@ export function renderLessonView(container, context) {
                   (q, qIdx) => `
                   <article class="question-card" data-qid="${escapeHtml(q.id)}">
                     <div class="filter-row">
-                      <span class="tag ${subjectId === 'history' ? 'tag-hist' : 'tag-geo'}">第 ${qIdx + 1} 題</span>
+                      <span class="tag ${subjectId === 'history' ? 'tag-hist' : subjectId === 'english' ? 'tag-english' : 'tag-geo'}">第 ${qIdx + 1} 題</span>
                       ${q.examStyle ? `<span class="tag">${escapeHtml(q.examStyle)}</span>` : ''}
+                      ${
+                        q.audioPrompt
+                          ? `<button type="button" class="eng-audio-btn js-eng-speak-btn" data-speak="${escapeHtml(typeof q.audioPrompt === 'string' ? q.audioPrompt : q.audioPrompt.text || '')}">
+                              ${getIconSvg('headphones', 16)}
+                              <span>播放題目語音</span>
+                            </button>`
+                          : ''
+                      }
                     </div>
                     <p class="question-stem">${escapeHtml(q.stem)}</p>
                     <div class="choice-4color-grid">
@@ -483,6 +796,54 @@ export function renderLessonView(container, context) {
     const codesText = Array.isArray(currentLesson.curriculum_codes)
       ? currentLesson.curriculum_codes.join('、')
       : '';
+
+    const prereqLinksHtml =
+      subjectId === 'english' && Array.isArray(currentLesson.prerequisites) && currentLesson.prerequisites.length > 0
+        ? `<div class="filter-row">
+            <span class="section-subtitle">先備基礎單元：</span>
+            ${currentLesson.prerequisites
+              .map(
+                (pid) => `<a href="#/learn/english/${encodeURIComponent(pid)}" class="tag tag-english">${escapeHtml(pid)}</a>`
+              )
+              .join('')}
+          </div>`
+        : '';
+
+    const pastYearsHtml =
+      subjectId === 'english' && Array.isArray(currentLesson.pastExamYears) && currentLesson.pastExamYears.length > 0
+        ? `<div class="filter-row">
+            <span class="section-subtitle">歷屆會考對應年份：</span>
+            ${currentLesson.pastExamYears
+              .map((yr) => `<span class="seal-tag" data-seal="highfreq">${escapeHtml(yr)} 會考</span>`)
+              .join('')}
+          </div>`
+        : '';
+
+    const coreLogicHtml =
+      subjectId === 'english' && currentLesson.coreLogic
+        ? `<div class="eng-core-logic-box">
+            <strong>理解不死背・核心語法邏輯：</strong>
+            <span>${escapeHtml(currentLesson.coreLogic)}</span>
+          </div>`
+        : '';
+
+    const engLabSectionHtml =
+      subjectId === 'english'
+        ? `<section class="card card-english" aria-label="本單元聽寫與造句即時校正實驗室">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">${getIconSvg('pen', 22)} 單元聽寫與造句即時校正演練</h2>
+                <p class="section-subtitle">結合語音聽寫比對與台式英文規則診斷，寫完立即獲得繁體中文修改建議</p>
+              </div>
+              <a href="#/english/lab?unit=${encodeURIComponent(currentLesson.id)}" class="btn btn-turquoise btn-sm">
+                開啟全螢幕聽寫寫作實驗室
+              </a>
+            </div>
+            <div id="lesson-eng-lab-mount"></div>
+          </section>`
+        : '';
+
+    const progressTone = subjectId === 'history' ? 'amber' : subjectId === 'english' ? 'turquoise' : 'jade';
 
     container.innerHTML = `
       <div class="learn-layout" data-subject-theme="${escapeHtml(subjectId)}">
@@ -524,11 +885,14 @@ export function renderLessonView(container, context) {
               <div class="page-banner-meta">
                 <span>${escapeHtml(subjectMeta.name)} ・ 國${currentLesson.grade}（${escapeHtml(currentLesson.semester || '')}）</span>
                 ${codesText ? `<span>・ 108課綱代碼：${escapeHtml(codesText)}</span>` : ''}
+                ${currentLesson.grammarFocus ? `<span class="tag tag-english">${escapeHtml(currentLesson.grammarFocus)}</span>` : ''}
               </div>
               <h1 class="page-banner-heading">${escapeHtml(currentLesson.id)} ${escapeHtml(currentLesson.title)}</h1>
               <p class="page-banner-desc">${escapeHtml(currentLesson.summary || '')}</p>
+              ${prereqLinksHtml}
+              ${pastYearsHtml}
               <div class="svg-progress-wrap">
-                ${buildSvgProgressBar(latestProgress.masteryPct, subjectId === 'history' ? 'amber' : 'jade')}
+                ${buildSvgProgressBar(latestProgress.masteryPct, progressTone)}
                 <div class="kpi-subtext">
                   <span>本單元熟練度：${latestProgress.masteryPct}%（${escapeHtml(latestProgress.statusLabel)}）</span>
                 </div>
@@ -536,14 +900,21 @@ export function renderLessonView(container, context) {
             </div>
 
             <div class="page-banner-actions">
-              <button type="button" id="btn-mark-lesson-read" class="btn ${isRead ? 'btn-success' : 'btn-primary'}">
+              <button type="button" id="btn-mark-lesson-read" class="btn ${isRead ? 'btn-success' : subjectId === 'english' ? 'btn-turquoise' : 'btn-primary'}">
                 ${getIconSvg('checkCircle', 19)}
                 <span>${isRead ? '已完成重點閱讀' : '標記重點已讀 (+25 XP)'}</span>
               </button>
-              <a href="#/arena/quest_map" class="btn btn-gold">
-                ${getIconSvg('sword', 19)}
-                <span>前往本單元闖關奪星</span>
-              </a>
+              ${
+                subjectId === 'english'
+                  ? `<a href="#/english/vocab?unit=${encodeURIComponent(currentLesson.id)}" class="btn btn-gold">
+                      ${getIconSvg('cards', 19)}
+                      <span>本單元單字練習</span>
+                    </a>`
+                  : `<a href="#/arena/quest_map" class="btn btn-gold">
+                      ${getIconSvg('sword', 19)}
+                      <span>前往本單元闖關奪星</span>
+                    </a>`
+              }
             </div>
           </section>
 
@@ -567,14 +938,18 @@ export function renderLessonView(container, context) {
               : ''
           }
 
+          ${subjectId === 'english' ? buildEnglishFormulasHtml(currentLesson) : ''}
+
           <!-- 核心圖文重點 ＋ 一鍵遮罩背誦模式切換 -->
           <section class="card ${clozeMode ? 'is-cloze-mode' : ''}" id="lesson-concepts-section" aria-label="課綱重點知識與遮罩背誦">
             <div class="section-header">
               <div>
                 <h2 class="section-title">${getIconSvg('book', 22)} 課綱重點精讀與比較表</h2>
-                <p class="section-subtitle">所有必考專有名詞、條約與年代皆以秋香螢光底線自動標示</p>
+                <p class="section-subtitle">所有必考核心觀念與關鍵詞彙皆以秋香螢光底線自動標示</p>
               </div>
             </div>
+
+            ${coreLogicHtml}
 
             <div class="cloze-toolbar">
               <div>
@@ -598,13 +973,15 @@ export function renderLessonView(container, context) {
             ${extraTables}
           </section>
 
+          ${subjectId === 'english' ? buildEnglishTrapsHtml(currentLesson) : ''}
+
           <!-- 動態互動視覺探索區 -->
           ${
             visualsList.length > 0
               ? `
                 <section aria-label="動態視覺化互動探索">
                   <div class="section-header">
-                    <h2 class="section-title">${getIconSvg(subjectId === 'history' ? 'timeline' : 'map', 22)} 動態視覺化互動探索</h2>
+                    <h2 class="section-title">${getIconSvg(subjectId === 'history' ? 'timeline' : subjectId === 'english' ? 'puzzle' : 'map', 22)} 動態視覺化互動探索</h2>
                   </div>
                   ${visualSlotsHtml}
                 </section>
@@ -612,13 +989,15 @@ export function renderLessonView(container, context) {
               : ''
           }
 
-          <!-- 因果思考引導題 -->
+          ${engLabSectionHtml}
+
+          <!-- 因果思考／語法邏輯引導題 -->
           ${
             causalPrompts.length > 0
               ? `
-                <section class="card" aria-label="因果思考與素養推論引導">
+                <section class="card" aria-label="核心推論引導">
                   <div class="section-header">
-                    <h2 class="section-title">${getIconSvg('lightbulb', 22)} 因果思考與素養推論引導</h2>
+                    <h2 class="section-title">${getIconSvg('lightbulb', 22)} ${subjectId === 'english' ? '語法邏輯與語意推導引導' : '因果思考與素養推論引導'}</h2>
                   </div>
                   ${causalHtml}
                 </section>
@@ -648,7 +1027,7 @@ export function renderLessonView(container, context) {
                     <span>下一單元：${escapeHtml(nextLesson.id)} ${escapeHtml(nextLesson.title)}</span>
                     ${getIconSvg('arrowRight', 18)}
                   </a>`
-                : `<a href="#/exam" class="btn btn-success">
+                : `<a href="${subjectId === 'english' ? '#/exam/english_full' : '#/exam'}" class="btn btn-success">
                     <span>已完成最後單元，前往模擬考驗收</span>
                     ${getIconSvg('arrowRight', 18)}
                   </a>`
@@ -716,18 +1095,63 @@ export function renderLessonView(container, context) {
       });
     }
 
-    // 4. 掛載動態互動視覺元件
-    visualsList.forEach((vis, idx) => {
-      const slot = container.querySelector(`#lesson-visual-slot-${idx}`);
-      if (slot) {
-        const widget = instantiateVisualWidget(slot, vis, context);
-        if (widget) {
-          mountedWidgets.push(widget);
-        }
-      }
+    // 4. 綁定英語朗讀按鈕
+    container.querySelectorAll('.js-eng-speak-btn').forEach((btn) => {
+      btn.addEventListener('click', async (ev) => {
+        ev.stopPropagation();
+        const text = btn.getAttribute('data-speak') || '';
+        btn.setAttribute('data-speaking', 'true');
+        await speakEnglishFallback(text, 0.95);
+        setTimeout(() => {
+          btn.setAttribute('data-speaking', 'false');
+        }, 1200);
+      });
     });
 
-    // 5. 綁定因果推論展開按鈕
+    // 5. 掛載動態互動視覺元件
+    (async () => {
+      const audioMod = subjectId === 'english' ? await loadEngAudioModule() : null;
+      for (let idx = 0; idx < visualsList.length; idx += 1) {
+        const slot = container.querySelector(`#lesson-visual-slot-${idx}`);
+        if (slot) {
+          const widget = await instantiateVisualWidget(slot, visualsList[idx], context, audioMod);
+          if (widget) {
+            mountedWidgets.push(widget);
+          }
+        }
+      }
+
+      if (subjectId === 'english') {
+        const labMount = container.querySelector('#lesson-eng-lab-mount');
+        if (labMount) {
+          const labMod = await loadEngLabModule();
+          if (labMod && typeof labMod.EngGrammarLab === 'function') {
+            const labWidget = new labMod.EngGrammarLab(labMount, {
+              mode: 'embedded',
+              unitId: currentLesson.id,
+              lesson: currentLesson,
+              lessons,
+              stateManager,
+              gamification,
+              audioService: audioMod && audioMod.engAudio ? audioMod.engAudio : null,
+              onNavigate: (hash) => context.router.navigate(hash),
+              onNotify: (msg) => toast.show(msg)
+            });
+            labWidget.render();
+            mountedWidgets.push(labWidget);
+          } else {
+            labMount.innerHTML = `
+              <div class="eng-dictation-box">
+                <p>聽寫與寫作即時校正模組正在初始化，您也可以直接前往獨立實驗室頁面進行完整演練。</p>
+                <a href="#/english/lab?unit=${encodeURIComponent(currentLesson.id)}" class="btn btn-turquoise btn-sm">前往英語聽寫與寫作實驗室</a>
+              </div>
+            `;
+          }
+        }
+      }
+    })();
+
+    // 6. 綁定推導流程展開按鈕
     container.querySelectorAll('.js-toggle-causal').forEach((btn) => {
       btn.addEventListener('click', () => {
         const targetId = btn.getAttribute('data-target');
@@ -735,12 +1159,12 @@ export function renderLessonView(container, context) {
         if (panel) {
           const willShow = panel.classList.contains('is-hidden');
           panel.classList.toggle('is-hidden', !willShow);
-          btn.textContent = willShow ? '收合因果推導流程' : '展開分步驟因果推導流程';
+          btn.textContent = willShow ? '收合推導流程' : '展開分步驟推導流程';
         }
       });
     });
 
-    // 6. 綁定內嵌翻轉卡 3D 翻面
+    // 7. 綁定內嵌翻轉卡 3D 翻面
     container.querySelectorAll('.js-inline-flashcard').forEach((cardEl) => {
       const toggleFlip = () => {
         const cur = cardEl.getAttribute('data-flipped') === 'true';
@@ -755,7 +1179,7 @@ export function renderLessonView(container, context) {
       });
     });
 
-    // 7. 綁定單元四色高辨識隨堂演練作答事件
+    // 8. 綁定單元四色高辨識隨堂演練作答事件
     container.querySelectorAll('.js-unit-quiz-opt').forEach((optBtn) => {
       optBtn.addEventListener('click', () => {
         const qid = optBtn.getAttribute('data-qid');
@@ -791,7 +1215,7 @@ export function renderLessonView(container, context) {
           questionId: qid,
           userChoice: choice || '',
           combo: isCorrect ? 1 : 0,
-          radarDimension: qObj?.radarDimension,
+          radarDimension: qObj?.skillDimension || qObj?.radarDimension,
           reason: '單元隨堂演練'
         });
 

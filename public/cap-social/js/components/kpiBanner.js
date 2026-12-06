@@ -1,6 +1,6 @@
 /**
  * 對稱四欄式 KPI 摘要卡片橫幅元件（kpiBanner.js）
- * 即時統計：1. 課綱單元學習進度  2. 模擬考預估等級  3. 經驗等級與最高連擊  4. 待克服錯題數
+ * 即時統計：1. 課綱單元學習進度  2. 模擬考預估等級  3. 經驗等級與最高連擊  4. 待克服錯題與單字複習
  * 嚴禁 Inline CSS，進度條採用純 SVG 幾何屬性繪製
  */
 
@@ -43,17 +43,20 @@ export function renderKpiCardsHtml({ state, totalUnitsCount }) {
   const lvl = resolveLevelInfo(state.xp);
   const bestCombo = Number(state.bestCombo) || 0;
   const badgeCount = Array.isArray(state.badges) ? state.badges.length : 0;
+  const srsCount = state.engVocabSrs ? Object.keys(state.engVocabSrs).length : 0;
 
   const mistakes = Array.isArray(state.mistakeBook) ? state.mistakeBook : [];
   const pendingMistakes = mistakes.filter((m) => !m.cleared).length;
   const clearedMistakes = mistakes.filter((m) => m.cleared).length;
+  const vocabMistakes = state.engVocabMistakes ? Object.values(state.engVocabMistakes) : [];
+  const pendingVocabMistakes = vocabMistakes.filter((m) => m && !m.cleared).length;
 
   return `
     <section class="kpi-grid" aria-label="學習成效關鍵指標摘要">
       <article class="kpi-card">
         <div>
           <div class="kpi-card-top">
-            <span class="kpi-label">課綱單元學習進度</span>
+            <span class="kpi-label">全科課綱學習進度</span>
             <span class="kpi-icon-box">${getIconSvg('book', 22)}</span>
           </div>
           <div class="kpi-value">${startedOrReadCount} / ${safeTotalUnits} 單元</div>
@@ -83,7 +86,7 @@ export function renderKpiCardsHtml({ state, totalUnitsCount }) {
       <article class="kpi-card" data-tone="amber">
         <div>
           <div class="kpi-card-top">
-            <span class="kpi-label">經驗等級與最高連擊</span>
+            <span class="kpi-label">經驗等級與單字積累</span>
             <span class="kpi-icon-box">${getIconSvg('zap', 22)}</span>
           </div>
           <div class="kpi-value">Lv.${lvl.level} ・ ${bestCombo} 連擊</div>
@@ -91,8 +94,8 @@ export function renderKpiCardsHtml({ state, totalUnitsCount }) {
         <div class="svg-progress-wrap">
           ${buildSvgProgressBar(lvl.progressPct, 'amber')}
           <div class="kpi-subtext">
-            <span>累計 ${lvl.currentXp} XP</span>
-            <span>已獲 ${badgeCount} 枚徽章</span>
+            <span>${lvl.currentXp} XP ・ 徽章 ${badgeCount}</span>
+            <span>單字 SRS ${srsCount} 字</span>
           </div>
         </div>
       </article>
@@ -100,14 +103,14 @@ export function renderKpiCardsHtml({ state, totalUnitsCount }) {
       <article class="kpi-card" data-tone="cinnabar">
         <div>
           <div class="kpi-card-top">
-            <span class="kpi-label">智慧錯題本待複習</span>
+            <span class="kpi-label">待克服錯題與錯字</span>
             <span class="kpi-icon-box">${getIconSvg('notebook', 22)}</span>
           </div>
-          <div class="kpi-value">${pendingMistakes} 題</div>
+          <div class="kpi-value">${pendingMistakes + pendingVocabMistakes} 題</div>
         </div>
         <div class="kpi-subtext">
-          <span>累計已克服 ${clearedMistakes} 題</span>
-          <a href="#/notebook">前往錯題複習</a>
+          <span>試題錯題 ${pendingMistakes} ／ 單字錯字 ${pendingVocabMistakes}（已克服 ${clearedMistakes}）</span>
+          <a href="#/notebook">前往複習</a>
         </div>
       </article>
     </section>

@@ -36,6 +36,15 @@
   background: linear-gradient(180deg, #F2F6FA 0%, var(--paper-frost) 48%);
 }
 
+.card-english {
+  border-top: 5px solid var(--color-english);
+  background: linear-gradient(180deg, var(--turquoise-50) 0%, var(--paper-frost) 48%);
+}
+
+.page-title-banner[data-subject="english"] {
+  border-left-color: var(--color-english);
+}
+
 .card-interactive {
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
 }
@@ -280,13 +289,13 @@
 .subject-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 16px;
+  gap: 6px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--border-default);
   background-color: var(--paper-frost);
   color: var(--text-primary);
-  font-size: 16.5px;
+  font-size: 15px;
   font-weight: 700;
   text-decoration: none;
   transition: all var(--transition-fast);
@@ -341,6 +350,12 @@
   background-color: var(--color-civics-soft);
   color: var(--color-civics);
   border-color: #B9D6D4;
+}
+
+.tag-english {
+  background-color: var(--color-english-soft);
+  color: var(--color-english-deep);
+  border-color: #A2D3DC;
 }
 
 .tag-success {
@@ -424,6 +439,19 @@
 
 .svg-progress[data-tone="jade"] .svg-progress-fill {
   fill: var(--jade-600);
+}
+
+.svg-progress[data-tone="turquoise"] .svg-progress-fill {
+  fill: var(--color-english);
+}
+
+.kpi-card[data-tone="turquoise"] {
+  border-top-color: var(--color-english);
+}
+
+.kpi-card[data-tone="turquoise"] .kpi-icon-box {
+  background-color: var(--color-english-soft);
+  color: var(--color-english-deep);
 }
 
 /* 6. 課綱單元樹側邊欄 */
@@ -608,6 +636,116 @@
   border-left-color: var(--color-hist);
 }
 
+.concept-card[data-subject="english"] {
+  border-left-color: var(--color-english);
+}
+
+.eng-core-logic-box {
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-4);
+  background: linear-gradient(135deg, var(--turquoise-50) 0%, var(--paper-frost) 100%);
+  border: 1.5px solid #A2D3DC;
+  border-left: 6px solid var(--color-english);
+  border-radius: var(--radius-md);
+}
+
+.eng-formula-card {
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-4);
+  background-color: var(--paper-silk);
+  border: 1.5px solid var(--border-default);
+  border-left: 5px solid var(--color-english);
+  border-radius: var(--radius-md);
+}
+
+.eng-formula-pattern {
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--color-english-deep);
+  margin: 6px 0 var(--space-3);
+}
+
+.eng-formula-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: var(--space-3);
+}
+
+.eng-slot-chip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-default);
+  background-color: var(--paper-frost);
+}
+
+.eng-slot-chip[data-role="subject"] {
+  border-color: var(--ink-indigo-600);
+  background-color: var(--ink-indigo-50);
+}
+
+.eng-slot-chip[data-role="verb"],
+.eng-slot-chip[data-role="aux"] {
+  border-color: var(--color-english);
+  background-color: var(--turquoise-50);
+}
+
+.eng-slot-chip[data-role="object"],
+.eng-slot-chip[data-role="complement"] {
+  border-color: var(--jade-600);
+  background-color: var(--jade-50);
+}
+
+.eng-slot-chip[data-role="modifier"],
+.eng-slot-chip[data-role="connector"] {
+  border-color: var(--amber-600);
+  background-color: var(--amber-50);
+}
+
+.eng-example-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-top: 8px;
+  background-color: var(--paper-frost);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  flex-wrap: wrap;
+}
+
+.eng-chinglish-wrong {
+  color: var(--cinnabar-700);
+  font-weight: 700;
+  text-decoration: line-through;
+}
+
+.eng-chinglish-right {
+  color: var(--jade-700);
+  font-weight: 700;
+}
+
+.btn-turquoise {
+  background: linear-gradient(180deg, var(--turquoise-600) 0%, var(--turquoise-700) 100%);
+  border-color: var(--turquoise-900);
+  color: #FFFFFF;
+  box-shadow: 0 5px 0 var(--turquoise-900);
+}
+
+.btn-turquoise:hover {
+  background: linear-gradient(180deg, var(--turquoise-500) 0%, var(--turquoise-600) 100%);
+  color: #FFFFFF;
+}
+
+.btn-turquoise:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--turquoise-900);
+}
+
 .concept-header-row {
   display: flex;
   align-items: center;
@@ -789,6 +927,12 @@
   color: #FFFFFF;
   font-weight: 700;
   font-size: 16px;
+}
+
+.site-header .streak-flame-badge {
+  gap: 5px;
+  padding: 3px 10px;
+  font-size: 14px;
 }
 
 .daily-quest-list {

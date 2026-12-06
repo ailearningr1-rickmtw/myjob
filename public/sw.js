@@ -2,7 +2,7 @@
  * 尾牙抽獎與工作中樞 PWA 離線快取服務 (Service Worker)
  * 於線上開啟一次後即自動快取核心靜態資源，無網路環境仍可開啟使用。
  */
-const CACHE_NAME = "aero-nexus-lottery-offline-v20261114v1";
+const CACHE_NAME = "aero-nexus-lottery-offline-v20261206v1";
 
 const CORE_ASSETS = [
     "./",

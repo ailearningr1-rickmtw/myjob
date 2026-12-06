@@ -76,6 +76,7 @@ export class HashRouter {
   }
 
   start() {
+    window.removeEventListener('hashchange', this._boundOnHashChange);
     window.addEventListener('hashchange', this._boundOnHashChange);
     if (!window.location.hash) {
       window.history.replaceState(null, '', '#/home');

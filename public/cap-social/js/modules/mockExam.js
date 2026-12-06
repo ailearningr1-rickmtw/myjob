@@ -1,12 +1,13 @@
 /**
- * 仿 108–115 台灣國中教育會考模擬評量引擎
+ * 仿 108–115 台灣國中教育會考模擬評量引擎（支援社會科與英語科全真聽讀）
  * 匯出：MockExamEngine, calculateCapGrade
  * 規範：純靜態 ES6 模組、零 Inline CSS、純 SVG 與語意化 DOM、繁體中文（台灣）
  */
 
 import { GeoMapExplorer, ClimateChartWidget, GeoDiagramWidget } from "./geoVisuals.js";
 import { SourceCardViewer } from "./histVisuals.js";
-import { GamificationService, CHOICE_COLOR_MAP, attachDigitShortcuts } from "./gamification.js";
+import { GamificationService, ENG_RADAR_DIMENSIONS, CHOICE_COLOR_MAP, attachDigitShortcuts } from "./gamification.js";
+import { engAudio } from "./engAudio.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -75,24 +76,30 @@ export class MockExamEngine {
     this.mode = options.mode || "lobby";
     this.stateManager = options.stateManager || null;
     this.gamification = options.gamification || new GamificationService(this.stateManager, options);
+    this.audio = options.audioService || engAudio;
     this.onNavigate = options.onNavigate || null;
 
     this._timerId = null;
     this._childWidgets = [];
     this._cleanupKeyFn = null;
+    this._audioPlayCounts = new Map();
+    this._audioStatusText = "";
+    this._revealedScripts = new Set();
 
     // 測驗狀態
     this.phase = options.mode && options.mode !== "lobby" && options.mode !== "custom" ? "setup_quick" : "lobby";
     this.samplingStrategy = "smart"; // "smart"（未作答／曾答錯優先且不重複）| "random"
     this.examConfig = {
       mode: options.mode || "full_cap",
-      subject: "all",
+      subject: String(options.mode || "").startsWith("english") ? "english" : "all",
       grades: [7, 8, 9],
       selectedUnitIds: [],
+      examYear: options.yearFilter || "all",
+      topicCluster: options.topicFilter || "all",
       customScope: "smart", // "smart" | "unseen_only" | "wrong_only"
       targetCount: 20,
       timed: true,
-      durationSeconds: 70 * 60
+      durationSeconds: String(options.mode || "").startsWith("english") ? 60 * 60 : 70 * 60
     };
     this.paper = []; // 已組卷試題陣列
     this.groupMap = new Map(); // groupId -> groupMeta
@@ -114,6 +121,9 @@ export class MockExamEngine {
       this._cleanupKeyFn();
       this._cleanupKeyFn = null;
     }
+    if (this.audio && typeof this.audio.stop === "function") {
+      this.audio.stop();
+    }
     this._childWidgets.forEach((w) => {
       if (w && typeof w.destroy === "function") w.destroy();
     });
@@ -123,20 +133,23 @@ export class MockExamEngine {
   _getQuestionPool() {
     const geoQ = Array.isArray(this.data.geographyQuestions) ? this.data.geographyQuestions : [];
     const histQ = Array.isArray(this.data.historyQuestions) ? this.data.historyQuestions : [];
+    const engQ = Array.isArray(this.data.englishQuestions) ? this.data.englishQuestions : [];
     const geoGroups = Array.isArray(this.data.geographyGroups) ? this.data.geographyGroups : [];
     const histGroups = Array.isArray(this.data.historyGroups) ? this.data.historyGroups : [];
+    const engGroups = Array.isArray(this.data.englishGroups) ? this.data.englishGroups : [];
 
     this.groupMap.clear();
-    [...geoGroups, ...histGroups].forEach((g) => {
+    [...geoGroups, ...histGroups, ...engGroups].forEach((g) => {
       if (g && g.groupId) this.groupMap.set(g.groupId, g);
     });
-    return [...geoQ, ...histQ];
+    return [...geoQ, ...histQ, ...engQ];
   }
 
   _getAllLessons() {
     const geo = Array.isArray(this.data.geographyLessons) ? this.data.geographyLessons : [];
     const hist = Array.isArray(this.data.historyLessons) ? this.data.historyLessons : [];
-    return [...geo, ...hist];
+    const eng = Array.isArray(this.data.englishLessons) ? this.data.englishLessons : [];
+    return [...geo, ...hist, ...eng];
   }
 
   _shuffle(arr) {
@@ -158,10 +171,40 @@ export class MockExamEngine {
     const recentSet = new Set(Array.isArray(st.recentExamQuestionIds) ? st.recentExamQuestionIds : []);
     const strategy = config.strategy || this.samplingStrategy || "smart";
 
+    const isListeningItem = (q) => {
+      const sec = String(q.examSection || "").toLowerCase();
+      const grp = q.groupId ? this.groupMap.get(q.groupId) : null;
+      return sec.startsWith("listening_") || Boolean(q.audioPrompt) || Boolean(grp && Array.isArray(grp.audioScript) && grp.audioScript.length > 0);
+    };
+
     let eligible = all.filter((q) => {
+      if (config.mode === "full_cap" && q.subject === "english") return false;
       if (config.mode === "subject_geo" && q.subject !== "geography") return false;
       if (config.mode === "subject_hist" && q.subject !== "history") return false;
+      if (config.mode === "english_full" && q.subject !== "english") return false;
+      if (config.mode === "english_listening" && (q.subject !== "english" || !isListeningItem(q))) return false;
+      if (config.mode === "english_reading" && (q.subject !== "english" || isListeningItem(q))) return false;
+      if (config.mode === "english_past") {
+        if (q.subject !== "english") return false;
+        if (config.examYear && config.examYear !== "all" && String(q.examYear || "") !== String(config.examYear)) {
+          return false;
+        }
+      }
+      if (config.mode === "english_topic") {
+        if (q.subject !== "english") return false;
+        if (config.topicCluster && config.topicCluster !== "all") {
+          const clusters = Array.isArray(q.topicCluster) ? q.topicCluster : [q.topicCluster];
+          if (!clusters.includes(config.topicCluster)) return false;
+        }
+        if (Array.isArray(config.grades) && config.grades.length > 0 && !config.grades.includes(Number(q.grade))) {
+          return false;
+        }
+        if (Array.isArray(config.selectedUnitIds) && config.selectedUnitIds.length > 0 && !config.selectedUnitIds.includes(q.unitId)) {
+          return false;
+        }
+      }
       if (config.mode === "custom") {
+        if (config.subject === "all" && q.subject === "english") return false;
         if (config.subject !== "all" && q.subject !== config.subject) return false;
         if (Array.isArray(config.grades) && config.grades.length > 0 && !config.grades.includes(Number(q.grade))) {
           return false;
@@ -173,7 +216,7 @@ export class MockExamEngine {
       return true;
     });
 
-    if (config.mode === "custom") {
+    if (config.mode === "custom" || config.mode === "english_topic") {
       if (config.customScope === "unseen_only") {
         eligible = eligible.filter((q) => cov.unseenIds.has(q.id));
       } else if (config.customScope === "wrong_only") {
@@ -224,6 +267,48 @@ export class MockExamEngine {
 
     const chosenGroups = [];
     const chosenSingles = [];
+
+    if (config.mode === "english_full") {
+      // 英語全真模擬考：先排 Part 1 聽力（單題與對話題組），再排 Part 2 閱讀（單題＋克漏字與閱讀題組）
+      const listenSingles = orderedSingles(singles.filter((q) => isListeningItem(q)));
+      const readSingles = orderedSingles(singles.filter((q) => !isListeningItem(q)));
+      const listenGroups = orderedGroups.filter((g) => isListeningItem(g[0] || {}));
+      const readGroups = orderedGroups.filter((g) => !isListeningItem(g[0] || {}));
+
+      const listenBudget = Math.min(Math.round(target * 0.35), listenSingles.length + listenGroups.reduce((a, g) => a + g.length, 0));
+      const pickedListen = [];
+      for (const s of listenSingles) {
+        if (pickedListen.length >= Math.ceil(listenBudget * 0.65)) break;
+        pickedListen.push(s);
+      }
+      for (const grp of listenGroups) {
+        if (pickedListen.length + grp.length <= listenBudget + 1) {
+          pickedListen.push(...grp);
+        }
+      }
+
+      const remainingBudget = Math.max(0, target - pickedListen.length);
+      const readGroupGoal = Math.floor(remainingBudget * 0.4);
+      const pickedReadGroups = [];
+      for (const grp of readGroups) {
+        if (pickedReadGroups.length + grp.length <= readGroupGoal + 2 && pickedReadGroups.length + grp.length <= remainingBudget) {
+          pickedReadGroups.push(...grp);
+        }
+      }
+      const readSingleNeed = Math.max(0, remainingBudget - pickedReadGroups.length);
+      const pickedReadSingles = readSingles.slice(0, readSingleNeed);
+
+      const resultPaper = [...pickedListen, ...pickedReadSingles, ...pickedReadGroups];
+      const usedSet = new Set(resultPaper.map((q) => q.id));
+      for (const s of [...readSingles, ...listenSingles]) {
+        if (resultPaper.length >= target) break;
+        if (!usedSet.has(s.id)) {
+          resultPaper.push(s);
+          usedSet.add(s.id);
+        }
+      }
+      return resultPaper;
+    }
 
     if (config.mode === "full_cap") {
       // 完整會考模擬考：先依地理與歷史交錯挑選約 30% 題組，再以 70% 平衡單題補滿至精確 target 題數
@@ -317,6 +402,9 @@ export class MockExamEngine {
     }
     this.answers.clear();
     this.flagged.clear();
+    this._audioPlayCounts.clear();
+    this._audioStatusText = "";
+    this._revealedScripts.clear();
     this.currentIndex = 0;
     this.confirmModalOpen = false;
     this.report = null;
@@ -356,8 +444,12 @@ export class MockExamEngine {
     let correctCount = 0;
     const subjectStats = {
       geography: { label: "地理科", total: 0, correct: 0 },
-      history: { label: "歷史科", total: 0, correct: 0 }
+      history: { label: "歷史科", total: 0, correct: 0 },
+      english: { label: "英語文科", total: 0, correct: 0 }
     };
+    const engDimMap = new Map(
+      ENG_RADAR_DIMENSIONS.map((d) => [d.id, { id: d.id, label: d.label, total: 0, correct: 0 }])
+    );
     const gradeStats = {
       7: { label: "國七（七上/七下）", total: 0, correct: 0 },
       8: { label: "國八（八上/八下）", total: 0, correct: 0 },
@@ -379,6 +471,13 @@ export class MockExamEngine {
         if (isCorrect) gradeStats[q.grade].correct += 1;
       }
 
+      const dim = this.gamification.inferRadarDimension(q);
+      if (q.subject === "english" && engDimMap.has(dim)) {
+        const entry = engDimMap.get(dim);
+        entry.total += 1;
+        if (isCorrect) entry.correct += 1;
+      }
+
       const uKey = q.unitId || "OTHER";
       if (!unitStats.has(uKey)) {
         unitStats.set(uKey, { unitId: uKey, unitName: q.unitName || uKey, subject: q.subject, total: 0, correct: 0 });
@@ -389,7 +488,6 @@ export class MockExamEngine {
 
       // 寫入學習狀態與錯題本
       if (this.stateManager) {
-        const dim = this.gamification.inferRadarDimension(q);
         if (typeof this.stateManager.recordUnitAnswer === "function") {
           this.stateManager.recordUnitAnswer(q.unitId, isCorrect, dim);
         }
@@ -418,6 +516,11 @@ export class MockExamEngine {
       full_cap: "完整社會科模擬考",
       subject_geo: "地理科分科測驗",
       subject_hist: "歷史科分科測驗",
+      english_full: "英語科全真聽讀模擬考",
+      english_listening: "英語聽力專項模擬考",
+      english_reading: "英語閱讀素養模擬考",
+      english_past: "英語 108–115 歷屆真題演練",
+      english_topic: "英語跨單元主題綜合測驗",
       custom: "課綱單元自訂測驗"
     };
 
@@ -425,11 +528,17 @@ export class MockExamEngine {
       ? Math.max(0, this.examConfig.durationSeconds - this.remainingSeconds)
       : 0;
 
+    const isEnglishPaper =
+      String(this.examConfig.mode || "").startsWith("english") ||
+      this.examConfig.subject === "english" ||
+      (subjectStats.english.total > 0 && subjectStats.geography.total === 0 && subjectStats.history.total === 0);
+
     this.report = {
       id: `exam-${Date.now()}`,
       date: new Date().toISOString(),
       mode: this.examConfig.mode,
       modeName: modeNames[this.examConfig.mode] || "模擬測驗",
+      subject: isEnglishPaper ? "english" : "social",
       autoSubmitted: autoTriggered,
       total,
       answeredCount: this.answers.size,
@@ -440,6 +549,9 @@ export class MockExamEngine {
       summary: cap.summary,
       elapsedSeconds,
       subjectStats: Object.values(subjectStats).filter((s) => s.total > 0),
+      englishDimBreakdown: Array.from(engDimMap.values())
+        .filter((d) => d.total > 0)
+        .map((d) => ({ ...d, accuracyPct: Math.round((d.correct / d.total) * 100) })),
       gradeStats: Object.values(gradeStats).filter((g) => g.total > 0),
       unitBreakdown: Array.from(unitStats.values()).map((u) => ({
         ...u,
@@ -453,6 +565,7 @@ export class MockExamEngine {
         id: this.report.id,
         date: this.report.date,
         modeName: this.report.modeName,
+        subject: this.report.subject,
         total: this.report.total,
         correctCount: this.report.correctCount,
         accuracyPct: this.report.accuracyPct,
@@ -470,6 +583,7 @@ export class MockExamEngine {
     this.gamification.grantBonusXP(xpReward, `完成${this.report.modeName}`, {
       completedExam: true,
       examGrade: cap.grade,
+      engListeningDone: this.examConfig.mode === "english_listening" || this.examConfig.mode === "english_full",
       completedAny: true
     });
 
@@ -499,9 +613,20 @@ export class MockExamEngine {
     const lessons = this._getAllLessons();
     const geoPool = pool.filter((q) => q.subject === "geography");
     const histPool = pool.filter((q) => q.subject === "history");
+    const engPool = pool.filter((q) => q.subject === "english");
+    const socialPool = [...geoPool, ...histPool];
     const cov = this.gamification.getPoolCoverageStats(pool);
     const geoCov = this.gamification.getPoolCoverageStats(geoPool);
     const histCov = this.gamification.getPoolCoverageStats(histPool);
+    const engCov = this.gamification.getPoolCoverageStats(engPool);
+    const socialCov = this.gamification.getPoolCoverageStats(socialPool);
+
+    const engListenPool = engPool.filter((q) => {
+      const sec = String(q.examSection || "").toLowerCase();
+      const grp = q.groupId ? this.groupMap.get(q.groupId) : null;
+      return sec.startsWith("listening_") || Boolean(q.audioPrompt) || Boolean(grp?.audioScript?.length);
+    });
+    const engReadPool = engPool.filter((q) => !engListenPool.includes(q));
 
     const root = createHtmlEl("div", "exam-shell");
 
@@ -511,12 +636,12 @@ export class MockExamEngine {
       {
         label: "全站題庫總量",
         val: `${cov.total} 題`,
-        sub: `地理 ${geoPool.length} 題 ／ 歷史 ${histPool.length} 題`
+        sub: `地理 ${geoPool.length} ／ 歷史 ${histPool.length} ／ 英語 ${engPool.length}`
       },
       {
         label: "尚未作答新題",
         val: `${cov.unseenCount} 題`,
-        sub: `地理未練 ${geoCov.unseenCount} 題 ／ 歷史未練 ${histCov.unseenCount} 題`
+        sub: `社會未練 ${socialCov.unseenCount} ／ 英語未練 ${engCov.unseenCount}`
       },
       {
         label: "曾答錯待補強",
@@ -536,6 +661,83 @@ export class MockExamEngine {
       kpiRow.appendChild(card);
     });
     root.appendChild(kpiRow);
+
+    // 若由英語專屬路由（#/exam/english_*）進入，置頂呈現英語精準配置快選盒
+    if (String(this.mode || "").startsWith("english")) {
+      const engQuick = createHtmlEl("section", "exam-custom-panel eng-vocab-card");
+      engQuick.appendChild(createHtmlEl("span", "eng-pos-badge", "英語文科會考模擬考專區"));
+      engQuick.appendChild(createHtmlEl("h3", "geo-title", "英語科聽讀模擬、歷屆真題與主題特訓設定"));
+
+      if (this.mode === "english_past") {
+        const yrRow = createHtmlEl("div", "geo-layer-group");
+        yrRow.appendChild(createHtmlEl("span", "timeline-filter-label", "篩選會考年份："));
+        ["all", "108", "109", "110", "111", "112", "113", "114", "115"].forEach((yr) => {
+          const b = createHtmlEl("button", "geo-layer-btn", yr === "all" ? "108–115 綜合" : `${yr} 年`);
+          b.type = "button";
+          b.dataset.active = String((this.examConfig.examYear || "all") === yr);
+          b.addEventListener("click", () => {
+            this.examConfig.examYear = yr;
+            this.render();
+          });
+          yrRow.appendChild(b);
+        });
+        engQuick.appendChild(yrRow);
+      }
+
+      if (this.mode === "english_topic") {
+        const topicRow = createHtmlEl("div", "geo-layer-group");
+        topicRow.appendChild(createHtmlEl("span", "timeline-filter-label", "跨單元主題："));
+        [
+          { id: "all", label: "綜合全主題" },
+          { id: "tense", label: "時態總體檢" },
+          { id: "verb_pattern", label: "動狀詞與感官使役" },
+          { id: "clause", label: "子句與關係代名詞" },
+          { id: "passive", label: "被動與完成式" },
+          { id: "comparison", label: "比較級與最高級" },
+          { id: "preposition", label: "介系詞與片語" },
+          { id: "reading_literacy", label: "素養長文閱讀" }
+        ].forEach((tp) => {
+          const b = createHtmlEl("button", "geo-layer-btn", tp.label);
+          b.type = "button";
+          b.dataset.active = String((this.examConfig.topicCluster || "all") === tp.id);
+          b.addEventListener("click", () => {
+            this.examConfig.topicCluster = tp.id;
+            this.render();
+          });
+          topicRow.appendChild(b);
+        });
+        engQuick.appendChild(topicRow);
+      }
+
+      const previewEng = this._assemblePaper({
+        ...this.examConfig,
+        mode: this.mode,
+        targetCount: "all"
+      });
+      const quickStartRow = createHtmlEl("div", "geo-layer-group");
+      const quickBtn = createHtmlEl(
+        "button",
+        "btn btn-turquoise btn-3d",
+        `立即進入英語考場（符合條件共 ${previewEng.length} 題）`
+      );
+      quickBtn.type = "button";
+      quickBtn.addEventListener("click", () => {
+        const maxCount = this.mode === "english_full" ? 45 : 24;
+        const count = Math.min(maxCount, previewEng.length);
+        this._startExam({
+          ...this.examConfig,
+          mode: this.mode,
+          subject: "english",
+          strategy: this.samplingStrategy,
+          targetCount: Math.max(1, count),
+          timed: true,
+          durationSeconds: this.mode === "english_full" ? 60 * 60 : Math.max(600, count * 90)
+        });
+      });
+      quickStartRow.appendChild(quickBtn);
+      engQuick.appendChild(quickStartRow);
+      root.appendChild(engQuick);
+    }
 
     // 抽題策略與掌握進度 bar
     const strategyBar = createHtmlEl("div", "geo-toolbar");
@@ -570,8 +772,8 @@ export class MockExamEngine {
         title: "完整社會科模擬考（仿會考編排）",
         tag: "70 分鐘 ・ 單題＋閱讀圖表題組",
         desc: "依據 108–115 會考社會科比例組卷，支援多回不重複模擬考，優先抽取尚未作答或曾答錯之題目，完卷後自動換算模擬等級並產出弱點診斷。",
-        targetCount: Math.min(54, pool.length),
-        unseenCount: cov.unseenCount,
+        targetCount: Math.min(54, socialPool.length),
+        unseenCount: socialCov.unseenCount,
         durationSeconds: 70 * 60
       },
       {
@@ -591,27 +793,59 @@ export class MockExamEngine {
         targetCount: Math.min(28, histPool.length),
         unseenCount: histCov.unseenCount,
         durationSeconds: 35 * 60
+      },
+      {
+        mode: "english_full",
+        title: "英語科全真聽讀模擬考（仿會考）",
+        tag: "60 分鐘 ・ 聽力三大題＋閱讀單題題組",
+        desc: "仿照會考英語聽力（辨識句意、基本問答、言談理解）與閱讀單題、克漏字、素養長文配置，內建語音播報與六維度弱點診斷。",
+        targetCount: Math.min(45, engPool.length),
+        unseenCount: engCov.unseenCount,
+        durationSeconds: 60 * 60,
+        isEnglish: true
+      },
+      {
+        mode: "english_listening",
+        title: "英語聽力專項模擬測驗",
+        tag: "25 分鐘 ・ Web Speech 雙人對話播報",
+        desc: "專攻聽力基本問答與言談理解題組，支援連播 2 遍、語速調整與播畢逐字稿對照複習。",
+        targetCount: Math.min(21, engListenPool.length),
+        unseenCount: this.gamification.getPoolCoverageStats(engListenPool).unseenCount,
+        durationSeconds: 25 * 60,
+        isEnglish: true
+      },
+      {
+        mode: "english_reading",
+        title: "英語閱讀與語法素養測驗",
+        tag: "40 分鐘 ・ 文法單題、克漏字與圖表長文",
+        desc: "強化會考閱讀單題文法陷阱、跨時態克漏字與生活公告圖表推論能力。",
+        targetCount: Math.min(30, engReadPool.length),
+        unseenCount: this.gamification.getPoolCoverageStats(engReadPool).unseenCount,
+        durationSeconds: 40 * 60,
+        isEnglish: true
       }
     ];
 
     const grid = createHtmlEl("div", "challenge-mode-grid");
     for (const mc of modeCards) {
-      const card = createHtmlEl("article", "challenge-mode-card");
-      card.appendChild(createHtmlEl("span", "geo-info-tag", mc.tag));
+      const card = createHtmlEl("article", mc.isEnglish ? "challenge-mode-card card-english" : "challenge-mode-card");
+      card.appendChild(createHtmlEl("span", mc.isEnglish ? "eng-pos-badge" : "geo-info-tag", mc.tag));
       card.appendChild(createHtmlEl("h4", "challenge-mode-title", mc.title));
       card.appendChild(createHtmlEl("p", "challenge-mode-desc", mc.desc));
       card.appendChild(createHtmlEl("p", "geo-info-detail", `本回出題 ${mc.targetCount} 題（待探索新題尚有 ${mc.unseenCount} 題）`));
 
-      const btn = createHtmlEl("button", "btn btn-primary btn-3d", "進入考場開始測驗");
+      const btn = createHtmlEl("button", mc.isEnglish ? "btn btn-turquoise btn-3d" : "btn btn-primary btn-3d", "進入考場開始測驗");
       btn.type = "button";
       btn.addEventListener("click", () => {
         this._startExam({
           mode: mc.mode,
-          subject: mc.mode === "subject_geo" ? "geography" : mc.mode === "subject_hist" ? "history" : "all",
+          subject: mc.isEnglish ? "english" : mc.mode === "subject_geo" ? "geography" : mc.mode === "subject_hist" ? "history" : "all",
           grades: [7, 8, 9],
           selectedUnitIds: [],
+          examYear: "all",
+          topicCluster: "all",
           strategy: this.samplingStrategy,
-          targetCount: Math.max(10, mc.targetCount),
+          targetCount: Math.max(1, mc.targetCount),
           timed: true,
           durationSeconds: mc.durationSeconds
         });
@@ -620,6 +854,58 @@ export class MockExamEngine {
       grid.appendChild(card);
     }
     root.appendChild(grid);
+
+    // 英語 108-115 歷屆真題與跨主題快速入口列
+    const engExtraBar = createHtmlEl("section", "exam-custom-panel");
+    engExtraBar.appendChild(createHtmlEl("h3", "geo-title", "英語科歷屆真題（108–115）與跨單元主題捷徑"));
+    const engYearLinks = createHtmlEl("div", "geo-layer-group");
+    ["108", "109", "110", "111", "112", "113", "114", "115"].forEach((yr) => {
+      const yCount = engPool.filter((q) => String(q.examYear || "") === yr).length;
+      const yb = createHtmlEl("button", "geo-layer-btn", `${yr} 年真題 (${yCount}題)`);
+      yb.type = "button";
+      yb.addEventListener("click", () => {
+        this._startExam({
+          mode: "english_past",
+          subject: "english",
+          examYear: yr,
+          grades: [7, 8, 9],
+          selectedUnitIds: [],
+          strategy: this.samplingStrategy,
+          targetCount: Math.max(1, yCount || 20),
+          timed: true,
+          durationSeconds: Math.max(600, (yCount || 15) * 90)
+        });
+      });
+      engYearLinks.appendChild(yb);
+    });
+    engExtraBar.appendChild(engYearLinks);
+
+    const engTopicLinks = createHtmlEl("div", "geo-layer-group");
+    [
+      { id: "tense", label: "主題：時態總體檢" },
+      { id: "clause", label: "主題：子句與關係代名詞" },
+      { id: "verb_pattern", label: "主題：不定詞/動名詞/感官使役" },
+      { id: "passive", label: "主題：被動語態" }
+    ].forEach((tp) => {
+      const tb = createHtmlEl("button", "eng-level-pill", tp.label);
+      tb.type = "button";
+      tb.addEventListener("click", () => {
+        this._startExam({
+          mode: "english_topic",
+          subject: "english",
+          topicCluster: tp.id,
+          grades: [7, 8, 9],
+          selectedUnitIds: [],
+          strategy: this.samplingStrategy,
+          targetCount: 20,
+          timed: true,
+          durationSeconds: 30 * 60
+        });
+      });
+      engTopicLinks.appendChild(tb);
+    });
+    engExtraBar.appendChild(engTopicLinks);
+    root.appendChild(engExtraBar);
 
     // 自訂課綱年級與單元測驗配置器（支援分單元深度刷題）
     const customBox = createHtmlEl("section", "exam-custom-panel");
@@ -634,7 +920,8 @@ export class MockExamEngine {
     [
       { id: "all", label: "地理＋歷史" },
       { id: "geography", label: "僅地理科" },
-      { id: "history", label: "僅歷史科" }
+      { id: "history", label: "僅歷史科" },
+      { id: "english", label: "僅英語科（跨單元）" }
     ].forEach((s) => {
       const b = createHtmlEl("button", "geo-layer-btn", s.label);
       b.type = "button";
@@ -720,6 +1007,7 @@ export class MockExamEngine {
 
     // 單元篩選晶片（顯示每單元題數與掌握比例）
     const availableUnits = lessons.filter((ls) => {
+      if (this.examConfig.subject === "all" && ls.subject === "english") return false;
       if (this.examConfig.subject !== "all" && ls.subject !== this.examConfig.subject) return false;
       return this.examConfig.grades.includes(Number(ls.grade));
     });
@@ -878,6 +1166,94 @@ export class MockExamEngine {
     qMeta.appendChild(flagBtn);
     qPane.appendChild(qMeta);
 
+    // 英語聽力題與對話群組專屬音訊播報控制列（.exam-audio-player）
+    const hasAudioGroup = Boolean(groupMeta && Array.isArray(groupMeta.audioScript) && groupMeta.audioScript.length > 0);
+    const hasAudioPrompt = Boolean(q.audioPrompt) || String(q.examSection || "").toLowerCase().startsWith("listening_");
+    if (hasAudioGroup || hasAudioPrompt) {
+      const audioKey = groupMeta?.groupId || q.id || `q-${this.currentIndex}`;
+      const playCount = this._audioPlayCounts.get(audioKey) || 0;
+      const player = createHtmlEl("div", "exam-audio-player");
+
+      const leftBar = createHtmlEl("div", "geo-layer-group");
+      const play2xBtn = createHtmlEl("button", "eng-audio-btn", `播放聽力音檔（連播 2 遍・已播 ${playCount} 次）`);
+      play2xBtn.type = "button";
+      play2xBtn.addEventListener("click", () => {
+        this._audioPlayCounts.set(audioKey, playCount + 1);
+        const payload = hasAudioGroup ? groupMeta : (typeof q.audioPrompt === "string" ? q.audioPrompt : q.audioPrompt?.text || q.stem);
+        this.audio.speakListeningItem(payload, {
+          repeats: 2,
+          onPlayCountChange: (round, totalRounds) => {
+            this._audioStatusText = `正在播音：第 ${round} / ${totalRounds} 遍`;
+            const stEl = player.querySelector(".exam-audio-status");
+            if (stEl) stEl.textContent = this._audioStatusText;
+            play2xBtn.dataset.speaking = "true";
+          },
+          onComplete: () => {
+            this._audioStatusText = "本題播音完畢";
+            const stEl = player.querySelector(".exam-audio-status");
+            if (stEl) stEl.textContent = this._audioStatusText;
+            play2xBtn.dataset.speaking = "false";
+          }
+        });
+      });
+      leftBar.appendChild(play2xBtn);
+
+      const stopAudioBtn = createHtmlEl("button", "geo-layer-btn", "停止播音");
+      stopAudioBtn.type = "button";
+      stopAudioBtn.addEventListener("click", () => {
+        if (this.audio) this.audio.stop();
+        play2xBtn.dataset.speaking = "false";
+        this._audioStatusText = "已暫停播音";
+        const stEl = player.querySelector(".exam-audio-status");
+        if (stEl) stEl.textContent = this._audioStatusText;
+      });
+      leftBar.appendChild(stopAudioBtn);
+
+      const scriptToggleBtn = createHtmlEl(
+        "button",
+        "geo-layer-btn",
+        this._revealedScripts.has(audioKey) ? "隱藏文字腳本" : "文字腳本備援"
+      );
+      scriptToggleBtn.type = "button";
+      scriptToggleBtn.dataset.active = String(this._revealedScripts.has(audioKey));
+      scriptToggleBtn.addEventListener("click", () => {
+        if (this._revealedScripts.has(audioKey)) this._revealedScripts.delete(audioKey);
+        else this._revealedScripts.add(audioKey);
+        this.render();
+      });
+      leftBar.appendChild(scriptToggleBtn);
+      player.appendChild(leftBar);
+
+      const rateBar = createHtmlEl("div", "eng-rate-group");
+      rateBar.appendChild(createHtmlEl("span", "exam-audio-status", this._audioStatusText || "標準會考語速"));
+      [0.75, 1.0, 1.15].forEach((r) => {
+        const rb = createHtmlEl("button", "eng-rate-btn", `${r}x`);
+        rb.type = "button";
+        rb.dataset.active = String(Math.abs((this.audio?.getState().rate ?? 1.0) - r) < 0.05);
+        rb.addEventListener("click", () => {
+          if (this.audio) this.audio.setRate(r);
+          this.render();
+        });
+        rateBar.appendChild(rb);
+      });
+      player.appendChild(rateBar);
+      qPane.appendChild(player);
+
+      if (this._revealedScripts.has(audioKey)) {
+        const scriptBox = createHtmlEl("div", "diagram-info-box");
+        scriptBox.appendChild(createHtmlEl("strong", "", "聽力文字腳本備援："));
+        if (hasAudioGroup) {
+          groupMeta.audioScript.forEach((turn) => {
+            scriptBox.appendChild(createHtmlEl("p", "", `${turn.speaker || "Speaker"}: ${turn.text || ""}`));
+          });
+        } else {
+          const txt = typeof q.audioPrompt === "string" ? q.audioPrompt : q.audioPrompt?.text || q.stem;
+          scriptBox.appendChild(createHtmlEl("p", "", txt));
+        }
+        qPane.appendChild(scriptBox);
+      }
+    }
+
     qPane.appendChild(createHtmlEl("h4", "exam-question-stem", `${this.currentIndex + 1}. ${q.stem}`));
 
     const currentAns = this.answers.get(this.currentIndex) || null;
@@ -918,6 +1294,8 @@ export class MockExamEngine {
     prevBtn.disabled = this.currentIndex === 0;
     prevBtn.addEventListener("click", () => {
       if (this.currentIndex > 0) {
+        if (this.audio) this.audio.stop();
+        this._audioStatusText = "";
         this.currentIndex -= 1;
         this.render();
       }
@@ -929,6 +1307,8 @@ export class MockExamEngine {
       for (let offset = 1; offset <= this.paper.length; offset += 1) {
         const candidate = (this.currentIndex + offset) % this.paper.length;
         if (!this.answers.has(candidate)) {
+          if (this.audio) this.audio.stop();
+          this._audioStatusText = "";
           this.currentIndex = candidate;
           this.render();
           return;
@@ -941,6 +1321,8 @@ export class MockExamEngine {
     nextBtn.disabled = this.currentIndex >= this.paper.length - 1;
     nextBtn.addEventListener("click", () => {
       if (this.currentIndex < this.paper.length - 1) {
+        if (this.audio) this.audio.stop();
+        this._audioStatusText = "";
         this.currentIndex += 1;
         this.render();
       }
@@ -969,6 +1351,8 @@ export class MockExamEngine {
       bubble.dataset.answerState = state;
       bubble.setAttribute("aria-label", `第 ${idx + 1} 題，狀態：${state}`);
       bubble.addEventListener("click", () => {
+        if (this.audio) this.audio.stop();
+        this._audioStatusText = "";
         this.currentIndex = idx;
         this.render();
       });
@@ -1381,7 +1765,7 @@ export class MockExamEngine {
     const tbody = createHtmlEl("tbody");
     for (const u of units) {
       const tr = createHtmlEl("tr");
-      tr.appendChild(createHtmlEl("td", "", u.subject === "history" ? "歷史科" : "地理科"));
+      tr.appendChild(createHtmlEl("td", "", u.subject === "english" ? "英語文科" : u.subject === "history" ? "歷史科" : "地理科"));
       tr.appendChild(createHtmlEl("td", "", `${u.unitId} ${u.unitName}`));
       tr.appendChild(createHtmlEl("td", "", `${u.correct} / ${u.total}`));
       tr.appendChild(createHtmlEl("td", "", `${u.accuracyPct}%`));
@@ -1391,6 +1775,50 @@ export class MockExamEngine {
     table.appendChild(tbody);
     diagSection.appendChild(table);
     root.appendChild(diagSection);
+
+    // 若含英語科試題，追加「英語六維度弱點分析與補救捷徑」
+    if (Array.isArray(r.englishDimBreakdown) && r.englishDimBreakdown.length > 0) {
+      const engDiag = createHtmlEl("section", "exam-diagnosis-section card-english");
+      engDiag.appendChild(createHtmlEl("h4", "geo-title", "英語科六大能力維度弱點診斷（字彙／文法／句型／聽力／閱讀／寫作）"));
+      const engTbl = createHtmlEl("table", "zebra-table");
+      const eth = createHtmlEl("thead");
+      const ehr = createHtmlEl("tr");
+      ["英語能力維度", "答對 / 題數", "正確率", "補強建議"].forEach((t) => ehr.appendChild(createHtmlEl("th", "", t)));
+      eth.appendChild(ehr);
+      engTbl.appendChild(eth);
+      const etb = createHtmlEl("tbody");
+      r.englishDimBreakdown.forEach((d) => {
+        const tr = createHtmlEl("tr");
+        tr.appendChild(createHtmlEl("td", "", d.label));
+        tr.appendChild(createHtmlEl("td", "", `${d.correct} / ${d.total}`));
+        tr.appendChild(createHtmlEl("td", "", `${d.accuracyPct}%`));
+        const advice = d.accuracyPct >= 80
+          ? "表現穩健，可挑戰 Lv.3–4 進階素養"
+          : d.id === "eng_vocab"
+            ? "建議前往「4000 單字記憶館」加強 SRS 複習"
+            : d.id === "eng_listening"
+              ? "建議至「聽寫實驗室」以 0.75x 慢速練習聽音辨識"
+              : "建議重讀對應文法單元圖解與台式英文誤區";
+        tr.appendChild(createHtmlEl("td", "", advice));
+        etb.appendChild(tr);
+      });
+      engTbl.appendChild(etb);
+      engDiag.appendChild(engTbl);
+
+      if (typeof this.onNavigate === "function") {
+        const jumpBar = createHtmlEl("div", "geo-layer-group");
+        const vocabJump = createHtmlEl("button", "btn btn-turquoise btn-sm", "前往 4000 單字記憶館補強");
+        vocabJump.type = "button";
+        vocabJump.addEventListener("click", () => this.onNavigate("#/english/vocab"));
+        const labJump = createHtmlEl("button", "geo-layer-btn", "前往聽寫與寫作實驗室");
+        labJump.type = "button";
+        labJump.addEventListener("click", () => this.onNavigate("#/english/lab"));
+        jumpBar.appendChild(vocabJump);
+        jumpBar.appendChild(labJump);
+        engDiag.appendChild(jumpBar);
+      }
+      root.appendChild(engDiag);
+    }
 
     // 逐題詳解檢視
     const reviewSection = createHtmlEl("section", "exam-review-section");
@@ -1450,6 +1878,14 @@ export class MockExamEngine {
       const expBox = createHtmlEl("div", "diagram-info-box");
       expBox.appendChild(createHtmlEl("strong", "", "試題詳解："));
       expBox.appendChild(createHtmlEl("p", "", q.explanation || ""));
+      if (q.audioPrompt) {
+        const revAudio = createHtmlEl("button", "eng-audio-btn", "重聽本題英語題音");
+        revAudio.type = "button";
+        const rawAudioTxt = typeof q.audioPrompt === "string" ? q.audioPrompt : q.audioPrompt.text || "";
+        revAudio.addEventListener("click", () => this.audio.speak(rawAudioTxt));
+        expBox.appendChild(revAudio);
+        expBox.appendChild(createHtmlEl("p", "geo-info-detail", `聽力腳本：${rawAudioTxt}`));
+      }
       if (q.optionAnalysis) {
         const ul = createHtmlEl("ul", "timeline-causal-list");
         for (const [k, desc] of Object.entries(q.optionAnalysis)) {

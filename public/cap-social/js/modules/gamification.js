@@ -1,13 +1,14 @@
 /**
- * 遊戲化學習引擎與素養能力分析模組（高黏著度新國風升級版）
+ * 遊戲化學習引擎與素養能力分析模組（高黏著度新國風跨科升級版）
  * 匯出：
  *   GamificationService, RadarChartWidget, ChallengeRunner,
- *   LEVEL_TABLE, RADAR_DIMENSIONS, BADGE_CATALOG,
+ *   LEVEL_TABLE, RADAR_DIMENSIONS, ENG_RADAR_DIMENSIONS, BADGE_CATALOG,
  *   CHOICE_COLOR_MAP, createFourColorChoiceGrid, attachDigitShortcuts
  * 規範：純靜態 ES6 模組、零 Inline CSS、零 <style>、零 Emoji、純 SVG 與語意化 DOM、繁體中文（台灣）
  */
 
 import { GeoMapExplorer } from "./geoVisuals.js";
+import { engAudio } from "./engAudio.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -47,12 +48,24 @@ export const RADAR_DIMENSIONS = [
   { id: "civic_lit", label: "跨科史料素養" }
 ];
 
+export const ENG_RADAR_DIMENSIONS = [
+  { id: "eng_vocab", label: "字彙搭配" },
+  { id: "eng_grammar", label: "文法規則" },
+  { id: "eng_syntax", label: "句型結構" },
+  { id: "eng_listening", label: "聽力辨識" },
+  { id: "eng_reading", label: "閱讀素養" },
+  { id: "eng_writing", label: "聽寫與寫作" }
+];
+
 export const BADGE_CATALOG = [
   { id: "first_step", name: "初試啼聲", category: "啟程", desc: "完成首次單元學習或測驗作答。", shape: "diamond" },
   { id: "combo_5", name: "連擊五連星", category: "連擊", desc: "在闖關或搶答中達成 5 連擊。", shape: "star5" },
   { id: "combo_10", name: "思緒如泉湧", category: "連擊", desc: "在闖關或搶答中達成 10 連擊。", shape: "crown" },
   { id: "geo_navigator", name: "經緯無雙", category: "地理", desc: "地理探險定位賽獲得三星評價。", shape: "compass" },
   { id: "hist_detective", name: "斷代神探", category: "歷史", desc: "歷史時空斷代偵探獲得三星評價。", shape: "scroll" },
+  { id: "eng_vocab_starter", name: "詞彙領航員", category: "英語", desc: "累計複習英語單字記憶卡達 15 次以上。", shape: "diamond" },
+  { id: "eng_listening_ace", name: "會考順風耳", category: "英語", desc: "完成英語聽力閃電戰或聽力專項模擬。", shape: "star5" },
+  { id: "eng_grammar_master", name: "句構建築師", category: "英語", desc: "完成英語文法快答或寫作校正練習。", shape: "shield" },
   { id: "card_master", name: "記憶領航者", category: "記憶", desc: "知識翻轉卡片累計記熟 20 張。", shape: "cards" },
   { id: "mistake_slayer", name: "錯題終結者", category: "複習", desc: "於錯題本成功複習並克服 10 道錯題。", shape: "shield" },
   { id: "cap_warrior", name: "模擬實戰家", category: "會考", desc: "完成至少 1 次完整仿會考模擬考。", shape: "medal" },
@@ -222,6 +235,19 @@ const BOSS_ROSTER = [
     taunt: "「兩極陣營、碳關稅與全球供應鏈交錯縱橫，汝可看清大局走勢？」",
     defeatQuote: "「縱覽歐美亞非與世界秩序，當代智謀非汝莫屬！」",
     emblem: "globe"
+  },
+  {
+    id: "grammar_archmage",
+    name: "英語句構宗師",
+    title: "跨時態與子句試煉官",
+    domainLabel: "英語文科：字彙、文法時態與句型結構",
+    subject: "english",
+    grades: [7, 8, 9],
+    unitPrefixes: ["eng-"],
+    hp: 100,
+    taunt: "「從現在完成式到關係代名詞，任何台式英文破綻皆無所遁形！」",
+    defeatQuote: "「詞彙精準、語法無懈可擊，英語句構宗師之名實至名歸！」",
+    emblem: "seal"
   }
 ];
 
@@ -691,10 +717,37 @@ export class GamificationService {
 
   inferRadarDimension(question) {
     if (!question) return "civic_lit";
+    const subj = String(question.subject || "").toLowerCase();
+
+    if (subj === "english") {
+      const aliasMap = {
+        vocabulary: "eng_vocab",
+        vocab: "eng_vocab",
+        grammar: "eng_grammar",
+        sentence: "eng_syntax",
+        syntax: "eng_syntax",
+        listening: "eng_listening",
+        reading: "eng_reading",
+        writing: "eng_writing"
+      };
+      const rawDim = String(question.skillDimension || question.radarDimension || "").trim();
+      const mapped = aliasMap[rawDim] || rawDim;
+      if (ENG_RADAR_DIMENSIONS.some((d) => d.id === mapped)) {
+        return mapped;
+      }
+      const sec = String(question.examSection || "").toLowerCase();
+      if (sec.startsWith("listening_")) return "eng_listening";
+      if (sec === "reading_passage" || sec === "reading_cloze") return "eng_reading";
+      const clusters = Array.isArray(question.topicCluster) ? question.topicCluster.join(" ").toLowerCase() : "";
+      const tagsStr = Array.isArray(question.tags) ? question.tags.join(" ").toLowerCase() : "";
+      if (clusters.includes("clause") || tagsStr.includes("句型") || tagsStr.includes("語序")) return "eng_syntax";
+      if (clusters.includes("vocab") || tagsStr.includes("單字") || tagsStr.includes("字彙")) return "eng_vocab";
+      return "eng_grammar";
+    }
+
     if (question.radarDimension && RADAR_DIMENSIONS.some((d) => d.id === question.radarDimension)) {
       return question.radarDimension;
     }
-    const subj = String(question.subject || "").toLowerCase();
     const grade = Number(question.grade) || 7;
     if (question.type === "group" && question.visual && question.quote) {
       return "civic_lit";
@@ -710,10 +763,11 @@ export class GamificationService {
     return "civic_lit";
   }
 
-  getRadarScores(customState) {
+  getRadarScores(customState, domain = "social") {
     const st = customState || this.getState();
     const stats = st.dimensionStats || {};
-    return RADAR_DIMENSIONS.map((dim) => {
+    const dims = domain === "english" ? ENG_RADAR_DIMENSIONS : RADAR_DIMENSIONS;
+    return dims.map((dim) => {
       const entry = stats[dim.id] || { total: 0, correct: 0 };
       const total = Number(entry.total) || 0;
       const correct = Number(entry.correct) || 0;
@@ -995,6 +1049,20 @@ export class GamificationService {
       tryUnlock("cap_a_plus");
     }
 
+    const srsCount = Object.keys(st.engVocabSrs || {}).length;
+    if (srsCount >= 15) tryUnlock("eng_vocab_starter");
+
+    const engListenStat = st.dimensionStats?.eng_listening;
+    if ((engListenStat && Number(engListenStat.total) >= 5) || context.engListeningDone) {
+      tryUnlock("eng_listening_ace");
+    }
+
+    const engWriteLog = Array.isArray(st.engWritingLog) ? st.engWritingLog : [];
+    const engGramStat = st.dimensionStats?.eng_grammar;
+    if (engWriteLog.some((l) => Number(l.score) >= 80) || (engGramStat && Number(engGramStat.correct) >= 8) || context.engGrammarDone) {
+      tryUnlock("eng_grammar_master");
+    }
+
     return newlyUnlocked;
   }
 
@@ -1158,7 +1226,8 @@ export class GamificationService {
       [
         { id: "all", label: "全部科目" },
         { id: "geography", label: "地理" },
-        { id: "history", label: "歷史" }
+        { id: "history", label: "歷史" },
+        { id: "english", label: "英語" }
       ].forEach((s) => {
         const b = createHtmlEl("button", "geo-layer-btn", s.label);
         b.type = "button";
@@ -1208,7 +1277,7 @@ export class GamificationService {
         for (const item of filtered) {
           const q = qMap.get(item.questionId);
           const tr = createHtmlEl("tr", "mistake-item");
-          const subjLabel = item.subject === "history" ? "歷史" : "地理";
+          const subjLabel = item.subject === "english" ? "英語" : item.subject === "history" ? "歷史" : "地理";
           tr.appendChild(createHtmlEl("td", "", `${subjLabel} ・ ${q ? q.unitName : item.unitId}`));
           tr.appendChild(createHtmlEl("td", "", q ? q.stem : `題目代碼：${item.questionId}`));
           tr.appendChild(createHtmlEl("td", "", `錯 ${item.wrongCount || 1} 次 ／ 連對 ${item.consecutiveCorrect || 0}/2`));
@@ -1231,12 +1300,13 @@ export class GamificationService {
 }
 
 /* ==========================================================================
- * 2. RadarChartWidget：純 SVG 六角形社會科能力雷達圖
+ * 2. RadarChartWidget：純 SVG 六角形能力雷達圖（支援社會科與英語科雙領域）
  * ========================================================================== */
 export class RadarChartWidget {
   constructor(container, options = {}) {
     this.container = container;
     this.options = options;
+    this.domain = options.domain === "english" ? "english" : "social";
     this.gamification = options.gamification || new GamificationService(options.stateManager, options);
   }
 
@@ -1246,20 +1316,22 @@ export class RadarChartWidget {
 
     const scores = Array.isArray(this.options.data?.scores)
       ? this.options.data.scores
-      : this.gamification.getRadarScores();
+      : this.gamification.getRadarScores(null, this.domain);
 
     const wrap = createHtmlEl("div", "radar-widget");
-    const size = 380;
-    const cx = size / 2;
-    const cy = size / 2;
-    const radius = 120;
+    const svgW = 560;
+    const svgH = 380;
+    const cx = svgW / 2;
+    const cy = svgH / 2;
+    const radius = 112;
     const n = scores.length;
 
     const svg = createSvgEl("svg", {
       class: "radar-svg",
-      viewBox: `0 0 ${size} ${size}`,
+      "data-domain": this.domain,
+      viewBox: `0 0 ${svgW} ${svgH}`,
       role: "img",
-      "aria-label": "社會科六維度能力雷達圖"
+      "aria-label": this.domain === "english" ? "英語科六維度能力雷達圖" : "社會科六維度能力雷達圖"
     });
 
     const getPoint = (idx, pct) => {
@@ -1283,7 +1355,7 @@ export class RadarChartWidget {
       const outer = getPoint(idx, 100);
       svg.appendChild(createSvgEl("line", { class: "radar-axis", x1: cx, y1: cy, x2: outer.x, y2: outer.y }));
 
-      const lblPos = getPoint(idx, 122);
+      const lblPos = getPoint(idx, 118);
       const anchor = Math.abs(lblPos.x - cx) < 15 ? "middle" : lblPos.x > cx ? "start" : "end";
       const lbl = createSvgEl("text", {
         class: "radar-label",
@@ -1303,7 +1375,7 @@ export class RadarChartWidget {
 
     scores.forEach((dim, idx) => {
       const p = getPoint(idx, dim.score);
-      svg.appendChild(createSvgEl("circle", { class: "radar-dot", cx: p.x, cy: p.y, r: 4.5 }));
+      svg.appendChild(createSvgEl("circle", { class: "radar-point radar-dot", cx: p.x, cy: p.y, r: 4.5 }));
     });
 
     wrap.appendChild(svg);
@@ -1376,6 +1448,7 @@ export class ChallengeRunner {
       this._cleanupKeyFn();
       this._cleanupKeyFn = null;
     }
+    engAudio.stop();
     this._childWidgets.forEach((w) => {
       if (w && typeof w.destroy === "function") w.destroy();
     });
@@ -1385,13 +1458,15 @@ export class ChallengeRunner {
   _getAllLessons() {
     const geo = Array.isArray(this.data.geographyLessons) ? this.data.geographyLessons : [];
     const hist = Array.isArray(this.data.historyLessons) ? this.data.historyLessons : [];
-    return [...geo, ...hist];
+    const eng = Array.isArray(this.data.englishLessons) ? this.data.englishLessons : [];
+    return [...geo, ...hist, ...eng];
   }
 
   _getAllQuestions() {
     const geo = Array.isArray(this.data.geographyQuestions) ? this.data.geographyQuestions : [];
     const hist = Array.isArray(this.data.historyQuestions) ? this.data.historyQuestions : [];
-    return [...geo, ...hist];
+    const eng = Array.isArray(this.data.englishQuestions) ? this.data.englishQuestions : [];
+    return [...geo, ...hist, ...eng];
   }
 
   /**
@@ -1418,7 +1493,10 @@ export class ChallengeRunner {
       "geo_explorer",
       "hist_detective",
       "speed_combo",
-      "flashcard_memory"
+      "flashcard_memory",
+      "eng_grammar_blitz",
+      "eng_listening_blitz",
+      "eng_vocab_combo"
     ];
     if (!validModes.includes(this.mode)) {
       this._renderHub();
@@ -1432,6 +1510,9 @@ export class ChallengeRunner {
     else if (this.mode === "hist_detective") this._startHistDetective();
     else if (this.mode === "speed_combo") this._startSpeedCombo();
     else if (this.mode === "flashcard_memory") this._startFlashcardMemory();
+    else if (this.mode === "eng_grammar_blitz") this._startEngGrammarBlitz();
+    else if (this.mode === "eng_listening_blitz") this._startEngListeningBlitz();
+    else if (this.mode === "eng_vocab_combo") this._startEngVocabCombo();
   }
 
   _buildStarSvg(filled) {
@@ -1551,6 +1632,27 @@ export class ChallengeRunner {
         title: "知識卡片翻轉記憶",
         tag: "間隔重複記憶訓練",
         desc: "翻轉課綱核心概念卡，依熟練程度標記需再複習或已記熟，扎實建立考前記憶庫。",
+        featured: false
+      },
+      {
+        id: "eng_grammar_blitz",
+        title: "英語文法極速快答",
+        tag: "英語文專場 ・ 時態／子句／詞類四色快選",
+        desc: "限時 60 秒挑戰會考英語單題語法陷阱與高頻句型，支援 1-4 快捷鍵與即時文法解析。",
+        featured: true
+      },
+      {
+        id: "eng_listening_blitz",
+        title: "英語聽力閃電戰",
+        tag: "英語聽力專場 ・ Web Speech 原音播報",
+        desc: "聆聽會考風格英語句子與問答，選取最適當的回應並檢視逐字稿解析，訓練耳感反應。",
+        featured: false
+      },
+      {
+        id: "eng_vocab_combo",
+        title: "英語單字連擊挑戰",
+        tag: "英語字彙專場 ・ 搭配詞與例句發音",
+        desc: "依單元核心字彙與高頻詞組進行連擊測驗，累積 Combo 倍率並同步強化英語字彙雷達。",
         featured: false
       }
     ];
@@ -1697,7 +1799,7 @@ export class ChallengeRunner {
             questionId: q.id,
             userChoice: chosenKey,
             combo: bs.combo,
-            radarDimension: q.radarDimension,
+            radarDimension: this.gamification.inferRadarDimension(q),
             reason: "山河征途關卡戰"
           });
           draw();
@@ -1739,12 +1841,13 @@ export class ChallengeRunner {
       this.gamification.renderDailyQuestPanel(dailyMount, { onUpdate: draw });
       root.appendChild(dailyMount);
 
-      // 切換地理山河 / 歷史長卷
+      // 切換地理山河 / 歷史長卷 / 英語文法星圖
       const switchBar = createHtmlEl("div", "geo-toolbar");
       const tabs = createHtmlEl("div", "geo-layer-group");
       [
         { id: "geography", label: "地理山河征途" },
-        { id: "history", label: "歷史時空長卷" }
+        { id: "history", label: "歷史時空長卷" },
+        { id: "english", label: "英語文法星圖" }
       ].forEach((tab) => {
         const b = createHtmlEl("button", "geo-layer-btn btn-3d", tab.label);
         b.type = "button";
@@ -2135,7 +2238,7 @@ export class ChallengeRunner {
           questionId: q.id,
           userChoice: chosenKey,
           combo,
-          radarDimension: q.radarDimension,
+          radarDimension: this.gamification.inferRadarDimension(q),
           reason: "魔王對決作答"
         });
         draw();
@@ -2223,7 +2326,7 @@ export class ChallengeRunner {
             pairId: `${ls.id}-${fc.id || rawPairs.length}`,
             term,
             desc: shortDesc,
-            tag: ls.subject === "history" ? "歷史" : "地理"
+            tag: ls.subject === "english" ? "英語" : ls.subject === "history" ? "歷史" : "地理"
           });
         }
       }
@@ -2290,9 +2393,10 @@ export class ChallengeRunner {
         );
         const row = createHtmlEl("div", "geo-layer-group");
         [
-          { id: "all", label: "社會全科（地理＋歷史）" },
+          { id: "all", label: "跨科全選（史地英）" },
           { id: "geography", label: "地理核心考點" },
-          { id: "history", label: "歷史條約與脈絡" }
+          { id: "history", label: "歷史條約與脈絡" },
+          { id: "english", label: "英語文法記憶卡" }
         ].forEach((s) => {
           const b = createHtmlEl("button", "geo-layer-btn", s.label);
           b.type = "button";
@@ -2724,9 +2828,10 @@ export class ChallengeRunner {
 
         const row = createHtmlEl("div", "geo-layer-group");
         [
-          { id: "all", label: "社會混合（地理＋歷史）" },
+          { id: "all", label: "全科混合（史地英）" },
           { id: "geography", label: "地理科專場" },
-          { id: "history", label: "歷史科專場" }
+          { id: "history", label: "歷史科專場" },
+          { id: "english", label: "英語科專場" }
         ].forEach((s) => {
           const b = createHtmlEl("button", "geo-layer-btn", s.label);
           b.type = "button";
@@ -2819,7 +2924,7 @@ export class ChallengeRunner {
         fbPill.dataset.feedback = lastFeedback.ok ? "correct" : "wrong";
         stage.appendChild(fbPill);
       }
-      stage.appendChild(createHtmlEl("span", "geo-info-tag", `${q.subject === "history" ? "歷史" : "地理"} ・ ${q.unitName || q.unitId}`));
+      stage.appendChild(createHtmlEl("span", "geo-info-tag", `${q.subject === "english" ? "英語" : q.subject === "history" ? "歷史" : "地理"} ・ ${q.unitName || q.unitId}`));
       stage.appendChild(createHtmlEl("h4", "game-question-stem", q.stem));
 
       const handlePick = (chosenKey) => {
@@ -2840,7 +2945,7 @@ export class ChallengeRunner {
           questionId: q.id,
           userChoice: chosenKey,
           combo,
-          radarDimension: q.radarDimension,
+          radarDimension: this.gamification.inferRadarDimension(q),
           reason: "限時連擊搶答"
         });
         earnedSessionXp += res.earnedXp;
@@ -2938,9 +3043,10 @@ export class ChallengeRunner {
       if (!this.options.unitId) {
         const filterRow = createHtmlEl("div", "geo-layer-group");
         [
-          { id: "all", label: "社會全科" },
+          { id: "all", label: "跨科全選" },
           { id: "geography", label: "地理精選" },
-          { id: "history", label: "歷史精選" }
+          { id: "history", label: "歷史精選" },
+          { id: "english", label: "英語精選" }
         ].forEach((f) => {
           const b = createHtmlEl("button", "geo-layer-btn", f.label);
           b.type = "button";
@@ -3021,6 +3127,9 @@ export class ChallengeRunner {
       const front = createHtmlEl("div", "flashcard-face flashcard-front");
       front.appendChild(createHtmlEl("span", "geo-info-tag", card.tag || card.unitTitle || "重點速記"));
       front.appendChild(createHtmlEl("h4", "flashcard-heading", card.front));
+      if (card.phonetic) {
+        front.appendChild(createHtmlEl("span", "eng-phonetic", card.phonetic));
+      }
       if (card.hint) {
         front.appendChild(createHtmlEl("p", "flashcard-hint", `提示：${card.hint}`));
       }
@@ -3046,6 +3155,12 @@ export class ChallengeRunner {
       stage.appendChild(flashEl);
 
       const actionRow = createHtmlEl("div", "flashcard-actions");
+      if (card.audioText) {
+        const speakBtn = createHtmlEl("button", "eng-audio-btn", "聆聽英語發音");
+        speakBtn.type = "button";
+        speakBtn.addEventListener("click", () => engAudio.speak(card.audioText));
+        actionRow.appendChild(speakBtn);
+      }
       const againBtn = createHtmlEl("button", "geo-layer-btn", "需再複習（稍後重現）");
       againBtn.type = "button";
       againBtn.addEventListener("click", () => {
@@ -3067,6 +3182,617 @@ export class ChallengeRunner {
       actionRow.appendChild(againBtn);
       actionRow.appendChild(gotItBtn);
       stage.appendChild(actionRow);
+
+      root.appendChild(stage);
+      this.container.appendChild(root);
+    };
+
+    draw();
+  }
+
+  /* ---------- 英語闖關模式 1：英語文法極速快答 ---------- */
+  _startEngGrammarBlitz() {
+    const fallbackQuestions = [
+      {
+        id: "ENG-BLITZ-G1",
+        subject: "english",
+        grade: 8,
+        unitId: "eng-g8-u02",
+        unitName: "不定詞與動名詞",
+        skillDimension: "eng_grammar",
+        stem: "Please remember ______ off the lights before you leave the classroom.",
+        options: [
+          { key: "A", text: "turn" },
+          { key: "B", text: "to turn" },
+          { key: "C", text: "turning" },
+          { key: "D", text: "turned" }
+        ],
+        answer: "B",
+        explanation: "remember to V 表示「記得去做尚未發生的事」，離開前關燈是提醒尚未執行的動作，故選 to turn。"
+      },
+      {
+        id: "ENG-BLITZ-G2",
+        subject: "english",
+        grade: 9,
+        unitId: "eng-g9-u01",
+        unitName: "現在完成式",
+        skillDimension: "eng_grammar",
+        stem: "Mia ______ in Tainan since she was ten years old.",
+        options: [
+          { key: "A", text: "lives" },
+          { key: "B", text: "lived" },
+          { key: "C", text: "has lived" },
+          { key: "D", text: "will live" }
+        ],
+        answer: "C",
+        explanation: "since + 過去時間點搭配主句「現在完成式 (have/has + Vpp)」表示從過去持續至今。"
+      },
+      {
+        id: "ENG-BLITZ-G3",
+        subject: "english",
+        grade: 8,
+        unitId: "eng-g8-u05",
+        unitName: "連接詞與附屬子句",
+        skillDimension: "eng_syntax",
+        stem: "______ it was raining heavily, they still went hiking in Yangmingshan.",
+        options: [
+          { key: "A", text: "Although" },
+          { key: "B", text: "Because" },
+          { key: "C", text: "But" },
+          { key: "D", text: "So" }
+        ],
+        answer: "A",
+        explanation: "前後兩句為讓步語意，且後方無 but，故句首選用從屬連接詞 Although（不可與 but 並用）。"
+      },
+      {
+        id: "ENG-BLITZ-G4",
+        subject: "english",
+        grade: 9,
+        unitId: "eng-g9-u02",
+        unitName: "被動語態",
+        skillDimension: "eng_grammar",
+        stem: "The old bridge ______ last year because of the typhoon.",
+        options: [
+          { key: "A", text: "rebuilt" },
+          { key: "B", text: "was rebuilt" },
+          { key: "C", text: "is rebuilding" },
+          { key: "D", text: "has rebuilt" }
+        ],
+        answer: "B",
+        explanation: "主詞 The old bridge 為被重建的對象，加上過去時間 last year，須用過去被動語態 was rebuilt。"
+      }
+    ];
+
+    const engSingles = this._getStandaloneSingleQuestions(
+      (q) => q.subject === "english" && !String(q.examSection || "").startsWith("listening_")
+    );
+    const pool = this.gamification.selectSmartQuestions(
+      engSingles.length > 0 ? engSingles : fallbackQuestions,
+      { count: 10, priorityMode: "smart" }
+    );
+
+    let qIdx = 0;
+    let timeLeft = 60;
+    let combo = 0;
+    let maxCombo = 0;
+    let correctCount = 0;
+    let selectedKey = null;
+    let submitted = false;
+    let finished = false;
+
+    const startTimer = () => {
+      this._timerId = setInterval(() => {
+        timeLeft -= 1;
+        const timerEl = this.container ? this.container.querySelector(".game-timer-text") : null;
+        const barEl = this.container ? this.container.querySelector(".game-timer-bar") : null;
+        if (timerEl) timerEl.textContent = `剩餘 ${timeLeft} 秒`;
+        if (barEl) barEl.value = timeLeft;
+        if (timeLeft <= 0) {
+          finished = true;
+          draw();
+        }
+      }, 1000);
+    };
+
+    const draw = () => {
+      if (finished || qIdx >= pool.length) {
+        this._clearTimersAndChildren();
+      } else if (typeof this._cleanupKeyFn === "function") {
+        this._cleanupKeyFn();
+        this._cleanupKeyFn = null;
+      }
+      this.container.innerHTML = "";
+      const root = createHtmlEl("div", "challenge-stage-wrap");
+      root.appendChild(this._buildModeHeader("英語文法極速快答"));
+
+      if (finished || qIdx >= pool.length) {
+        const acc = pool.length > 0 ? Math.round((correctCount / pool.length) * 100) : 0;
+        const stars = acc >= 85 ? 3 : acc >= 60 ? 2 : 1;
+        const xp = correctCount * 15 + stars * 25;
+        this.gamification.grantBonusXP(stars * 25, "完成英語文法極速快答", {
+          combo: maxCombo,
+          engGrammarDone: acc >= 70,
+          completedAny: true
+        });
+        root.appendChild(
+          this._buildCelebrationCard({
+            title: "英語文法極速快答結算！",
+            subtitle: `答對 ${correctCount} / ${pool.length} 題（正確率 ${acc}%）｜ 最高連擊 ${maxCombo}`,
+            stars,
+            xpText: `累積戰利品 +${xp} XP`,
+            primaryLabel: "再戰一回合英語快答",
+            onPrimary: () => this._startEngGrammarBlitz()
+          })
+        );
+        this.container.appendChild(root);
+        return;
+      }
+
+      const q = pool[qIdx];
+      const hud = createHtmlEl("div", "game-hud");
+      hud.appendChild(createHtmlEl("span", "game-timer-text", `剩餘 ${timeLeft} 秒`));
+      const prog = createHtmlEl("progress", "game-timer-bar");
+      prog.max = 60;
+      prog.value = timeLeft;
+      hud.appendChild(prog);
+      const comboBadge = createHtmlEl("span", "game-combo-badge", `連擊 ${combo}（第 ${qIdx + 1}/${pool.length} 題）`);
+      comboBadge.dataset.comboPulse = String(combo >= 2);
+      hud.appendChild(comboBadge);
+      root.appendChild(hud);
+
+      const stage = createHtmlEl("div", "game-stage");
+      stage.appendChild(createHtmlEl("span", "eng-pos-badge", `${q.unitId || "英語"} ・ ${q.unitName || "文法快答"}`));
+      stage.appendChild(createHtmlEl("h4", "game-question-stem", q.stem));
+
+      const handlePick = (chosenKey) => {
+        if (submitted) return;
+        selectedKey = chosenKey;
+        submitted = true;
+        const isOk = chosenKey === q.answer;
+        if (isOk) {
+          correctCount += 1;
+          combo += 1;
+          maxCombo = Math.max(maxCombo, combo);
+        } else {
+          combo = 0;
+        }
+        this.gamification.awardAnswer({
+          isCorrect: isOk,
+          subject: "english",
+          grade: q.grade || 8,
+          unitId: q.unitId || "eng-blitz",
+          questionId: q.id,
+          userChoice: chosenKey,
+          combo,
+          radarDimension: this.gamification.inferRadarDimension(q),
+          reason: "英語文法極速快答"
+        });
+        draw();
+      };
+
+      stage.appendChild(
+        createFourColorChoiceGrid(q.options || [], {
+          selectedKey,
+          answerKey: q.answer,
+          submitted,
+          onSelect: handlePick
+        })
+      );
+
+      if (!submitted) {
+        this._cleanupKeyFn = attachDigitShortcuts(handlePick);
+      } else {
+        const isOk = selectedKey === q.answer;
+        const fb = createHtmlEl("div", "eng-feedback-item");
+        fb.dataset.severity = isOk ? "tip" : "error";
+        fb.appendChild(createHtmlEl("strong", "", isOk ? "文法精準命中！" : `再留意一下！正解為 (${q.answer})`));
+        fb.appendChild(createHtmlEl("p", "", q.explanation || ""));
+        const nextBtn = createHtmlEl("button", "btn btn-turquoise btn-3d", qIdx + 1 < pool.length ? "下一題英語快答" : "檢視戰績結算");
+        nextBtn.type = "button";
+        nextBtn.addEventListener("click", () => {
+          qIdx += 1;
+          selectedKey = null;
+          submitted = false;
+          draw();
+        });
+        fb.appendChild(nextBtn);
+        stage.appendChild(fb);
+      }
+
+      root.appendChild(stage);
+      this.container.appendChild(root);
+    };
+
+    startTimer();
+    draw();
+  }
+
+  /* ---------- 英語闖關模式 2：英語聽力閃電戰 ---------- */
+  _startEngListeningBlitz() {
+    const fallbackListen = [
+      {
+        id: "ENG-LISTEN-B1",
+        subject: "english",
+        grade: 7,
+        unitId: "eng-g7-u03",
+        unitName: "日常問候與時間問答",
+        examSection: "listening_qa",
+        skillDimension: "eng_listening",
+        audioPrompt: "Excuse me, what time does the museum close on Sundays?",
+        stem: "請聆聽語音提問後，選出最適合的回應：",
+        options: [
+          { key: "A", text: "It closes at five thirty in the afternoon." },
+          { key: "B", text: "I went there by MRT yesterday." },
+          { key: "C", text: "Yes, it is a very famous art museum." },
+          { key: "D", text: "I usually go jogging on Sunday mornings." }
+        ],
+        answer: "A",
+        explanation: "聽力問句問及「星期天博物館幾點關門 (what time does ... close)」，故應回答關門時間 (A)。"
+      },
+      {
+        id: "ENG-LISTEN-B2",
+        subject: "english",
+        grade: 8,
+        unitId: "eng-g8-u04",
+        unitName: "助動詞請求與邀約",
+        examSection: "listening_qa",
+        skillDimension: "eng_listening",
+        audioPrompt: "Would you mind turning down the music? I am studying for tomorrow's test.",
+        stem: "請聆聽語音請求後，選出最恰當的回應：",
+        options: [
+          { key: "A", text: "Sure, the test was very easy." },
+          { key: "B", text: "Not at all. Sorry for the noise." },
+          { key: "C", text: "Yes, I like listening to rock music." },
+          { key: "D", text: "Thank you for inviting me to the party." }
+        ],
+        answer: "B",
+        explanation: "Would you mind...? 問「你介意……嗎？」，答應配合時應回答「Not at all.（一點也不介意）」。"
+      },
+      {
+        id: "ENG-LISTEN-B3",
+        subject: "english",
+        grade: 9,
+        unitId: "eng-g9-u02",
+        unitName: "完成式與生活溝通",
+        examSection: "listening_qa",
+        skillDimension: "eng_listening",
+        audioPrompt: "How long have you learned to play the guitar?",
+        stem: "請聆聽語音提問後，選出最適合的回應：",
+        options: [
+          { key: "A", text: "For about three years." },
+          { key: "B", text: "It is two meters long." },
+          { key: "C", text: "Tomorrow afternoon at three." },
+          { key: "D", text: "I bought it at a music shop." }
+        ],
+        answer: "A",
+        explanation: "How long 詢問時間長度，搭配現在完成式可用「For + 一段時間」回答。"
+      }
+    ];
+
+    const listenQs = this._getStandaloneSingleQuestions(
+      (q) => q.subject === "english" && (String(q.examSection || "").startsWith("listening_") || Boolean(q.audioPrompt))
+    );
+    const pool = this.gamification.selectSmartQuestions(
+      listenQs.length > 0 ? listenQs : fallbackListen,
+      { count: 8, priorityMode: "smart" }
+    );
+
+    let qIdx = 0;
+    let correctCount = 0;
+    let combo = 0;
+    let selectedKey = null;
+    let submitted = false;
+    let showScript = false;
+
+    const draw = () => {
+      this._clearTimersAndChildren();
+      this.container.innerHTML = "";
+      const root = createHtmlEl("div", "challenge-stage-wrap");
+      root.appendChild(this._buildModeHeader("英語聽力閃電戰"));
+
+      if (qIdx >= pool.length) {
+        const acc = pool.length > 0 ? Math.round((correctCount / pool.length) * 100) : 0;
+        const stars = acc >= 85 ? 3 : acc >= 60 ? 2 : 1;
+        this.gamification.grantBonusXP(stars * 30, "完成英語聽力閃電戰", {
+          combo,
+          engListeningDone: true,
+          completedAny: true
+        });
+        root.appendChild(
+          this._buildCelebrationCard({
+            title: "英語聽力閃電戰完成！",
+            subtitle: `聽力答對 ${correctCount} / ${pool.length} 題（正確率 ${acc}%）`,
+            stars,
+            xpText: `獲得聽力獎勵 +${stars * 30} XP`,
+            primaryLabel: "再挑戰一回聽力",
+            onPrimary: () => this._startEngListeningBlitz()
+          })
+        );
+        this.container.appendChild(root);
+        return;
+      }
+
+      const q = pool[qIdx];
+      const audioScriptText = typeof q.audioPrompt === "string"
+        ? q.audioPrompt
+        : q.audioPrompt?.text || q.stem;
+
+      const hud = createHtmlEl("div", "game-hud");
+      hud.appendChild(createHtmlEl("strong", "", `聽力第 ${qIdx + 1} / ${pool.length} 題`));
+      const comboBadge = createHtmlEl("span", "game-combo-badge", `聽力連擊 ${combo}`);
+      comboBadge.dataset.comboPulse = String(combo >= 2);
+      hud.appendChild(comboBadge);
+      root.appendChild(hud);
+
+      const stage = createHtmlEl("div", "game-stage");
+      const audioBar = createHtmlEl("div", "eng-audio-bar");
+      const leftBtns = createHtmlEl("div", "geo-layer-group");
+
+      const playBtn = createHtmlEl("button", "eng-audio-btn", "播放會考聽力題音（連播2遍）");
+      playBtn.type = "button";
+      playBtn.addEventListener("click", () => {
+        engAudio.speakListeningItem(audioScriptText, { repeats: 2 });
+      });
+      leftBtns.appendChild(playBtn);
+
+      const slowBtn = createHtmlEl("button", "eng-audio-btn", "0.75x 慢速播放1遍");
+      slowBtn.type = "button";
+      slowBtn.addEventListener("click", () => {
+        engAudio.speak(audioScriptText, { rate: 0.75 });
+      });
+      leftBtns.appendChild(slowBtn);
+
+      const scriptBtn = createHtmlEl("button", "geo-layer-btn", showScript ? "隱藏聽力文字腳本" : "無語音時檢視文字備援");
+      scriptBtn.type = "button";
+      scriptBtn.dataset.active = String(showScript);
+      scriptBtn.addEventListener("click", () => {
+        showScript = !showScript;
+        draw();
+      });
+      leftBtns.appendChild(scriptBtn);
+      audioBar.appendChild(leftBtns);
+      stage.appendChild(audioBar);
+
+      if (showScript || submitted) {
+        const scrBox = createHtmlEl("div", "diagram-info-box");
+        scrBox.appendChild(createHtmlEl("strong", "", `聽力原文：${audioScriptText}`));
+        stage.appendChild(scrBox);
+      }
+
+      stage.appendChild(createHtmlEl("h4", "game-question-stem", q.stem));
+
+      const handlePick = (chosenKey) => {
+        if (submitted) return;
+        selectedKey = chosenKey;
+        submitted = true;
+        const isOk = chosenKey === q.answer;
+        if (isOk) {
+          correctCount += 1;
+          combo += 1;
+        } else {
+          combo = 0;
+        }
+        this.gamification.awardAnswer({
+          isCorrect: isOk,
+          subject: "english",
+          grade: q.grade || 8,
+          unitId: q.unitId || "eng-listen",
+          questionId: q.id,
+          userChoice: chosenKey,
+          combo,
+          radarDimension: "eng_listening",
+          reason: "英語聽力閃電戰"
+        });
+        draw();
+      };
+
+      stage.appendChild(
+        createFourColorChoiceGrid(q.options || [], {
+          selectedKey,
+          answerKey: q.answer,
+          submitted,
+          onSelect: handlePick
+        })
+      );
+
+      if (!submitted) {
+        this._cleanupKeyFn = attachDigitShortcuts(handlePick);
+      } else {
+        const isOk = selectedKey === q.answer;
+        const fb = createHtmlEl("div", "eng-feedback-item");
+        fb.dataset.severity = isOk ? "tip" : "error";
+        fb.appendChild(createHtmlEl("strong", "", isOk ? "聽辨正確！" : `聽辨有誤，正解為 (${q.answer})`));
+        fb.appendChild(createHtmlEl("p", "", q.explanation || ""));
+        const nextBtn = createHtmlEl("button", "btn btn-turquoise btn-3d", qIdx + 1 < pool.length ? "下一題聽力" : "檢視聽力結算");
+        nextBtn.type = "button";
+        nextBtn.addEventListener("click", () => {
+          qIdx += 1;
+          selectedKey = null;
+          submitted = false;
+          showScript = false;
+          draw();
+        });
+        fb.appendChild(nextBtn);
+        stage.appendChild(fb);
+      }
+
+      root.appendChild(stage);
+      this.container.appendChild(root);
+    };
+
+    draw();
+  }
+
+  /* ---------- 英語闖關模式 3：英語單字連擊挑戰 ---------- */
+  _startEngVocabCombo() {
+    const engQs = this._getStandaloneSingleQuestions(
+      (q) => q.subject === "english" && (q.skillDimension === "eng_vocab" || (q.tags || []).some((t) => String(t).includes("字彙") || String(t).includes("單字")))
+    );
+    const fallbackVocabQs = [
+      {
+        id: "ENG-VOC-C1",
+        subject: "english",
+        grade: 7,
+        unitId: "eng-g7-u01",
+        skillDimension: "eng_vocab",
+        stem: "Please check your ______ before you go to school so you don't forget your math book.",
+        options: [
+          { key: "A", text: "schedule" },
+          { key: "B", text: "umbrella" },
+          { key: "C", text: "weather" },
+          { key: "D", text: "kitchen" }
+        ],
+        answer: "A",
+        explanation: "schedule 意為「課表、行程表」，上學前檢查課表才不會忘記帶數學課本。"
+      },
+      {
+        id: "ENG-VOC-C2",
+        subject: "english",
+        grade: 8,
+        unitId: "eng-g8-u03",
+        skillDimension: "eng_vocab",
+        stem: "Taking the MRT to the city center is much more ______ than driving during rush hour.",
+        options: [
+          { key: "A", text: "dangerous" },
+          { key: "B", text: "convenient" },
+          { key: "C", text: "expensive" },
+          { key: "D", text: "nervous" }
+        ],
+        answer: "B",
+        explanation: "convenient 意為「方便的」，尖峰時段搭捷運比開車方便得多。"
+      },
+      {
+        id: "ENG-VOC-C3",
+        subject: "english",
+        grade: 9,
+        unitId: "eng-g9-u03",
+        skillDimension: "eng_vocab",
+        stem: "Our science teacher always ______ us to do experiments and ask why.",
+        options: [
+          { key: "A", text: "encourages" },
+          { key: "B", text: "forgets" },
+          { key: "C", text: "punishes" },
+          { key: "D", text: "cancels" }
+        ],
+        answer: "A",
+        explanation: "encourage + 受詞 + to V 表示「鼓勵某人去做某事」。"
+      }
+    ];
+
+    const pool = this.gamification.selectSmartQuestions(
+      engQs.length > 0 ? engQs : fallbackVocabQs,
+      { count: 10, priorityMode: "smart" }
+    );
+
+    let qIdx = 0;
+    let combo = 0;
+    let maxCombo = 0;
+    let correctCount = 0;
+    let selectedKey = null;
+    let submitted = false;
+
+    const draw = () => {
+      this._clearTimersAndChildren();
+      this.container.innerHTML = "";
+      const root = createHtmlEl("div", "challenge-stage-wrap");
+      root.appendChild(this._buildModeHeader("英語單字連擊挑戰"));
+
+      if (qIdx >= pool.length) {
+        const acc = pool.length > 0 ? Math.round((correctCount / pool.length) * 100) : 0;
+        const stars = acc >= 85 ? 3 : acc >= 60 ? 2 : 1;
+        this.gamification.grantBonusXP(stars * 25, "完成英語單字連擊挑戰", { combo: maxCombo, completedAny: true });
+        root.appendChild(
+          this._buildCelebrationCard({
+            title: "英語單字連擊挑戰完成！",
+            subtitle: `答對 ${correctCount} / ${pool.length} 題（最高連擊 ${maxCombo}）`,
+            stars,
+            xpText: `獲得單字連擊獎勵 +${stars * 25} XP`,
+            primaryLabel: "再戰一回合",
+            onPrimary: () => this._startEngVocabCombo()
+          })
+        );
+        this.container.appendChild(root);
+        return;
+      }
+
+      const q = pool[qIdx];
+      const hud = createHtmlEl("div", "game-hud");
+      hud.appendChild(createHtmlEl("strong", "", `第 ${qIdx + 1} / ${pool.length} 題`));
+      const comboBadge = createHtmlEl("span", "game-combo-badge", `連擊 ${combo}`);
+      comboBadge.dataset.comboPulse = String(combo >= 2);
+      hud.appendChild(comboBadge);
+      root.appendChild(hud);
+
+      const stage = createHtmlEl("div", "game-stage");
+      const audioRow = createHtmlEl("div", "eng-audio-bar");
+      const sayBtn = createHtmlEl("button", "eng-audio-btn", "朗讀題目語境");
+      sayBtn.type = "button";
+      sayBtn.addEventListener("click", () => engAudio.speak(q.stem));
+      audioRow.appendChild(sayBtn);
+      if (typeof this.onNavigate === "function") {
+        const goVocab = createHtmlEl("button", "geo-layer-btn", "前往 4000 單字記憶館");
+        goVocab.type = "button";
+        goVocab.addEventListener("click", () => this.onNavigate("#/english/vocab"));
+        audioRow.appendChild(goVocab);
+      }
+      stage.appendChild(audioRow);
+
+      stage.appendChild(createHtmlEl("h4", "game-question-stem", q.stem));
+
+      const handlePick = (chosenKey) => {
+        if (submitted) return;
+        selectedKey = chosenKey;
+        submitted = true;
+        const isOk = chosenKey === q.answer;
+        if (isOk) {
+          correctCount += 1;
+          combo += 1;
+          maxCombo = Math.max(maxCombo, combo);
+        } else {
+          combo = 0;
+        }
+        this.gamification.awardAnswer({
+          isCorrect: isOk,
+          subject: "english",
+          grade: q.grade || 7,
+          unitId: q.unitId || "eng-vocab",
+          questionId: q.id,
+          userChoice: chosenKey,
+          combo,
+          radarDimension: "eng_vocab",
+          reason: "英語單字連擊挑戰"
+        });
+        draw();
+      };
+
+      stage.appendChild(
+        createFourColorChoiceGrid(q.options || [], {
+          selectedKey,
+          answerKey: q.answer,
+          submitted,
+          onSelect: handlePick
+        })
+      );
+
+      if (!submitted) {
+        this._cleanupKeyFn = attachDigitShortcuts(handlePick);
+      } else {
+        const isOk = selectedKey === q.answer;
+        const fb = createHtmlEl("div", "eng-feedback-item");
+        fb.dataset.severity = isOk ? "tip" : "error";
+        fb.appendChild(createHtmlEl("strong", "", isOk ? "字彙精準命中！" : `再記一下！正解為 (${q.answer})`));
+        fb.appendChild(createHtmlEl("p", "", q.explanation || ""));
+        const nextBtn = createHtmlEl("button", "btn btn-turquoise btn-3d", qIdx + 1 < pool.length ? "下一題單字" : "檢視戰績結算");
+        nextBtn.type = "button";
+        nextBtn.addEventListener("click", () => {
+          qIdx += 1;
+          selectedKey = null;
+          submitted = false;
+          draw();
+        });
+        fb.appendChild(nextBtn);
+        stage.appendChild(fb);
+      }
 
       root.appendChild(stage);
       this.container.appendChild(root);

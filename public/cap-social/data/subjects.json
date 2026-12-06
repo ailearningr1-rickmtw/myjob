@@ -176,22 +176,32 @@
       "domain_id": "english_lang",
       "name": "英語文科",
       "short_name": "英語",
-      "status": "planned",
+      "status": "active",
       "grades": [
         7,
         8,
         9
       ],
       "grade_themes": {
-        "7": "基礎核心字彙、日常溝通句型與現在過去時態應用",
-        "8": "連接詞子句、動狀詞、比較級與生活圖表短文閱讀",
-        "9": "關係代名詞、被動語態、完成式與會考長篇閱讀克漏字整合"
+        "7": "基礎核心字彙、be動詞與一般動詞時態、祈使句、疑問詞與日常溝通句型",
+        "8": "過去進行式與未來式、不定詞動名詞、比較級最高級、感官使役動詞與連接詞子句",
+        "9": "現在完成式、被動語態、關係代名詞、間接問句與會考長篇閱讀克漏字整合"
       },
       "icon_id": "language",
       "theme_token": "english",
-      "data_endpoints": null,
+      "data_endpoints": {
+        "lessons": "./data/english_lessons.json",
+        "vocab": "./data/english_vocab.json",
+        "questions": "./data/english_questions.json"
+      },
       "capabilities": [
         "unit_tree",
+        "audio_tts",
+        "sentence_blueprint",
+        "grammar_lab",
+        "vocab_srs",
+        "paragraph_memory",
+        "listening_exam",
         "flashcards",
         "mock_exam"
       ]

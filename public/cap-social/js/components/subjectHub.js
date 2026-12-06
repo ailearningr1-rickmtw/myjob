@@ -1,6 +1,6 @@
 /**
  * 十二年國教會考跨科擴充註冊表視圖（subjectHub.js）
- * 展示社會領域（地理、歷史、公民）及國文、英語、數學、自然之 Subject Registry 架構
+ * 展示社會領域（地理、歷史、公民）及語文領域（英語、國文）、數學、自然之 Subject Registry 架構
  */
 
 import { getIconSvg } from './icons.js';
@@ -11,6 +11,39 @@ function escapeHtml(text) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function buildSubjectActionButtons(subj) {
+  if (subj.status !== 'active') {
+    return `<span class="tag tag-warning">已於 Subject Registry 完成路由、能力標籤與資料介面預留</span>`;
+  }
+  if (subj.id === 'english') {
+    return `
+      <a href="#/learn/english" class="btn btn-turquoise">
+        ${getIconSvg('language', 18)}
+        <span>進入英語文法課程</span>
+      </a>
+      <a href="#/english/vocab" class="btn btn-outline">
+        <span>4000 單字記憶館</span>
+      </a>
+      <a href="#/english/lab" class="btn btn-outline">
+        <span>聽寫寫作實驗室</span>
+      </a>
+      <a href="#/exam/english_full" class="btn btn-outline">
+        <span>英語聽讀模考</span>
+      </a>
+    `;
+  }
+  const examPreset = subj.id === 'geography' ? 'subject_geo' : 'subject_hist';
+  return `
+    <a href="#/learn/${encodeURIComponent(subj.id)}" class="btn btn-primary">
+      ${getIconSvg('book', 18)}
+      <span>進入${escapeHtml(subj.short_name)}課程學習</span>
+    </a>
+    <a href="#/exam?preset=${examPreset}" class="btn btn-outline">
+      <span>${escapeHtml(subj.short_name)}分科模擬測驗</span>
+    </a>
+  `;
 }
 
 export function renderSubjectHubView(container, context) {
@@ -28,13 +61,14 @@ export function renderSubjectHubView(container, context) {
       const isActive = subj.status === 'active';
       const isFocused = focusId === subj.id;
       const gradeThemes = subj.grade_themes || {};
+      const accentClass = subj.id === 'english' ? ' card-english' : '';
 
       return `
-        <article class="subject-hub-card${isFocused ? ' card-interactive' : ''}" data-status="${escapeHtml(subj.status)}" id="subj-card-${escapeHtml(subj.id)}">
+        <article class="subject-hub-card${accentClass}${isFocused ? ' card-interactive' : ''}" data-status="${escapeHtml(subj.status)}" id="subj-card-${escapeHtml(subj.id)}">
           <div>
             <div class="section-header">
               <div>
-                <span class="tag ${isActive ? 'tag-success' : ''}">${isActive ? '本期完整開放' : '跨科擴充預留架構'}</span>
+                <span class="tag ${isActive ? 'tag-success' : ''}">${isActive ? '完整開放實作' : '跨科擴充預留架構'}</span>
                 <h3 class="section-title">
                   ${getIconSvg(subj.icon_id || 'book', 24)}
                   <span>${escapeHtml(subj.name)}</span>
@@ -51,21 +85,7 @@ export function renderSubjectHubView(container, context) {
           </div>
 
           <div class="filter-row">
-            ${
-              isActive
-                ? `
-                  <a href="#/learn/${encodeURIComponent(subj.id)}" class="btn btn-primary">
-                    ${getIconSvg('book', 18)}
-                    <span>進入${escapeHtml(subj.short_name)}課程學習</span>
-                  </a>
-                  <a href="#/exam?preset=${subj.id === 'geography' ? 'subject_geo' : 'subject_hist'}" class="btn btn-outline">
-                    <span>${escapeHtml(subj.short_name)}分科模擬測驗</span>
-                  </a>
-                `
-                : `
-                  <span class="tag tag-warning">已於 Subject Registry 完成路由、能力標籤與資料介面預留</span>
-                `
-            }
+            ${buildSubjectActionButtons(subj)}
           </div>
         </article>
       `;
@@ -80,6 +100,15 @@ export function renderSubjectHubView(container, context) {
       const activeNames = (dom.subject_ids || [])
         .filter((id) => subjects.find((s) => s.id === id)?.status === 'active')
         .map((id) => subjects.find((s) => s.id === id)?.short_name || id);
+      const plannedNames = (dom.subject_ids || [])
+        .filter((id) => subjects.find((s) => s.id === id)?.status !== 'active')
+        .map((id) => subjects.find((s) => s.id === id)?.short_name || id);
+
+      let statusBadgeHtml = `<span class="tag">模組介面已就緒（待掛載題庫）</span>`;
+      if (activeNames.length > 0) {
+        const suffix = plannedNames.length > 0 ? `（${plannedNames.join('、')}預留）` : '（全功能啟用）';
+        statusBadgeHtml = `<span class="tag tag-success">已啟用：${escapeHtml(activeNames.join('、'))}${escapeHtml(suffix)}</span>`;
+      }
 
       return `
         <tr>
@@ -87,13 +116,7 @@ export function renderSubjectHubView(container, context) {
           <td>${escapeHtml(subNames)}</td>
           <td class="tabular-nums">${dom.exam_duration_minutes} 分鐘</td>
           <td class="tabular-nums">${dom.standard_question_count} 題</td>
-          <td>
-            ${
-              activeNames.length > 0
-                ? `<span class="tag tag-success">已啟用：${escapeHtml(activeNames.join('、'))}（公民預留）</span>`
-                : `<span class="tag">模組介面已就緒（待掛載題庫）</span>`
-            }
-          </td>
+          <td>${statusBadgeHtml}</td>
         </tr>
       `;
     })
@@ -108,7 +131,7 @@ export function renderSubjectHubView(container, context) {
         </div>
         <h1 class="page-banner-heading">國民中學教育會考跨科學習註冊中心</h1>
         <p class="page-banner-desc">
-          本平台採用資料驅動之 Subject Registry 設計：本期完整交付社會領域「地理科」與「歷史科」全套教材、動態視覺與模擬題庫，並已預留「公民與社會科」及「國文、英語、數學、自然科學」之標準化擴充插槽。
+          本平台採用資料驅動之 Subject Registry 設計：目前完整開放社會領域「地理科」、「歷史科」及語文領域「英語文科」（含文法句構、4000 單字記憶、聽寫寫作實驗室與聽讀模擬考），並預留「公民」、「國文」、「數學」、「自然」擴充插槽。
         </p>
       </div>
       <div class="page-banner-actions">

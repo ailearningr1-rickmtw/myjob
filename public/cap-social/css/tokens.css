@@ -93,6 +93,15 @@
   --teal-600: #3B736E;
   --teal-100: #E5F1F0;
 
+  /* 松石青碧（英語文科代表色：聽讀寫與句構記憶主調） */
+  --turquoise-900: #0E3A42;
+  --turquoise-800: #124852;
+  --turquoise-700: #1B6B7A;
+  --turquoise-600: #2A8B9C;
+  --turquoise-500: #3AA3B5;
+  --turquoise-100: #E3F3F5;
+  --turquoise-50: #F2FAFB;
+
   /* 濃墨／墨灰／煙灰（文字與邊框） */
   --charcoal-900: #181E24;
   --charcoal-700: #424B54;
@@ -136,6 +145,10 @@
   --color-arena-soft: var(--cinnabar-100);
   --color-civics: var(--teal-700);
   --color-civics-soft: var(--teal-100);
+  --color-english: var(--turquoise-700);
+  --color-english-deep: var(--turquoise-800);
+  --color-english-accent: var(--turquoise-600);
+  --color-english-soft: var(--turquoise-100);
 
   --color-success: var(--jade-600);
   --color-success-hover: var(--jade-500);
@@ -184,6 +197,8 @@
   --svg-radar-fill: rgba(45, 107, 89, 0.25);
   --svg-radar-stroke: #1E3A5F;
   --svg-radar-grid: #C2CCD4;
+  --svg-radar-eng-fill: rgba(27, 107, 122, 0.24);
+  --svg-radar-eng-stroke: #124852;
 
   /* 7. 充裕間距與圓角、立體陰影尺度 */
   --space-1: 6px;
@@ -233,4 +248,9 @@
 [data-subject-theme="civics"] {
   --subject-accent: var(--color-civics);
   --subject-accent-soft: var(--color-civics-soft);
+}
+
+[data-subject-theme="english"] {
+  --subject-accent: var(--color-english);
+  --subject-accent-soft: var(--color-english-soft);
 }
