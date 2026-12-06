@@ -1408,9 +1408,144 @@ export class RadarChartWidget {
   }
 }
 
+let _cachedEngQuestionGroups = null;
+
+const FALLBACK_ENG_HUNTER_GROUPS = [
+  {
+    groupId: "ENG-HUNTER-FB-1",
+    groupMode: "reading_passage",
+    examYear: "113",
+    title: "閱讀線索 1：校園圖書館延長開放公告",
+    passage: "Greenhill Junior High Library will stay open until 20:30 from Monday to Thursday during exam weeks. Students must sign in with their student ID card at the front desk after 17:30. Snacks are not allowed inside, but water bottles with tight caps are welcome.",
+    visual: null,
+    questions: [
+      {
+        id: "ENG-HF-Q1",
+        subject: "english",
+        grade: 8,
+        unitId: "eng-g8-u03",
+        skillDimension: "eng_reading",
+        stem: "What do students need to enter the library after 17:30 during exam weeks?",
+        options: [
+          { key: "A", text: "A teacher's note." },
+          { key: "B", text: "Their student ID card." },
+          { key: "C", text: "A reading passport." },
+          { key: "D", text: "A parent's signature." }
+        ],
+        answer: "B",
+        explanation: "公告第二句指出：Students must sign in with their student ID card at the front desk after 17:30。"
+      },
+      {
+        id: "ENG-HF-Q2",
+        subject: "english",
+        grade: 8,
+        unitId: "eng-g8-u03",
+        skillDimension: "eng_reading",
+        stem: "Which of the following is allowed inside the library?",
+        options: [
+          { key: "A", text: "Hot noodles in a paper bowl." },
+          { key: "B", text: "Cookies and potato chips." },
+          { key: "C", text: "A water bottle with a tight cap." },
+          { key: "D", text: "Staying until 21:00 on Friday." }
+        ],
+        answer: "C",
+        explanation: "末句提到 water bottles with tight caps are welcome，零食不可帶入，且週五未延長至 21:00。"
+      }
+    ]
+  },
+  {
+    groupId: "ENG-HUNTER-FB-2",
+    groupMode: "reading_cloze",
+    examYear: "112",
+    title: "克漏字線索 2：單車友善城市計畫",
+    passage: "More cities are building safe bike lanes so people can choose bicycles for short trips. Riding a bike ___(1)___ less air pollution than driving a car and keeps riders healthy at the same time. ___(2)___, riders should always wear a helmet and follow traffic lights.",
+    visual: null,
+    questions: [
+      {
+        id: "ENG-HF-Q3",
+        subject: "english",
+        grade: 8,
+        unitId: "eng-g8-u05",
+        skillDimension: "eng_reading",
+        stem: "請選出空格 (1) 最適合的動詞：",
+        options: [
+          { key: "A", text: "causes" },
+          { key: "B", text: "collects" },
+          { key: "C", text: "borrows" },
+          { key: "D", text: "invents" }
+        ],
+        answer: "A",
+        explanation: "causes less air pollution 意為「造成較少的空氣汙染」，符合騎單車與開車的比較。"
+      },
+      {
+        id: "ENG-HF-Q4",
+        subject: "english",
+        grade: 8,
+        unitId: "eng-g8-u05",
+        skillDimension: "eng_syntax",
+        stem: "請選出空格 (2) 最適合的轉折語氣副詞：",
+        options: [
+          { key: "A", text: "Besides" },
+          { key: "B", text: "However" },
+          { key: "C", text: "Finally" },
+          { key: "D", text: "For example" }
+        ],
+        answer: "B",
+        explanation: "前句講好處，後句提醒「仍須戴安全帽並遵守號誌」，語氣轉折提醒用 However。"
+      }
+    ]
+  },
+  {
+    groupId: "ENG-HUNTER-FB-3",
+    groupMode: "listening_talk",
+    examYear: "114",
+    title: "聽力線索 3：雨天野餐備案討論",
+    passage: "請聆聽兩位同學討論校外野餐時間與雨天備案的對話，解鎖以下線索：",
+    audioScript: [
+      { speaker: "W", text: "Alex, the weather report says it might rain this Saturday morning." },
+      { speaker: "M", text: "Really? If it rains, we can move our picnic to the covered pavilion near the lake." },
+      { speaker: "W", text: "Good idea! Let's meet at nine thirty instead of nine so everyone has time to bring a raincoat." }
+    ],
+    visual: null,
+    questions: [
+      {
+        id: "ENG-HF-Q5",
+        subject: "english",
+        grade: 8,
+        unitId: "eng-g8-u05",
+        skillDimension: "eng_listening",
+        stem: "Where will they hold the picnic if it rains on Saturday?",
+        options: [
+          { key: "A", text: "In the school library." },
+          { key: "B", text: "At the covered pavilion near the lake." },
+          { key: "C", text: "Inside a coffee shop." },
+          { key: "D", text: "At Alex's living room." }
+        ],
+        answer: "B",
+        explanation: "男生提出 If it rains, we can move our picnic to the covered pavilion near the lake。"
+      },
+      {
+        id: "ENG-HF-Q6",
+        subject: "english",
+        grade: 8,
+        unitId: "eng-g8-u05",
+        skillDimension: "eng_listening",
+        stem: "What time do they decide to meet?",
+        options: [
+          { key: "A", text: "At 8:30." },
+          { key: "B", text: "At 9:00." },
+          { key: "C", text: "At 9:30." },
+          { key: "D", text: "At 10:00." }
+        ],
+        answer: "C",
+        explanation: "女生最後提議 Let's meet at nine thirty instead of nine，故約在 9:30。"
+      }
+    ]
+  }
+];
+
 /* ==========================================================================
- * 3. ChallengeRunner：七大高黏著度遊戲化關卡執行器
- * 模式：quest_map | boss_battle | match_rush | geo_explorer | hist_detective | speed_combo | flashcard_memory
+ * 3. ChallengeRunner：高黏著度遊戲化關卡執行器
  * ========================================================================== */
 export class ChallengeRunner {
   constructor(container, options = {}) {
@@ -1496,7 +1631,8 @@ export class ChallengeRunner {
       "flashcard_memory",
       "eng_grammar_blitz",
       "eng_listening_blitz",
-      "eng_vocab_combo"
+      "eng_vocab_combo",
+      "eng_passage_hunter"
     ];
     if (!validModes.includes(this.mode)) {
       this._renderHub();
@@ -1513,6 +1649,7 @@ export class ChallengeRunner {
     else if (this.mode === "eng_grammar_blitz") this._startEngGrammarBlitz();
     else if (this.mode === "eng_listening_blitz") this._startEngListeningBlitz();
     else if (this.mode === "eng_vocab_combo") this._startEngVocabCombo();
+    else if (this.mode === "eng_passage_hunter") this._startEngPassageHunter();
   }
 
   _buildStarSvg(filled) {
@@ -1654,8 +1791,72 @@ export class ChallengeRunner {
         tag: "英語字彙專場 ・ 搭配詞與例句發音",
         desc: "依單元核心字彙與高頻詞組進行連擊測驗，累積 Combo 倍率並同步強化英語字彙雷達。",
         featured: false
+      },
+      {
+        id: "eng_passage_hunter",
+        title: "英語題組線索獵人",
+        tag: "英語題組專場 ・ 閱讀／克漏字／聽力限時破關",
+        desc: "從會考題組庫隨機抽取短文、圖表克漏字與雙人聽力對話，限時解鎖線索累積連擊與 XP！",
+        featured: true
       }
     ];
+
+    const navigateTo = (targetHash) => {
+      if (typeof this.onNavigate === "function") {
+        this.onNavigate(targetHash);
+      } else if (typeof window !== "undefined") {
+        window.location.hash = targetHash;
+      }
+    };
+
+    // 英語 LV2–LV4 單字記憶遊戲直達快捷卡片列
+    const shortcutBand = createHtmlEl("section", "arena-vocab-shortcuts");
+    const shortcutCards = [
+      {
+        tag: "LV2–LV4 單字魔王殿堂 ・ 語境暴擊雙倍傷害",
+        title: "LV2–LV4 單字魔王對決",
+        desc: "直達高頻騎士（Lv.2）、素養詞靈（Lv.3）與終極詞宗（Lv.4），交替考驗聽音、克漏字、搭配詞與易混字！",
+        primaryLabel: "立即挑戰 Lv.2 高頻騎士",
+        primaryHref: "#/english/vocab?mode=boss&level=2",
+        levels: [
+          { lv: 2, label: "Lv.2 高頻騎士", href: "#/english/vocab?mode=boss&level=2" },
+          { lv: 3, label: "Lv.3 素養詞靈", href: "#/english/vocab?mode=boss&level=3" },
+          { lv: 4, label: "Lv.4 終極詞宗", href: "#/english/vocab?mode=boss&level=4" }
+        ]
+      },
+      {
+        tag: "字根透視鏡 × 詞族關聯卡",
+        title: "字塊拼圖解碼（字母魔方）",
+        desc: "點擊字母方塊或鍵盤直接敲字解碼單字，開啟字根透視鏡把 LV2–LV4 長單字拆成好記的詞根積木！",
+        primaryLabel: "啟動 Lv.2 字塊拼圖解碼",
+        primaryHref: "#/english/vocab?mode=scramble&level=2",
+        levels: [
+          { lv: 2, label: "Lv.2 2000字", href: "#/english/vocab?mode=scramble&level=2" },
+          { lv: 3, label: "Lv.3 3000字", href: "#/english/vocab?mode=scramble&level=3" },
+          { lv: 4, label: "Lv.4 4000字", href: "#/english/vocab?mode=scramble&level=4" }
+        ]
+      }
+    ];
+    for (const sc of shortcutCards) {
+      const sCard = createHtmlEl("article", "arena-shortcut-card");
+      sCard.appendChild(createHtmlEl("span", "eng-pos-badge", sc.tag));
+      sCard.appendChild(createHtmlEl("h4", "challenge-mode-title", sc.title));
+      sCard.appendChild(createHtmlEl("p", "challenge-mode-desc", sc.desc));
+      const lvGroup = createHtmlEl("div", "geo-layer-group");
+      for (const lvItem of sc.levels) {
+        const lvBtn = createHtmlEl("button", "geo-layer-btn", lvItem.label);
+        lvBtn.type = "button";
+        lvBtn.addEventListener("click", () => navigateTo(lvItem.href));
+        lvGroup.appendChild(lvBtn);
+      }
+      sCard.appendChild(lvGroup);
+      const goBtn = createHtmlEl("button", "btn btn-turquoise btn-3d", sc.primaryLabel);
+      goBtn.type = "button";
+      goBtn.addEventListener("click", () => navigateTo(sc.primaryHref));
+      sCard.appendChild(goBtn);
+      shortcutBand.appendChild(sCard);
+    }
+    root.appendChild(shortcutBand);
 
     const grid = createHtmlEl("div", "challenge-mode-grid");
     for (const m of modes) {
@@ -3799,6 +4000,499 @@ export class ChallengeRunner {
     };
 
     draw();
+  }
+
+  /* ---------- 英語闖關模式 4：英語題組線索獵人（eng_passage_hunter） ---------- */
+  async _loadEngPassageHunterGroups() {
+    if (_cachedEngQuestionGroups && _cachedEngQuestionGroups.length > 0) {
+      return _cachedEngQuestionGroups;
+    }
+
+    const qList = Array.isArray(this.data.englishQuestions) ? [...this.data.englishQuestions] : [];
+    const qMap = new Map(qList.map((q) => [q.id, q]));
+
+    if (Array.isArray(this.data.englishGroups) && this.data.englishGroups.length > 0) {
+      const built = this.data.englishGroups
+        .map((g) => {
+          const gQs = (g.questionIds || []).map((id) => qMap.get(id)).filter(Boolean);
+          return gQs.length > 0 ? { ...g, questions: gQs } : null;
+        })
+        .filter(Boolean);
+      if (built.length > 0) {
+        _cachedEngQuestionGroups = built;
+        return built;
+      }
+    }
+
+    try {
+      const res = await fetch("./data/english_questions.json", { cache: "no-cache" });
+      if (res.ok) {
+        const raw = await res.json();
+        const rawGroups = Array.isArray(raw.question_groups) ? raw.question_groups : [];
+        const rawQs = Array.isArray(raw.questions) ? raw.questions : [];
+        const fullMap = new Map([...rawQs.map((q) => [q.id, q]), ...qList.map((q) => [q.id, q])]);
+        const built = rawGroups
+          .map((g) => {
+            const ids = g.questionIds || g.question_ids || [];
+            const gQs = ids.map((id) => fullMap.get(id)).filter(Boolean);
+            return gQs.length > 0 ? { ...g, questions: gQs } : null;
+          })
+          .filter(Boolean);
+        if (built.length > 0) {
+          _cachedEngQuestionGroups = built;
+          return built;
+        }
+      }
+    } catch (_err) {
+      // 離線或讀取失敗時降級至內建題組
+    }
+
+    return FALLBACK_ENG_HUNTER_GROUPS;
+  }
+
+  _renderHunterVisual(visual) {
+    if (!visual || typeof visual !== "object") return null;
+    const box = createHtmlEl("div", "hunter-visual-box");
+    if (visual.title) {
+      box.appendChild(createHtmlEl("h5", "geo-title", visual.title));
+    }
+
+    if (visual.type === "data_table" && Array.isArray(visual.headers) && Array.isArray(visual.rows)) {
+      const tbl = createHtmlEl("table", "zebra-table");
+      const thead = createHtmlEl("thead");
+      const hr = createHtmlEl("tr");
+      visual.headers.forEach((h) => hr.appendChild(createHtmlEl("th", "", String(h))));
+      thead.appendChild(hr);
+      tbl.appendChild(thead);
+
+      const tbody = createHtmlEl("tbody");
+      visual.rows.forEach((row) => {
+        const tr = createHtmlEl("tr");
+        (Array.isArray(row) ? row : []).forEach((cell) => {
+          tr.appendChild(createHtmlEl("td", "", String(cell)));
+        });
+        tbody.appendChild(tr);
+      });
+      tbl.appendChild(tbody);
+      box.appendChild(tbl);
+      return box;
+    }
+
+    if (visual.type === "bar_line_chart" && Array.isArray(visual.categories) && Array.isArray(visual.series)) {
+      const tbl = createHtmlEl("table", "zebra-table");
+      const thead = createHtmlEl("thead");
+      const hr = createHtmlEl("tr");
+      hr.appendChild(createHtmlEl("th", "", "項目"));
+      visual.categories.forEach((cat) => hr.appendChild(createHtmlEl("th", "", String(cat))));
+      thead.appendChild(hr);
+      tbl.appendChild(thead);
+
+      const tbody = createHtmlEl("tbody");
+      visual.series.forEach((s) => {
+        const tr = createHtmlEl("tr");
+        const unitStr = visual.yUnit ? ` (${visual.yUnit})` : "";
+        tr.appendChild(createHtmlEl("td", "", `${s.name || "數值"}${unitStr}`));
+        (Array.isArray(s.values) ? s.values : []).forEach((val) => {
+          tr.appendChild(createHtmlEl("td", "", String(val)));
+        });
+        tbody.appendChild(tr);
+      });
+      tbl.appendChild(tbody);
+      box.appendChild(tbl);
+      return box;
+    }
+
+    return null;
+  }
+
+  _createCluePipSvg(status) {
+    const svg = createSvgEl("svg", {
+      class: "hunter-clue-pip-svg",
+      viewBox: "0 0 24 24",
+      width: 22,
+      height: 22,
+      "data-state": status,
+      "aria-hidden": "true"
+    });
+    svg.appendChild(createSvgEl("circle", { cx: 12, cy: 12, r: 9, class: "hunter-pip-ring" }));
+    if (status === "solved") {
+      svg.appendChild(createSvgEl("path", {
+        d: "M7.5 12.2 L10.6 15.2 L16.8 8.8",
+        fill: "none",
+        stroke: "currentColor",
+        "stroke-width": 2.4,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round"
+      }));
+    } else if (status === "current") {
+      svg.appendChild(createSvgEl("circle", { cx: 12, cy: 12, r: 4, fill: "currentColor" }));
+    }
+    return svg;
+  }
+
+  _startEngPassageHunter() {
+    let allGroups = [];
+    let loading = true;
+    let modeFilter = "all";
+    let phase = "setup"; // "setup" | "playing" | "done"
+    let runGroups = [];
+    let gIdx = 0;
+    let qInGroupIdx = 0;
+    let timeLeft = 120;
+    let combo = 0;
+    let maxCombo = 0;
+    let cluesSolved = 0;
+    let totalCluesAnswered = 0;
+    let groupsCracked = 0;
+    let earnedSessionXp = 0;
+    let selectedKey = null;
+    let submitted = false;
+    let showTranscript = false;
+    let destroyedLocal = false;
+
+    const shuffleArr = (arr) => {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+
+    const getMatchingGroups = () => {
+      const filtered = allGroups.filter((g) => modeFilter === "all" || g.groupMode === modeFilter);
+      return filtered.length > 0 ? filtered : allGroups;
+    };
+
+    const startHunt = () => {
+      const pool = shuffleArr(getMatchingGroups());
+      runGroups = pool.slice(0, 3);
+      gIdx = 0;
+      qInGroupIdx = 0;
+      timeLeft = 120;
+      combo = 0;
+      maxCombo = 0;
+      cluesSolved = 0;
+      totalCluesAnswered = 0;
+      groupsCracked = 0;
+      earnedSessionXp = 0;
+      selectedKey = null;
+      submitted = false;
+      showTranscript = false;
+      phase = "playing";
+      draw();
+
+      this._timerId = setInterval(() => {
+        timeLeft -= 1;
+        const tEl = this.container ? this.container.querySelector(".game-timer-text") : null;
+        const bEl = this.container ? this.container.querySelector(".game-timer-bar") : null;
+        if (tEl) tEl.textContent = `剩餘 ${timeLeft} 秒`;
+        if (bEl) bEl.value = timeLeft;
+        if (timeLeft <= 0) {
+          this._clearTimersAndChildren();
+          phase = "done";
+          draw();
+        }
+      }, 1000);
+    };
+
+    const draw = () => {
+      if (destroyedLocal || !this.container) return;
+      if (phase !== "playing") {
+        this._clearTimersAndChildren();
+      } else {
+        if (typeof this._cleanupKeyFn === "function") {
+          this._cleanupKeyFn();
+          this._cleanupKeyFn = null;
+        }
+        engAudio.stop();
+      }
+
+      this.container.innerHTML = "";
+      const root = createHtmlEl("div", "challenge-stage-wrap");
+      root.appendChild(
+        this._buildModeHeader("英語題組線索獵人", () => {
+          destroyedLocal = true;
+        })
+      );
+
+      if (loading) {
+        const box = createHtmlEl("div", "diagram-info-box");
+        box.appendChild(createHtmlEl("strong", "", "正在載入會考英語題組與閱讀對話資料庫..."));
+        root.appendChild(box);
+        this.container.appendChild(root);
+        return;
+      }
+
+      if (phase === "setup") {
+        const matched = getMatchingGroups();
+        const card = createHtmlEl("div", "game-stage");
+        card.appendChild(createHtmlEl("span", "eng-pos-badge", `已收錄 ${allGroups.length} 組會考級題組`));
+        card.appendChild(createHtmlEl("h4", "geo-title", "英語題組線索獵人（120 秒限時解鎖）"));
+        card.appendChild(
+          createHtmlEl(
+            "p",
+            "geo-info-detail",
+            "每局隨機抽取 3 組會考閱讀短文、圖表克漏字或聽力言談理解，逐一解鎖題組線索累積連擊倍率！全部解鎖該篇再加贈 +30 XP 破解獎賞。"
+          )
+        );
+
+        const filterRow = createHtmlEl("div", "geo-layer-group");
+        [
+          { id: "all", label: `全題組混戰 (${allGroups.length})` },
+          { id: "reading_passage", label: "閱讀素養短文" },
+          { id: "reading_cloze", label: "克漏字實戰" },
+          { id: "listening_talk", label: "聽力言談對話" }
+        ].forEach((f) => {
+          const b = createHtmlEl("button", "geo-layer-btn", f.label);
+          b.type = "button";
+          b.dataset.active = String(modeFilter === f.id);
+          b.addEventListener("click", () => {
+            modeFilter = f.id;
+            draw();
+          });
+          filterRow.appendChild(b);
+        });
+        card.appendChild(filterRow);
+        card.appendChild(createHtmlEl("p", "geo-info-detail", `目前篩選範圍共有 ${matched.length} 組題組可供抽取。`));
+
+        const goBtn = createHtmlEl("button", "btn btn-turquoise btn-3d", "立即出發狩獵線索（120 秒）");
+        goBtn.type = "button";
+        goBtn.addEventListener("click", startHunt);
+        card.appendChild(goBtn);
+        root.appendChild(card);
+        this.container.appendChild(root);
+        return;
+      }
+
+      if (phase === "done" || gIdx >= runGroups.length) {
+        const acc = totalCluesAnswered > 0 ? Math.round((cluesSolved / totalCluesAnswered) * 100) : 0;
+        const stars = acc >= 85 && cluesSolved >= 4 ? 3 : acc >= 60 && cluesSolved >= 2 ? 2 : 1;
+        this.gamification.grantBonusXP(stars * 25, "完成英語題組線索獵人", {
+          combo: maxCombo,
+          completedAny: true
+        });
+        const totalBonus = earnedSessionXp + stars * 25;
+        root.appendChild(
+          this._buildCelebrationCard({
+            title: "英語題組線索狩獵結算！",
+            subtitle: `破解 ${groupsCracked} 組題組 ｜ 解鎖線索 ${cluesSolved} / ${totalCluesAnswered} 題（正確率 ${acc}%）｜ 最高連擊 ${maxCombo}`,
+            stars,
+            xpText: `累積狩獵獎勵 +${totalBonus} XP`,
+            primaryLabel: "再獵一批新題組",
+            onPrimary: startHunt
+          })
+        );
+        this.container.appendChild(root);
+        return;
+      }
+
+      const grp = runGroups[gIdx];
+      const q = grp.questions[qInGroupIdx];
+      if (!q) {
+        gIdx += 1;
+        qInGroupIdx = 0;
+        draw();
+        return;
+      }
+
+      const modeNameMap = {
+        reading_passage: "閱讀素養題組",
+        reading_cloze: "克漏字題組",
+        listening_talk: "聽力言談題組"
+      };
+
+      const hud = createHtmlEl("div", "game-hud");
+      hud.appendChild(createHtmlEl("span", "game-timer-text", `剩餘 ${timeLeft} 秒`));
+      const prog = createHtmlEl("progress", "game-timer-bar");
+      prog.max = 120;
+      prog.value = timeLeft;
+      hud.appendChild(prog);
+      const comboBadge = createHtmlEl("span", "game-combo-badge", `連擊 ${combo} ・ 題組 ${gIdx + 1}/${runGroups.length}`);
+      comboBadge.dataset.comboPulse = String(combo >= 2);
+      hud.appendChild(comboBadge);
+      root.appendChild(hud);
+
+      // 題組文章與圖表／音訊卡片
+      const passageCard = createHtmlEl("section", "hunter-passage-card");
+      const pTop = createHtmlEl("div", "eng-example-row");
+      const pTitleGrp = createHtmlEl("div");
+      pTitleGrp.appendChild(createHtmlEl("span", "eng-pos-badge", `${modeNameMap[grp.groupMode] || "英語題組"} ・ ${grp.examYear || "會考"}`));
+      pTitleGrp.appendChild(createHtmlEl("h4", "geo-title", grp.title || "英語題組短文"));
+      pTop.appendChild(pTitleGrp);
+
+      // 純 SVG 線索進度點
+      const clueTrack = createHtmlEl("div", "hunter-clue-track");
+      clueTrack.appendChild(createHtmlEl("span", "geo-info-detail", "本篇線索："));
+      grp.questions.forEach((_item, idx) => {
+        const pipState = idx < qInGroupIdx ? "solved" : idx === qInGroupIdx ? "current" : "locked";
+        clueTrack.appendChild(this._createCluePipSvg(pipState));
+      });
+      pTop.appendChild(clueTrack);
+      passageCard.appendChild(pTop);
+
+      // 若為聽力題組，提供雙人對話播放器與逐字稿切換
+      if (Array.isArray(grp.audioScript) && grp.audioScript.length > 0) {
+        const audioBar = createHtmlEl("div", "eng-audio-bar");
+        const aBtns = createHtmlEl("div", "geo-layer-group");
+        const playDlg = createHtmlEl("button", "eng-audio-btn", "播放題組雙人對話");
+        playDlg.type = "button";
+        playDlg.addEventListener("click", () => {
+          engAudio.speakDialogue(grp.audioScript);
+        });
+        aBtns.appendChild(playDlg);
+
+        const slowDlg = createHtmlEl("button", "eng-audio-btn", "0.8x 慢速播放");
+        slowDlg.type = "button";
+        slowDlg.addEventListener("click", () => {
+          const prevRate = engAudio.getState().rate;
+          engAudio.setRate(0.8);
+          engAudio.speakDialogue(grp.audioScript, {
+            onComplete: () => engAudio.setRate(prevRate)
+          });
+        });
+        aBtns.appendChild(slowDlg);
+
+        const trBtn = createHtmlEl("button", "geo-layer-btn", showTranscript ? "隱藏對話逐字稿" : "查看對話逐字稿");
+        trBtn.type = "button";
+        trBtn.dataset.active = String(showTranscript);
+        trBtn.addEventListener("click", () => {
+          showTranscript = !showTranscript;
+          draw();
+        });
+        aBtns.appendChild(trBtn);
+        audioBar.appendChild(aBtns);
+        passageCard.appendChild(audioBar);
+
+        if (showTranscript || submitted) {
+          const trBox = createHtmlEl("div", "diagram-info-box");
+          grp.audioScript.forEach((turn) => {
+            const spk = turn.speaker === "W" ? "Woman" : turn.speaker === "M" ? "Man" : turn.speaker;
+            trBox.appendChild(createHtmlEl("p", "", `${spk}: ${turn.text}`));
+          });
+          passageCard.appendChild(trBox);
+        }
+      }
+
+      if (grp.passage) {
+        const passageBody = createHtmlEl("div", "eng-paragraph-box");
+        String(grp.passage)
+          .split(/\n+/)
+          .filter(Boolean)
+          .forEach((paraLine) => {
+            passageBody.appendChild(createHtmlEl("p", "", paraLine));
+          });
+        passageCard.appendChild(passageBody);
+      }
+
+      const visualEl = this._renderHunterVisual(grp.visual);
+      if (visualEl) {
+        passageCard.appendChild(visualEl);
+      }
+      root.appendChild(passageCard);
+
+      // 題目作答區
+      const qStage = createHtmlEl("div", "game-stage");
+      qStage.appendChild(createHtmlEl("span", "eng-pos-badge", `線索 ${qInGroupIdx + 1} / ${grp.questions.length} ・ ${q.unitName || q.unitId || "英語素養"}`));
+      qStage.appendChild(createHtmlEl("h4", "game-question-stem", q.stem));
+
+      const handlePick = (chosenKey) => {
+        if (submitted) return;
+        selectedKey = chosenKey;
+        submitted = true;
+        totalCluesAnswered += 1;
+        const isOk = chosenKey === q.answer;
+        if (isOk) {
+          cluesSolved += 1;
+          combo += 1;
+          maxCombo = Math.max(maxCombo, combo);
+        } else {
+          combo = 0;
+        }
+        const res = this.gamification.awardAnswer({
+          isCorrect: isOk,
+          subject: "english",
+          grade: q.grade || 8,
+          unitId: q.unitId || "eng-reading",
+          questionId: q.id,
+          userChoice: chosenKey,
+          combo,
+          radarDimension: grp.groupMode === "listening_talk" ? "eng_listening" : "eng_reading",
+          reason: "英語題組線索獵人"
+        });
+        earnedSessionXp += res.earnedXp;
+        draw();
+      };
+
+      qStage.appendChild(
+        createFourColorChoiceGrid(q.options || [], {
+          selectedKey,
+          answerKey: q.answer,
+          submitted,
+          onSelect: handlePick
+        })
+      );
+
+      const advanceHunter = () => {
+        selectedKey = null;
+        submitted = false;
+        if (qInGroupIdx + 1 < grp.questions.length) {
+          qInGroupIdx += 1;
+        } else {
+          groupsCracked += 1;
+          earnedSessionXp += 30;
+          this.gamification.grantBonusXP(30, `破解英語題組：${grp.title}`, { completedAny: true });
+          gIdx += 1;
+          qInGroupIdx = 0;
+          showTranscript = false;
+          if (gIdx >= runGroups.length) {
+            this._clearTimersAndChildren();
+            phase = "done";
+          }
+        }
+        draw();
+      };
+
+      if (!submitted) {
+        this._cleanupKeyFn = attachDigitShortcuts(handlePick);
+      } else {
+        const isOk = selectedKey === q.answer;
+        const fb = createHtmlEl("div", "eng-feedback-item");
+        fb.dataset.severity = isOk ? "tip" : "error";
+        fb.appendChild(createHtmlEl("strong", "", isOk ? "線索解鎖成功！" : `線索誤判，正解為 (${q.answer})`));
+        fb.appendChild(createHtmlEl("p", "", q.explanation || ""));
+        const nextLabel = qInGroupIdx + 1 < grp.questions.length
+          ? "解鎖下一條線索 (Enter)"
+          : gIdx + 1 < runGroups.length
+            ? "破解本題組 (+30 XP) 並前往下一篇 (Enter)"
+            : "完成狩獵結算 (Enter)";
+        const nextBtn = createHtmlEl("button", "btn btn-turquoise btn-3d", nextLabel);
+        nextBtn.type = "button";
+        nextBtn.addEventListener("click", advanceHunter);
+        fb.appendChild(nextBtn);
+        qStage.appendChild(fb);
+
+        const enterFn = (ev) => {
+          if (ev.key === "Enter") {
+            ev.preventDefault();
+            advanceHunter();
+          }
+        };
+        window.addEventListener("keydown", enterFn);
+        this._cleanupKeyFn = () => window.removeEventListener("keydown", enterFn);
+      }
+
+      root.appendChild(qStage);
+      this.container.appendChild(root);
+    };
+
+    draw();
+    this._loadEngPassageHunterGroups().then((groups) => {
+      if (destroyedLocal) return;
+      allGroups = groups;
+      loading = false;
+      draw();
+    });
   }
 
   destroy() {

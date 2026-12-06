@@ -290,7 +290,7 @@ export function renderHomeView(container, context) {
             <span class="seal-tag" data-seal="highfreq">SRS 間隔記憶</span>
           </div>
           <p>
-            支援教育部 1200 至銜接 4000 單字分層複習、SM-2 智慧間隔排程、真實短文段落語境記憶、聽音拼寫、閃卡例句朗讀與單字消消樂。
+            支援 1200 至 4000 單字分層複習、SM-2 智慧間隔排程與 84 篇故事段落記憶，並專為 LV2 至 LV4 打造字根拼圖解碼、單字魔王對決、易混字排雷與搭配詞快打。
           </p>
           <div class="svg-progress-wrap">
             ${buildSvgProgressBar(vocabPct, 'turquoise')}
@@ -301,6 +301,9 @@ export function renderHomeView(container, context) {
           <div class="filter-row">
             <a href="#/english/vocab" class="btn btn-turquoise">
               <span>進入 4000 單字館</span>
+            </a>
+            <a href="#/english/vocab?mode=boss&level=2" class="btn btn-outline">
+              <span>LV2–LV4 魔王對決</span>
             </a>
             <a href="#/exam/english_full" class="btn btn-outline">
               <span>英語聽讀全真模擬</span>

@@ -2672,3 +2672,632 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* --------------------------------------------------------------------------
+   9. 英語科 4000 單趣味闖關與 LV2–LV4 強化樣式（松石青碧＋琥珀金＋竹青＋硃砂紅）
+   -------------------------------------------------------------------------- */
+
+.eng-svg-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.eng-sfx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--paper-frost);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 700;
+  transition: all var(--transition-fast);
+}
+
+.eng-sfx-btn[data-active="true"] {
+  border-color: var(--color-english);
+  background-color: var(--turquoise-50);
+  color: var(--color-english-deep);
+}
+
+/* LV2–LV4 進階記憶推薦導覽條 */
+.eng-adv-banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--gold-600);
+  border-left: 6px solid var(--color-english);
+  background: linear-gradient(135deg, var(--turquoise-50) 0%, var(--amber-50) 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.eng-adv-banner[data-level="3"] {
+  border-left-color: var(--jade-600);
+}
+
+.eng-adv-banner[data-level="4"] {
+  border-left-color: var(--cinnabar-600);
+}
+
+.eng-adv-banner-title {
+  display: block;
+  font-size: var(--text-md);
+  color: var(--color-english-deep);
+  margin-bottom: 4px;
+}
+
+.eng-adv-banner-desc {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.eng-adv-launch-btn {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-english);
+  background-color: var(--paper-frost);
+  color: var(--color-english-deep);
+  font-size: 15px;
+  font-weight: 700;
+  transition: all var(--transition-fast);
+}
+
+.eng-adv-launch-btn:hover,
+.eng-adv-launch-btn[data-active="true"] {
+  background-color: var(--color-english);
+  border-color: var(--color-english-deep);
+  color: #FFFFFF;
+}
+
+/* 字根透視鏡 & 詞族關聯卡 */
+.eng-root-card {
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--gold-500);
+  background: linear-gradient(180deg, var(--paper-frost) 0%, var(--amber-50) 100%);
+}
+
+.eng-root-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--amber-800);
+}
+
+.eng-morpheme-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.eng-morpheme-plus {
+  font-weight: 700;
+  color: var(--amber-700);
+}
+
+.eng-morpheme-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-english);
+  background-color: var(--turquoise-50);
+}
+
+.eng-morpheme-text {
+  font-size: 17px;
+  color: var(--color-english-deep);
+}
+
+.eng-morpheme-meaning {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.eng-memory-tip-box {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--amber-700);
+  background-color: var(--paper-frost);
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+.eng-family-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--jade-600);
+  background-color: var(--jade-50);
+  color: var(--jade-800);
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.eng-family-pill:hover {
+  transform: translateY(-1px);
+  background-color: var(--jade-100);
+}
+
+/* (A) 字塊拼圖解碼：字母魔方磚與組裝槽位 */
+.eng-scramble-slots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 74px;
+  padding: var(--space-4);
+  margin: var(--space-3) 0;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-english);
+  background-color: var(--paper-silk);
+}
+
+.eng-scramble-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 52px;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  border: 2px dashed var(--border-strong);
+  background-color: var(--paper-frost);
+  color: var(--text-muted);
+  font-size: 22px;
+  font-weight: 700;
+  transition: all var(--transition-fast);
+}
+
+.eng-scramble-slot[data-filled="true"] {
+  border-style: solid;
+  border-color: var(--color-english);
+  background-color: var(--turquoise-100);
+  color: var(--color-english-deep);
+  box-shadow: 0 3px 0 #95C8D3;
+}
+
+.eng-scramble-slot[data-state="correct"] {
+  border-color: var(--jade-600);
+  background-color: var(--jade-100);
+  color: var(--jade-800);
+  box-shadow: 0 3px 0 var(--jade-600);
+}
+
+.eng-scramble-slot[data-state="wrong"] {
+  border-color: var(--cinnabar-600);
+  background-color: var(--cinnabar-100);
+  color: var(--cinnabar-800);
+  box-shadow: 0 3px 0 var(--cinnabar-600);
+  animation: gentleShake 280ms ease-in-out;
+}
+
+.eng-scramble-fixed {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  padding: 0 4px;
+}
+
+.eng-letter-pool {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--space-4);
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-default);
+  background-color: var(--paper-warm);
+}
+
+.eng-letter-cube {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 50px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--amber-700);
+  background: linear-gradient(180deg, #FFFDF8 0%, var(--amber-100) 100%);
+  color: var(--amber-800);
+  font-size: 21px;
+  font-weight: 700;
+  box-shadow: 0 4px 0 var(--amber-700);
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.eng-letter-cube:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.eng-letter-cube[data-used="true"] {
+  opacity: 0.25;
+  box-shadow: none;
+  transform: translateY(2px);
+}
+
+/* (B) 單字魔王對決（純 SVG 血條、愛心與連擊必殺能量條） */
+.eng-vboss-arena {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.eng-vboss-stage {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--gold-500);
+  background: linear-gradient(135deg, #103840 0%, #1B5A68 58%, #3B1E24 100%);
+  color: var(--paper-frost);
+  box-shadow: var(--shadow-md);
+}
+
+.eng-vboss-stage[data-hit="true"] {
+  animation: gentleShake 320ms ease-in-out;
+}
+
+.eng-vboss-stage[data-crit="true"] {
+  animation: softPulseGlow 650ms ease-out;
+  border-color: #FDEAA8;
+}
+
+.eng-vboss-emblem-col {
+  display: flex;
+  justify-content: center;
+}
+
+.eng-vboss-halo {
+  fill: #124852;
+  stroke: var(--gold-500);
+  stroke-width: 3;
+}
+
+.eng-vboss-core {
+  fill: #2A1D24;
+  stroke: #FDEAA8;
+  stroke-width: 1.5;
+}
+
+.eng-vboss-glyph {
+  fill: var(--gold-500);
+  stroke: #FDEAA8;
+  stroke-width: 1.5;
+}
+
+.eng-vboss-accent {
+  fill: var(--cinnabar-600);
+  stroke: #FDEAA8;
+  stroke-width: 2;
+}
+
+.eng-vboss-hud-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.eng-vboss-name {
+  margin: 4px 0 0;
+  color: #FDEAA8;
+  font-size: var(--text-lg);
+}
+
+.eng-vboss-svg-bar {
+  width: 100%;
+  height: 16px;
+  display: block;
+}
+
+.eng-svg-bar-track {
+  fill: rgba(255, 255, 255, 0.16);
+}
+
+.eng-svg-bar-fill[data-variant="hp"] {
+  fill: var(--cinnabar-600);
+  transition: width 260ms ease-out;
+}
+
+.eng-svg-bar-fill[data-variant="energy"] {
+  fill: var(--gold-500);
+  transition: width 260ms ease-out;
+}
+
+.eng-vboss-player-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.eng-vboss-hearts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.eng-vboss-heart-svg {
+  color: #FF6B6B;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.eng-vboss-heart-svg[data-lost="true"] {
+  opacity: 0.28;
+  color: #9AA5B1;
+  transform: scale(0.84);
+}
+
+.eng-vboss-energy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eng-vboss-stat-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #EAE4D8;
+}
+
+.eng-crit-banner {
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid #FDEAA8;
+  background-color: var(--cinnabar-700);
+  color: #FDEAA8;
+  font-weight: 700;
+  text-align: center;
+  animation: sealStampPop 320ms ease-out forwards;
+}
+
+/* (C) 易混字排雷對比卡 */
+.eng-radar-contrast-card {
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-english);
+  background-color: var(--paper-frost);
+}
+
+.eng-radar-contrast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.eng-radar-contrast-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-default);
+  background-color: var(--paper-silk);
+  text-align: left;
+  transition: all var(--transition-fast);
+}
+
+.eng-radar-contrast-item:hover {
+  border-color: var(--color-english);
+  background-color: var(--turquoise-50);
+}
+
+.eng-radar-contrast-item[data-target="true"] {
+  border-color: var(--jade-600);
+  background-color: var(--jade-50);
+}
+
+/* (D) 段落故事闖關模式（Story Sprint） */
+.eng-story-genre-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--gold-500);
+  background: linear-gradient(90deg, var(--amber-50) 0%, var(--turquoise-50) 100%);
+}
+
+.eng-story-chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.eng-story-chapter-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-default);
+  background-color: var(--paper-frost);
+  text-align: left;
+  transition: all var(--transition-fast);
+}
+
+.eng-story-chapter-chip[data-active="true"] {
+  border-color: var(--color-english);
+  background-color: var(--turquoise-50);
+  box-shadow: var(--shadow-xs);
+}
+
+.eng-story-chapter-chip[data-unlocked="true"] {
+  border-color: var(--jade-600);
+}
+
+.eng-story-chapter-meta {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 1.35;
+  min-width: 0;
+}
+
+.eng-story-badge-svg {
+  flex-shrink: 0;
+}
+
+.eng-story-badge-ring {
+  fill: var(--paper-moon);
+  stroke: var(--charcoal-300);
+  stroke-width: 2.2;
+}
+
+.eng-story-badge-star {
+  fill: var(--charcoal-300);
+}
+
+.eng-story-badge-svg[data-unlocked="true"] .eng-story-badge-ring {
+  fill: #FDF3DC;
+  stroke: var(--gold-600);
+}
+
+.eng-story-badge-svg[data-unlocked="true"] .eng-story-badge-star {
+  fill: var(--gold-600);
+}
+
+.eng-story-blank {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 12px;
+  margin: 0 4px;
+  border-radius: var(--radius-sm);
+  border: 2px dashed var(--color-english);
+  background-color: var(--paper-frost);
+  color: var(--color-english-deep);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.eng-story-blank[data-active="true"] {
+  border-style: solid;
+  border-color: var(--amber-700);
+  background-color: var(--amber-50);
+}
+
+.eng-story-blank[data-filled="true"] {
+  border-style: solid;
+  background-color: var(--turquoise-100);
+}
+
+.eng-story-blank[data-state="correct"] {
+  border-color: var(--jade-600);
+  background-color: var(--jade-100);
+  color: var(--jade-800);
+}
+
+.eng-story-blank[data-state="wrong"] {
+  border-color: var(--cinnabar-600);
+  background-color: var(--cinnabar-100);
+  color: var(--cinnabar-800);
+}
+
+.eng-story-bank {
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-default);
+  background-color: var(--paper-silk);
+}
+
+/* 闖關大廳 LV2–LV4 捷徑卡與英語題組線索獵人 */
+.arena-vocab-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.arena-shortcut-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-english);
+  border-top: 6px solid var(--gold-600);
+  background: linear-gradient(150deg, var(--turquoise-50) 0%, var(--paper-frost) 55%, var(--amber-50) 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.hunter-passage-card {
+  padding: var(--space-5);
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--color-english);
+  background-color: var(--paper-frost);
+  box-shadow: var(--shadow-sm);
+}
+
+.hunter-clue-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hunter-clue-pip-svg {
+  color: var(--charcoal-300);
+}
+
+.hunter-pip-ring {
+  fill: var(--paper-frost);
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+.hunter-clue-pip-svg[data-state="current"] {
+  color: var(--amber-700);
+}
+
+.hunter-clue-pip-svg[data-state="solved"] {
+  color: var(--jade-600);
+}
+
+.hunter-visual-box {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--paper-silk);
+  overflow-x: auto;
+}
+
+@media (max-width: 900px) {
+  .arena-vocab-shortcuts,
+  .eng-vboss-stage,
+  .eng-vboss-player-row {
+    grid-template-columns: 1fr;
+  }
+}

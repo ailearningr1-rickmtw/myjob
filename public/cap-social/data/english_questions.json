@@ -4,7 +4,7 @@
   "subject_name": "英語文科",
   "curriculum_version": "108課綱",
   "exam_alignment": "108-115國中教育會考",
-  "total_questions": 160,
+  "total_questions": 215,
   "question_groups": [
     {
       "groupId": "ENG-GRP-01",
@@ -623,6 +623,609 @@
         "ENG-Q-158",
         "ENG-Q-159",
         "ENG-Q-160"
+      ]
+    },
+    {
+      "groupId": "ENG-GRP-21",
+      "subject": "english",
+      "groupMode": "reading_cloze",
+      "examYear": "114",
+      "title": "克漏字題組 21：城市深夜二手書店故事（跨時態與被動語態整合）",
+      "passage": "Tucked behind a busy train station in Taipei is Lantern Books, a tiny secondhand bookstore that only opens from 8:00 p.m. to 1:00 a.m. Since it first opened its wooden doors in 2016, the shop ___(1)___ a quiet shelter for night-shift workers, tired students, and sleepless travelers.\n\nEvery book on the narrow shelves carries a handwritten note that ___(2)___ by its previous owner. Last Friday night, while rain ___(3)___ heavily against the front window, a young nurse picked up an old travel diary about Iceland. Inside the cover, she found a faded postcard encouraging the next reader to keep moving forward on hard days.\n\nNext month, the old building is scheduled to be repaired, so all three thousand books ___(4)___ carefully into labeled boxes for two weeks. Still, the owner promises that the warm yellow lamp will shine again as soon as the work finishes.",
+      "audioScript": null,
+      "visual": null,
+      "questionIds": [
+        "ENG-Q-161",
+        "ENG-Q-162",
+        "ENG-Q-163",
+        "ENG-Q-164"
+      ]
+    },
+    {
+      "groupId": "ENG-GRP-22",
+      "subject": "english",
+      "groupMode": "reading_cloze",
+      "examYear": "115",
+      "title": "克漏字題組 22：校園機器人社團決賽日（關係代名詞與感官／使役動詞整合）",
+      "passage": "The national junior robotics final was held in the city gym last Saturday, and our school team arrived with butterflies in our stomachs. The robot ___(1)___ we had built over four months had to sort colored blocks and climb a steep ramp in under two minutes.\n\nTen minutes before our turn, disaster struck: the left wheel stopped turning. Our advisor, Mr. Chen, stayed calm and had us ___(2)___ every wire instead of panicking. Soon, our teammate Maya, ___(3)___ hands are steadier than anyone else's, spotted a loose screw near the motor and tightened it just in time.\n\nWhen the referee blew the whistle, the whole crowd watched our little machine ___(4)___ smoothly up the ramp and drop the last block into the basket. We did not win first place, yet hearing everyone cheer felt just as rewarding as holding a gold trophy.",
+      "audioScript": null,
+      "visual": null,
+      "questionIds": [
+        "ENG-Q-165",
+        "ENG-Q-166",
+        "ENG-Q-167",
+        "ENG-Q-168"
+      ]
+    },
+    {
+      "groupId": "ENG-GRP-23",
+      "subject": "english",
+      "groupMode": "reading_cloze",
+      "examYear": "113",
+      "title": "克漏字題組 23：離島單車環島計畫（連接詞、條件句與比較級整合）",
+      "passage": "During winter break, my cousin Kai and I planned a two-day cycling trip around Penghu's main island. ___(1)___ the winter monsoon wind is famous for blowing hard across the bridges, we decided to rent electric-assist bikes so our legs would not give out halfway.\n\nThe rental shop owner gave us a simple warning before we set off: 'If the wind ___(2)___ stronger in the afternoon, ride closer to the inner coastal road and take short breaks every thirty minutes.' Following his advice turned out to be much ___(3)___ than rushing straight into the gusts.\n\nBy sunset on the second day, we had crossed the Great Bridge and tasted warm cactus ice cream at a fishing harbor. Kai told me that we could either take the morning ferry back ___(4)___ stay one extra night to watch the stars, and I immediately voted for the stars.",
+      "audioScript": null,
+      "visual": null,
+      "questionIds": [
+        "ENG-Q-169",
+        "ENG-Q-170",
+        "ENG-Q-171",
+        "ENG-Q-172"
+      ]
+    },
+    {
+      "groupId": "ENG-GRP-24",
+      "subject": "english",
+      "groupMode": "reading_cloze",
+      "examYear": "mock",
+      "title": "克漏字題組 24：AI 翻譯工具與語言學習反思（動名詞／不定詞與片語動詞整合）",
+      "passage": "With instant translation apps on almost every smartphone, many teenagers wonder whether spending years learning a foreign language is still necessary. Last summer, when my family hosted an exchange student from Germany, I quickly learned the answer.\n\nAt first, I avoided ___(1)___ English aloud because I was afraid of making grammar mistakes, so I kept typing sentences into a translation app. However, the app often failed to understand jokes, and waiting for the screen to load made our dinner table conversations feel stiff. One evening, our guest encouraged me ___(2)___ the phone aside and just use simple words and hand gestures.\n\nTo my surprise, we laughed more in that single hour than we had all week. Whenever I did not know a word, I could always ___(3)___ it up later in my notebook. Technology is a helpful helper, but ___(4)___ real friendships across cultures still depends on human warmth and patience.",
+      "audioScript": null,
+      "visual": null,
+      "questionIds": [
+        "ENG-Q-173",
+        "ENG-Q-174",
+        "ENG-Q-175",
+        "ENG-Q-176"
+      ]
+    },
+    {
+      "groupId": "ENG-GRP-25",
+      "subject": "english",
+      "groupMode": "reading_passage",
+      "examYear": "114",
+      "title": "閱讀題組 25：科學博物館特展票價與團體預約規則（雙重折扣與排除條款）",
+      "passage": "National Science Discovery Museum — 'Deep Ocean Mysteries' Special Exhibition (July 1 – September 30)\nOpening Hours: Tuesday to Sunday, 09:00–17:00 (Last entry at 16:15; closed on Mondays).\n\nBooking & Discount Rules:\n1. Online Early-Bird Discount: Buy tickets online at least 3 days before your visit to get NT$40 off each Adult or Student ticket.\n2. School Group Rate: Groups of 20 or more students who reserve at least 7 days in advance pay NT$150 per student, and 1 accompanying teacher enters FREE for every 10 students.\n3. Exclusion Notice: Discounts CANNOT be combined. Online Early-Bird Discount does NOT apply to the Family Bundle, Senior tickets, or School Group bookings.\n4. Audio Guide Rental: NT$80 per device (free for Seniors and visitors with disabilities).",
+      "audioScript": null,
+      "visual": {
+        "type": "data_table",
+        "title": "Deep Ocean Mysteries 特展票種與現場原價表",
+        "headers": [
+          "票種",
+          "適用對象",
+          "現場原價",
+          "備註"
+        ],
+        "rows": [
+          [
+            "Adult（全票）",
+            "一般成人",
+            "NT$280",
+            "可享早鳥線上折 40 元"
+          ],
+          [
+            "Student（學生票）",
+            "持有效學生證者",
+            "NT$200",
+            "可享早鳥線上折 40 元"
+          ],
+          [
+            "Senior（敬老票）",
+            "65 歲以上長者",
+            "NT$120",
+            "免費借用語音導覽機"
+          ],
+          [
+            "Family Bundle（家庭套票）",
+            "2 成人＋2 學生",
+            "NT$820",
+            "不可併用早鳥折扣"
+          ],
+          [
+            "Child under 6（幼童）",
+            "未滿 6 歲兒童",
+            "免費",
+            "須由購票成人陪同"
+          ]
+        ]
+      },
+      "questionIds": [
+        "ENG-Q-177",
+        "ENG-Q-178",
+        "ENG-Q-179"
+      ]
+    },
+    {
+      "groupId": "ENG-GRP-26",
+      "subject": "english",
+      "groupMode": "reading_passage",
+      "examYear": "115",
+      "title": "閱讀題組 26：社區電子圖書館借閱規則與通知信（條件限制與逾期計算）",
+      "passage": "To: ken.wu@mail.example.tw\nFrom: notice@cloudlib.city.gov.tw\nSubject: Borrowing Status & Reminder — City Cloud Library\nDate: October 12\n\nDear Ken,\nThank you for using City Cloud Library! Below is a summary of your current borrowing rules and account status.\n\nKey Rules:\n- E-books are returned automatically on their due date, so there are NEVER late fees for e-books. However, you may renew an e-book ONCE for 7 extra days only if no other reader is on the waiting list.\n- Physical books borrowed at branch pickup lockers have a 14-day loan period. Late returns cost NT$5 per book per day. If your unpaid late fees reach NT$50 or more, both e-book and physical borrowing will be frozen until you clear the balance.\n\nYour Current Account (as of October 12):\n1. E-book 'Solar Cities' — Due October 14 (2 readers waiting).\n2. Physical book 'Taiwan Bird Atlas' — Due October 6 (still unreturned).\n3. Physical book 'Quick Math Puzzles' — Due October 8 (still unreturned).",
+      "audioScript": null,
+      "visual": {
+        "type": "data_table",
+        "title": "City Cloud Library 借閱上限與逾期規定一覽",
+        "headers": [
+          "資源類型",
+          "同時借閱上限",
+          "借期與續借",
+          "逾期罰款"
+        ],
+        "rows": [
+          [
+            "E-books（電子書）",
+            "最多 6 本",
+            "14 天；無預約者可續借 1 次（+7 天）",
+            "無（到期自動歸還）"
+          ],
+          [
+            "Physical Books（實體書）",
+            "最多 10 本",
+            "14 天；無預約者可續借 1 次（+7 天）",
+            "每本每日 NT$5"
+          ],
+          [
+            "停權門檻",
+            "所有資源同步凍結",
+            "未繳逾期罰款累計達 NT$50 以上",
+            "繳清後方恢復借閱"
+          ]
+        ]
+      },
+      "questionIds": [
+        "ENG-Q-180",
+        "ENG-Q-181",
+        "ENG-Q-182"
+      ]
+    },
+    {
+      "groupId": "ENG-GRP-27",
+      "subject": "english",
+      "groupMode": "reading_passage",
+      "examYear": "113",
+      "title": "閱讀題組 27：線上料理工作坊學員評分與留言區（多方觀點比對與細節推論）",
+      "passage": "Course Page: Weekend Taiwanese Street Food — Live Online Cooking Workshop (Instructor: Chef Wei)\nDuration: 90 minutes | Live Q&A + 30-day replay video included\nAverage Rating: 4.3 / 5.0 (based on 120 verified students)\n\nRecent Student Reviews:\n- Amy L. (5/5): 'I had never made scallion pancakes before, but Chef Wei showed every folding step with an overhead camera. The shopping list arrived three days early, so I had plenty of time to buy fresh green onions. Totally worth the fee!'\n- Marco T. (3/5): 'The recipes tasted great, and the replay video saved me when I missed the sauce step. Still, the pace in the last twenty minutes felt rushed—cooking two dishes in ninety minutes is a bit tight for beginners.'\n- Penny H. (4/5): 'My mom and I cooked together from our tiny apartment kitchen. Chef Wei even suggested an easy oven method for people who don't own a wok. My only complaint is that the chat box moved too fast for Chef Wei to answer everyone live.'\n- Kevin C. (5/5): 'I joined from Canada because I missed night market food. Clear English subtitles on the replay video made it super easy for my Canadian roommate to follow along too!'",
+      "audioScript": null,
+      "visual": {
+        "type": "data_table",
+        "title": "學員評價重點項目統計（共 120 份回饋）",
+        "headers": [
+          "評分面向",
+          "滿意度",
+          "最常提及回饋"
+        ],
+        "rows": [
+          [
+            "鏡頭示範清晰度",
+            "96%",
+            "俯拍鏡頭清楚呈現揉麵與摺疊步驟"
+          ],
+          [
+            "課前食材清單",
+            "92%",
+            "提前 3 天寄送，方便備料與尋找替代品"
+          ],
+          [
+            "90 分鐘課程節奏",
+            "74%",
+            "部分新手認為後半段收尾略趕"
+          ],
+          [
+            "30 天回放與字幕",
+            "95%",
+            "附英文與中文字幕，可隨時暫停重看"
+          ]
+        ]
+      },
+      "questionIds": [
+        "ENG-Q-183",
+        "ENG-Q-184",
+        "ENG-Q-185"
+      ]
+    },
+    {
+      "groupId": "ENG-GRP-28",
+      "subject": "english",
+      "groupMode": "reading_passage",
+      "examYear": "mock",
+      "title": "閱讀題組 28：市民運動中心體驗課程時刻表與報名注意事項",
+      "passage": "Riverside Sports Center — Spring Trial Classes (April 7 – May 2)\nLooking to try a new sport before signing up for a full term? Join our single-session trial classes!\n\nRegistration & Safety Notes:\n1. Each resident may book at most TWO different trial classes per week. Walk-in registration is NOT accepted; you must book online by 21:00 the night before the class.\n2. All classes require clean indoor sports shoes except Swimming, which requires a swim cap and goggles.\n3. Age Limit: Indoor Climbing is open only to participants aged 12 and above. Students under 15 must bring a signed parent consent form.\n4. Cancellation: Free cancellation up to 6 hours before class starts. No refunds are given for late cancellations or no-shows.",
+      "audioScript": null,
+      "visual": {
+        "type": "data_table",
+        "title": "Riverside 運動中心春季體驗課時刻表",
+        "headers": [
+          "課程名稱",
+          "星期與時段",
+          "單堂體驗費",
+          "名額／裝備提醒"
+        ],
+        "rows": [
+          [
+            "Badminton Basics（羽球基礎）",
+            "週二 18:30–19:30",
+            "NT$150",
+            "16 人／免費借球拍，須穿室內球鞋"
+          ],
+          [
+            "Indoor Climbing（室內攀岩）",
+            "週四 19:00–20:30",
+            "NT$250",
+            "10 人／限 12 歲以上，含安全吊帶"
+          ],
+          [
+            "Freestyle Swimming（自由式體驗）",
+            "週六 09:00–10:00",
+            "NT$180",
+            "12 人／須自備泳帽與蛙鏡"
+          ],
+          [
+            "Teen Yoga（青少年伸展瑜伽）",
+            "週日 14:00–15:00",
+            "NT$120",
+            "20 人／中心提供瑜伽墊，須穿室內鞋"
+          ]
+        ]
+      },
+      "questionIds": [
+        "ENG-Q-186",
+        "ENG-Q-187",
+        "ENG-Q-188"
+      ]
+    },
+    {
+      "groupId": "ENG-GRP-29",
+      "subject": "english",
+      "groupMode": "reading_passage",
+      "examYear": "114",
+      "title": "閱讀題組 29：科普素養長文（城市垂直農場與傳統農法對比）",
+      "passage": "Inside a former warehouse in downtown Singapore, thousands of heads of crisp lettuce grow under soft pink LED lights—stacked twelve layers high without a single handful of soil. This method, known as vertical farming, is rapidly changing how crowded cities think about fresh food.\n\nUnlike traditional open-field farms, vertical farms raise plants indoors in trays fed by nutrient-rich water mist. Because the water is captured and recycled inside a closed loop, vertical farms use up to 90 percent less water than conventional fields. Sealed rooms also keep out hungry insects and typhoons, allowing farmers to harvest leafy greens 365 days a year without chemical pesticides. Even better, growing food right inside the city cuts truck delivery distances from hundreds of kilometers to just a few city blocks.\n\nStill, agricultural scientists caution that vertical farming is not a magic cure for world hunger. Running artificial lights and air-conditioning around the clock consumes large amounts of electricity, which drives up operating costs. Moreover, tall indoor racks work best for fast-growing herbs, lettuce, and strawberries, whereas staple crops like rice, wheat, and corn require far more space and energy to produce enough calories. For now, experts see vertical farms as a smart partner to—not a replacement for—traditional sunlit farmland.",
+      "audioScript": null,
+      "visual": {
+        "type": "data_table",
+        "title": "城市垂直農場與傳統露天農法核心指標對照",
+        "headers": [
+          "比較項目",
+          "城市垂直農場",
+          "傳統露天農法"
+        ],
+        "rows": [
+          [
+            "用水量",
+            "封閉循環，省水達 90%",
+            "受蒸發與滲漏影響，用水量高"
+          ],
+          [
+            "氣候與病蟲害",
+            "室內恆溫無農藥，全年穩定收成",
+            "易受颱風、乾旱與蟲害衝擊"
+          ],
+          [
+            "能源消耗",
+            "LED 照明與空調耗電量高",
+            "主要依賴自然陽光"
+          ],
+          [
+            "最適合作物",
+            "葉菜、香草、草莓等高周轉作物",
+            "稻米、小麥、玉米等主食作物"
+          ]
+        ]
+      },
+      "questionIds": [
+        "ENG-Q-189",
+        "ENG-Q-190",
+        "ENG-Q-191",
+        "ENG-Q-192"
+      ]
+    },
+    {
+      "groupId": "ENG-GRP-30",
+      "subject": "english",
+      "groupMode": "reading_passage",
+      "examYear": "115",
+      "title": "閱讀題組 30：學習科學長文（間隔重複與睡眠記憶鞏固）",
+      "passage": "The night before a big English test, many junior high students drink strong tea and stay up until 2:00 a.m. trying to cram two hundred vocabulary words into their heads. They may pass the quiz the next morning, yet two weeks later, most of those words vanish like footprints in sand. Brain researchers explain this frustrating pattern through two key ideas: spaced repetition and sleep consolidation.\n\nMore than a century ago, German psychologist Hermann Ebbinghaus discovered that human memory drops steeply within the first twenty-four hours after learning new information. However, if a learner reviews the material right before forgetting it—for example, on Day 1, Day 3, Day 7, and Day 14—the forgetting curve flattens dramatically. Studying for twenty minutes across four separate days builds far stronger memory links than cramming for eighty minutes in a single exhausting night.\n\nEqually important is what happens after you close your textbook and turn off the lights. During deep sleep, the brain replays the day's lessons, moving fragile short-term memories from a temporary storage area into long-term networks. In one study, students who studied vocabulary and slept eight hours recalled nearly twice as many words a week later as classmates who studied the same time but cut their sleep to five hours. In short, good sleep is not wasted study time—it is the final step of learning.",
+      "audioScript": null,
+      "visual": {
+        "type": "bar_line_chart",
+        "title": "兩種複習策略於第 1 至第 14 天單字保留率（%）趨勢",
+        "categories": [
+          "Day 1",
+          "Day 3",
+          "Day 7",
+          "Day 14"
+        ],
+        "yUnit": "%",
+        "series": [
+          {
+            "name": "間隔重複＋充足睡眠",
+            "chartType": "line",
+            "values": [
+              92,
+              86,
+              82,
+              78
+            ]
+          },
+          {
+            "name": "考前熬夜單次死背",
+            "chartType": "line",
+            "values": [
+              88,
+              54,
+              32,
+              18
+            ]
+          }
+        ]
+      },
+      "questionIds": [
+        "ENG-Q-193",
+        "ENG-Q-194",
+        "ENG-Q-195",
+        "ENG-Q-196"
+      ]
+    },
+    {
+      "groupId": "ENG-GRP-31",
+      "subject": "english",
+      "groupMode": "reading_passage",
+      "examYear": "114",
+      "title": "閱讀題組 31：跨文化雙篇對讀（台灣、日本與芬蘭的校園營養午餐文化）",
+      "passage": "【Text A — School Lunch Traditions in Taiwan and Japan】\nIn both Taiwan and Japan, lunchtime is much more than a quick meal between classes; it is a shared daily lesson in teamwork. At noon, designated student helpers put on clean aprons and masks, wheel metal containers of hot soup, rice, and stir-fried vegetables into the classroom, and serve equal portions to their classmates. In Japanese schools, nutritionists design menus around seasonal local ingredients, and students often learn where the fish or carrots were grown before saying 'Itadakimasu' together. After eating, everyone helps sort milk cartons and wipe down desks—no cafeteria staff are hired to clean up after them.\n\n【Text B — Finland's Free Lunch Model】\nHalfway across the world in Finland, every student from grade one through high school has received a completely free hot school lunch since 1948—the first nation in the world to pass such a law. Instead of eating at classroom desks, Finnish students walk to a bright self-service dining hall where they choose from salad bars, whole-grain bread, and warm main dishes following a visual 'plate model' (half vegetables, a quarter protein, a quarter starch). Teachers dine at the same tables to model calm conversation and healthy habits. While Finland pays for meals through public taxes rather than parent fees, both Asian and Nordic systems agree on one core belief: a well-fed student is a ready learner.",
+      "audioScript": null,
+      "visual": null,
+      "questionIds": [
+        "ENG-Q-197",
+        "ENG-Q-198",
+        "ENG-Q-199",
+        "ENG-Q-200"
+      ]
+    },
+    {
+      "groupId": "ENG-GRP-32",
+      "subject": "english",
+      "groupMode": "reading_passage",
+      "examYear": "113",
+      "title": "閱讀題組 32：社會創新人物傳記（用海洋廢棄漁網再製太陽眼鏡的設計師）",
+      "passage": "Growing up in a coastal town in southern Taiwan, product designer Clara Chou spent every summer swimming near coral reefs. Years later, while diving on a weekend trip, she saw a sea turtle tangled in a torn nylon fishing net—what marine biologists call a 'ghost net.' Even after fishermen discard broken nets, those tough plastic webs can drift through the ocean for centuries, trapping sea life.\n\nClara asked herself a bold question: what if fishermen had a reason to bring old nets back to shore instead of dumping them at sea? In 2019, she partnered with three local harbors and offered to buy damaged nets directly from boat captains. The hardest part came next. Salt, sand, and dried seaweed ruined her first twelve batches of melted nylon, leaving the frames brittle and cloudy. After fourteen months of testing with a small recycling factory in Tainan, her team finally developed a washing and heating process that turned grey waste nets into lightweight, flexible pellets.\n\nToday, Clara's studio transforms those pellets into stylish sunglasses frames—each pair rescues roughly thirty grams of ocean nylon. Every frame carries a tiny stamp showing the harbor where its net was collected. 'We don't want people to buy our glasses out of pity,' Clara says with a grin. 'We want them to love the design first, and then feel proud of the ocean story resting on their nose.'",
+      "audioScript": null,
+      "visual": null,
+      "questionIds": [
+        "ENG-Q-201",
+        "ENG-Q-202",
+        "ENG-Q-203"
+      ]
+    },
+    {
+      "groupId": "ENG-GRP-33",
+      "subject": "english",
+      "groupMode": "listening_talk",
+      "examYear": "114",
+      "title": "聽力題組 7：言談理解（校園園遊會攤位改期與分工調整）",
+      "passage": "【聽力 Part 3：言談理解】請聆聽兩位國中同學討論校園園遊會攤位改期與工作重新分配的對話，並回答以下 3 題。",
+      "audioScript": [
+        {
+          "speaker": "W",
+          "text": "Kevin, did you hear the principal's announcement? Because of the typhoon warning, our school fair has been moved from this Saturday to next Sunday, November tenth."
+        },
+        {
+          "speaker": "M",
+          "text": "Oh no! That changes everything for our sandwich booth. I was supposed to pick up forty loaves of bread from Uncle Lin's bakery on Saturday morning, but I have a violin exam next Sunday morning until eleven."
+        },
+        {
+          "speaker": "W",
+          "text": "Don't worry. Let's switch tasks! I was in charge of setting up the tables and hanging the price signs at eight thirty. I can pick up the bread on Sunday morning instead if you call Uncle Lin today to change the pickup date."
+        },
+        {
+          "speaker": "M",
+          "text": "Thanks a million, Chloe! And what about the tables and signs? Should we ask Sam and Tina to handle setup early?"
+        },
+        {
+          "speaker": "W",
+          "text": "Good idea—Tina already offered to help with decorations. Then once your violin exam ends, come straight to Booth Twelve so you can take over the cash box for the busy lunch rush."
+        },
+        {
+          "speaker": "M",
+          "text": "Deal! I'll call the bakery right after homeroom and text Sam during break."
+        }
+      ],
+      "visual": null,
+      "questionIds": [
+        "ENG-Q-204",
+        "ENG-Q-205",
+        "ENG-Q-206"
+      ]
+    },
+    {
+      "groupId": "ENG-GRP-34",
+      "subject": "english",
+      "groupMode": "listening_talk",
+      "examYear": "115",
+      "title": "聽力題組 8：言談理解（高鐵與台鐵改點轉乘時間計算）",
+      "passage": "【聽力 Part 3：言談理解】請聆聽兄妹討論搭乘高鐵轉乘台鐵前往台南探望外婆的時刻規劃，並回答以下 3 題。",
+      "audioScript": [
+        {
+          "speaker": "M",
+          "text": "Nora, check this message from the railway app. Our High Speed Rail train from Taipei still leaves at eight o'clock and arrives at Tainan HSR Station at nine forty-five."
+        },
+        {
+          "speaker": "W",
+          "text": "That's good. So we can catch the ten o'clock local train into downtown Tainan, right?"
+        },
+        {
+          "speaker": "M",
+          "text": "Actually, the Shalun line just updated its weekend schedule! The ten o'clock train was canceled. The earlier one leaves at nine fifty-two, and the next one leaves at ten fifteen."
+        },
+        {
+          "speaker": "W",
+          "text": "Wait—walking from the HSR platform to the local train gate takes at least ten minutes, especially with Grandma's fruit basket. There's no way we can make the nine fifty-two train!"
+        },
+        {
+          "speaker": "M",
+          "text": "You're right. If we take the ten fifteen local train, the ride into downtown Tainan takes twenty-five minutes. We'll still get there before eleven, and we'll have time to buy Grandma's favorite almond tofu at the HSR station!"
+        },
+        {
+          "speaker": "W",
+          "text": "Perfect! Let's tell Mom we'll arrive at Tainan Train Station at ten forty."
+        }
+      ],
+      "visual": {
+        "type": "data_table",
+        "title": "台南高鐵轉乘台鐵沙崙線週末調整時刻摘要",
+        "headers": [
+          "交通段",
+          "班次／時間",
+          "備註"
+        ],
+        "rows": [
+          [
+            "高鐵南下",
+            "08:00 台北發 -> 09:45 抵台南高鐵",
+            "準點未變動"
+          ],
+          [
+            "步行轉乘時間",
+            "約需至少 10 分鐘",
+            "攜帶水果禮盒"
+          ],
+          [
+            "台鐵沙崙線（調整後）",
+            "09:52 ／ 10:15 發車（原 10:00 取消）",
+            "車程 25 分鐘抵市區"
+          ]
+        ]
+      },
+      "questionIds": [
+        "ENG-Q-207",
+        "ENG-Q-208",
+        "ENG-Q-209"
+      ]
+    },
+    {
+      "groupId": "ENG-GRP-35",
+      "subject": "english",
+      "groupMode": "listening_talk",
+      "examYear": "113",
+      "title": "聽力題組 9：言談理解（咖啡廳自備環保杯優惠方案比較）",
+      "passage": "【聽力 Part 3：言談理解】請聆聽顧客與咖啡廳店員討論自備環保杯與會員優惠計算方式的對話，並回答以下 3 題。",
+      "audioScript": [
+        {
+          "speaker": "W",
+          "text": "Good morning! Welcome to Cedar Cafe. What can I get for you today?"
+        },
+        {
+          "speaker": "M",
+          "text": "Hi! I'd like one large iced oat latte and one medium black tea, please. Oh, and I brought my own reusable tumbler for the latte, though I forgot a second cup for the tea."
+        },
+        {
+          "speaker": "W",
+          "text": "No problem! Normally a large iced oat latte is one hundred twenty dollars, and a medium black tea is seventy dollars. Since you brought a tumbler, you get ten dollars off the latte."
+        },
+        {
+          "speaker": "M",
+          "text": "Wait—I saw a poster outside about a twenty percent Tuesday member discount. Can I use my member card together with the reusable cup discount?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes! The ten-dollar eco discount always stacks with our member offer. We first take twenty percent off the drink prices, and then subtract ten dollars for your reusable cup—Wait, let me check your member card. Oh, actually today is Wednesday, not Tuesday!"
+        },
+        {
+          "speaker": "M",
+          "text": "Haha, I completely lost track of the days! That's fine—I'll just take the ten-dollar eco discount today, and could I also rent one of your borrowable cups for the black tea? I'll return it before Friday."
+        },
+        {
+          "speaker": "W",
+          "text": "Sure! Borrowing our cup adds a fifty-dollar refundable deposit, and it also gives you five dollars off the black tea right away."
+        }
+      ],
+      "visual": {
+        "type": "data_table",
+        "title": "Cedar Cafe 飲品原價與環保杯優惠對照表",
+        "headers": [
+          "項目",
+          "金額／折扣",
+          "說明"
+        ],
+        "rows": [
+          [
+            "Large Iced Oat Latte（大杯燕麥拿鐵）",
+            "NT$120",
+            "原價"
+          ],
+          [
+            "Medium Black Tea（中杯紅茶）",
+            "NT$70",
+            "原價"
+          ],
+          [
+            "自備環保杯優惠",
+            "每杯折 NT$10",
+            "可與週二會員 8 折併用"
+          ],
+          [
+            "租借循環杯方案",
+            "押金 NT$50＋現折 NT$5",
+            "歸還時全額退還押金"
+          ]
+        ]
+      },
+      "questionIds": [
+        "ENG-Q-210",
+        "ENG-Q-211",
+        "ENG-Q-212"
+      ]
+    },
+    {
+      "groupId": "ENG-GRP-36",
+      "subject": "english",
+      "groupMode": "listening_talk",
+      "examYear": "mock",
+      "title": "聽力題組 10：言談理解（社團成果發表場地因雨移至室內之應變討論）",
+      "passage": "【聽力 Part 3：言談理解】請聆聽吉他社社長與活動組組長討論成果發表會因雨啟動室內備案的對話，並回答以下 3 題。",
+      "audioScript": [
+        {
+          "speaker": "W",
+          "text": "Jason, look outside—it's pouring, and the weather app says the rain won't stop until midnight. We have to activate Plan B for tonight's guitar club showcase."
+        },
+        {
+          "speaker": "M",
+          "text": "Got it. So we're moving from the outdoor courtyard stage to the third-floor auditorium, right? Have the sound technicians moved the speakers yet?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, they're setting up the microphones inside right now. Our biggest problem is seating: the auditorium only holds one hundred eighty guests, while two hundred twenty parents and students signed up online."
+        },
+        {
+          "speaker": "M",
+          "text": "Forty people won't have seats! Wait—remember the photography club offered to livestream the show? If we open Room 302 right next door with a big projector, extra guests can watch live comfortably with free tea."
+        },
+        {
+          "speaker": "W",
+          "text": "That's brilliant! Let's reserve the first five rows in the auditorium for parents and teachers, and guide students who arrive after six forty-five to Room 302."
+        },
+        {
+          "speaker": "M",
+          "text": "Awesome. I'll print directional arrows to post along the stairs, and you post the update on our club page so nobody waits in the rain."
+        }
+      ],
+      "visual": null,
+      "questionIds": [
+        "ENG-Q-213",
+        "ENG-Q-214",
+        "ENG-Q-215"
       ]
     }
   ],
@@ -1927,11 +2530,11 @@
       "options": [
         {
           "key": "A",
-          "text": "visited; read"
+          "text": "visit; read"
         },
         {
           "key": "B",
-          "text": "visit; read"
+          "text": "visited; read"
         },
         {
           "key": "C",
@@ -1942,11 +2545,11 @@
           "text": "visited; reads"
         }
       ],
-      "answer": "B",
-      "explanation": "正確答案為 (B) visit; read。第一格因句首有過去式助動詞 Did，後方動詞必須還原為原形 visit；第二格以對等連接詞 and 連接過去式 stayed，故須填過去式 read（三態同形 read-read-read，過去式讀作 /rɛd/）。",
+      "answer": "A",
+      "explanation": "正確答案為 (A) visit; read。第一格因句首有過去式助動詞 Did，後方動詞必須還原為原形 visit；第二格以對等連接詞 and 連接過去式 stayed，故須填過去式 read（三態同形 read-read-read，過去式讀作 /rɛd/）。",
       "optionAnalysis": {
-        "A": "助動詞 Did 後方不可再接過去式 visited。",
-        "B": "Did 後接原形 visit，答句與 stayed 並列使用過去式 read，完全正確。",
+        "A": "Did 後接原形 visit，答句與 stayed 並列使用過去式 read，完全正確。",
+        "B": "助動詞 Did 後方不可再接過去式 visited。",
         "C": "reading 缺少 Be 動詞，無法與 stayed 平行連接。",
         "D": "Did 後不可接 visited，且 reads 為現在式三單，與過去時間 last Sunday 不符。"
       },
@@ -2040,7 +2643,7 @@
         },
         {
           "key": "B",
-          "text": "will drive"
+          "text": "drove"
         },
         {
           "key": "C",
@@ -2048,16 +2651,16 @@
         },
         {
           "key": "D",
-          "text": "drove"
+          "text": "will drive"
         }
       ],
-      "answer": "D",
-      "explanation": "正確答案為 (D) drove。雖然句中出現 for twenty years，但後半句指出 「and now he enjoys growing vegetables（現在他享受在院子種菜）」，顯示開計程車的二十年已於退休後結束、與現在切斷，故應使用過去簡單式 drove。",
+      "answer": "B",
+      "explanation": "正確答案為 (B) drove。雖然句中出現 for twenty years，但後半句指出 「and now he enjoys growing vegetables（現在他享受在院子種菜）」，顯示開計程車的二十年已於退休後結束、與現在切斷，故應使用過去簡單式 drove。",
       "optionAnalysis": {
         "A": "drives 表現在仍持續開計程車，與已退休專心種菜的對照語意不符。",
-        "B": "will drive 表未來計畫，與過去二十年經歷矛盾。",
+        "B": "drove 表過去持續過一段時間但現已結束的經歷，為會考高頻陷阱題正解。",
         "C": "is driving 表此刻正在開車，不合文意。",
-        "D": "drove 表過去持續過一段時間但現已結束的經歷，為會考高頻陷阱題正解。"
+        "D": "will drive 表未來計畫，與過去二十年經歷矛盾。"
       },
       "audit_status": "verified"
     },
@@ -2200,11 +2803,11 @@
       "options": [
         {
           "key": "A",
-          "text": "and"
+          "text": "or"
         },
         {
           "key": "B",
-          "text": "or"
+          "text": "and"
         },
         {
           "key": "C",
@@ -2215,11 +2818,11 @@
           "text": "but"
         }
       ],
-      "answer": "B",
-      "explanation": "正確答案為 (B) or。「祈使句, or + S + will/might + 原V」表示「……，否則你就會……」。句意為「現在立刻穿上保暖外套，否則你在這陣寒風中可能會感冒」，呈現未照做就會發生的負面後果，故選 or。(A) and 則用於「照做就會得到正面結果」。",
+      "answer": "A",
+      "explanation": "正確答案為 (A) or。「祈使句, or + S + will/might + 原V」表示「……，否則你就會……」。句意為「現在立刻穿上保暖外套，否則你在這陣寒風中可能會感冒」，呈現未照做就會發生的負面後果，故選 or。(B) and 則用於「照做就會得到正面結果」。",
       "optionAnalysis": {
-        "A": "祈使句加 and 表示「……就會（正面結果）」，與感冒的負面後果相反。",
-        "B": "祈使句加 or 表示「……否則就會（負面後果）」，完全契合提醒穿外套的語意。",
+        "A": "祈使句加 or 表示「……否則就會（負面後果）」，完全契合提醒穿外套的語意。",
+        "B": "祈使句加 and 表示「……就會（正面結果）」，與感冒的負面後果相反。",
         "C": "so 表示因此，穿外套不會導致感冒。",
         "D": "but 表示但是，無法與祈使句構成條件警告句型。"
       },
@@ -2421,11 +3024,11 @@
       "options": [
         {
           "key": "A",
-          "text": "set"
+          "text": "were setting"
         },
         {
           "key": "B",
-          "text": "will set"
+          "text": "set"
         },
         {
           "key": "C",
@@ -2433,16 +3036,16 @@
         },
         {
           "key": "D",
-          "text": "were setting"
+          "text": "will set"
         }
       ],
-      "answer": "D",
-      "explanation": "正確答案為 (D) were setting。While 強調一段持續的時間，當描述兩件事在過去「同時持續進行」時（媽媽正在煮湯的同時，我們正在擺餐桌），兩邊子句皆使用過去進行式最為貼切。主詞 my brother and I 為複數，故選 were setting。",
+      "answer": "A",
+      "explanation": "正確答案為 (A) were setting。While 強調一段持續的時間，當描述兩件事在過去「同時持續進行」時（媽媽正在煮湯的同時，我們正在擺餐桌），兩邊子句皆使用過去進行式最為貼切。主詞 my brother and I 為複數，故選 were setting。",
       "optionAnalysis": {
-        "A": "set（過去式）多用於瞬間打斷的短動作，不如 were setting 表達平行進行感。",
-        "B": "will set 為未來式，與過去語境衝突。",
+        "A": "were setting 與 While Mom was preparing 構成過去雙動作同時進行結構。",
+        "B": "set（過去式）多用於瞬間打斷的短動作，不如 were setting 表達平行進行感。",
         "C": "are setting 為現在進行式，與前句 was preparing 時態不一致。",
-        "D": "were setting 與 While Mom was preparing 構成過去雙動作同時進行結構。"
+        "D": "will set 為未來式，與過去語境衝突。"
       },
       "audit_status": "verified"
     },
@@ -2587,11 +3190,11 @@
       "options": [
         {
           "key": "A",
-          "text": "close"
+          "text": "to close"
         },
         {
           "key": "B",
-          "text": "to close"
+          "text": "close"
         },
         {
           "key": "C",
@@ -2602,11 +3205,11 @@
           "text": "closed"
         }
       ],
-      "answer": "B",
-      "explanation": "正確答案為 (B) to close。remember to V 表示「記得去做某件尚未發生的事」，題意為「離開實驗室前，請記得去關上所有窗戶」，動作尚未執行，故用不定詞 to close。(C) remember closing 則表示「記得曾經關過窗戶（過去已做）」，不合提醒語境。",
+      "answer": "A",
+      "explanation": "正確答案為 (A) to close。remember to V 表示「記得去做某件尚未發生的事」，題意為「離開實驗室前，請記得去關上所有窗戶」，動作尚未執行，故用不定詞 to close。(C) remember closing 則表示「記得曾經關過窗戶（過去已做）」，不合提醒語境。",
       "optionAnalysis": {
-        "A": "remember 後方不可直接接原形動詞 close。",
-        "B": "remember to V 表示記得去做還沒做的動作，完全契合離開前的叮嚀。",
+        "A": "remember to V 表示記得去做還沒做的動作，完全契合離開前的叮嚀。",
+        "B": "remember 後方不可直接接原形動詞 close。",
         "C": "remember V-ing 表示記得過去曾做過的事，與本句尚未離開的提醒不符。",
         "D": "closed 為過去式或過去分詞，無法作 remember 的受詞。"
       },
@@ -2650,20 +3253,20 @@
         },
         {
           "key": "C",
-          "text": "speaking"
+          "text": "spoke"
         },
         {
           "key": "D",
-          "text": "spoke"
+          "text": "speaking"
         }
       ],
-      "answer": "C",
-      "explanation": "正確答案為 (C) speaking。動詞 practice（練習）與 enjoy、finish、keep、mind 等相同，後方必須接動名詞（V-ing）作受詞，形成 practice speaking aloud（練習大聲朗讀）。(A) 原形、(B) 不定詞、(D) 過去式皆違反 practice 的固定動詞搭配。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) speaking。動詞 practice（練習）與 enjoy、finish、keep、mind 等相同，後方必須接動名詞（V-ing）作受詞，形成 practice speaking aloud（練習大聲朗讀）。(A) 原形、(B) 不定詞、(C) 過去式皆違反 practice 的固定動詞搭配。",
       "optionAnalysis": {
         "A": "practice 後不可直接接原形動詞 speak。",
         "B": "practice 後不可接不定詞 to speak，須留意與 plan/decide to V 區隔。",
-        "C": "practice + V-ing 為會考高頻固定搭配，故選 speaking。",
-        "D": "spoke 為過去式動詞，不可作為受詞。"
+        "C": "spoke 為過去式動詞，不可作為受詞。",
+        "D": "practice + V-ing 為會考高頻固定搭配，故選 speaking。"
       },
       "audit_status": "verified"
     },
@@ -2980,20 +3583,20 @@
         },
         {
           "key": "C",
-          "text": "built"
+          "text": "building"
         },
         {
           "key": "D",
-          "text": "building"
+          "text": "built"
         }
       ],
-      "answer": "D",
-      "explanation": "正確答案為 (D) building。人當主詞表達花時間做某事時，固定句型為 「S(人) + spend + 時間／金錢 + (in) + V-ing」。介系詞 in 常省略，但後方動詞仍須保持動名詞形式 building，不可誤用不定詞 to build。",
+      "answer": "C",
+      "explanation": "正確答案為 (C) building。人當主詞表達花時間做某事時，固定句型為 「S(人) + spend + 時間／金錢 + (in) + V-ing」。介系詞 in 常省略，但後方動詞仍須保持動名詞形式 building，不可誤用不定詞 to build。",
       "optionAnalysis": {
         "A": "spend 後方不可接原形動詞 build。",
         "B": "受 It takes... to V 干擾而誤選 to build，spend 須配 V-ing。",
-        "C": "built 為過去式或過去分詞，不符主動動名詞結構。",
-        "D": "spend + 時間 + V-ing 為必考固定結構，故選 building。"
+        "C": "spend + 時間 + V-ing 為必考固定結構，故選 building。",
+        "D": "built 為過去式或過去分詞，不符主動動名詞結構。"
       },
       "audit_status": "verified"
     },
@@ -3420,7 +4023,7 @@
         },
         {
           "key": "B",
-          "text": "the fastest"
+          "text": "much faster"
         },
         {
           "key": "C",
@@ -3428,16 +4031,16 @@
         },
         {
           "key": "D",
-          "text": "much faster"
+          "text": "the fastest"
         }
       ],
-      "answer": "D",
-      "explanation": "正確答案為 (D) much faster。句中有比較指標 than，且 fast 為單音節副詞，比較級為 faster；修飾比較級表「……得多」須使用 much、a lot、even 或 far，絕不可使用 very（very 只能修飾原級）。",
+      "answer": "B",
+      "explanation": "正確答案為 (B) much faster。句中有比較指標 than，且 fast 為單音節副詞，比較級為 faster；修飾比較級表「……得多」須使用 much、a lot、even 或 far，絕不可使用 very（very 只能修飾原級）。",
       "optionAnalysis": {
         "A": "very 僅可修飾原級（very fast），不可修飾比較級 faster。",
-        "B": "the fastest 為最高級，不可與兩者比較的 than 並用。",
+        "B": "much 正確修飾單音節比較級 faster，搭配 than 語法完全無誤。",
         "C": "fast 為單音節詞，比較級應加 -er 為 faster，而非 more fast。",
-        "D": "much 正確修飾單音節比較級 faster，搭配 than 語法完全無誤。"
+        "D": "the fastest 為最高級，不可與兩者比較的 than 並用。"
       },
       "audit_status": "verified"
     },
@@ -3639,7 +4242,7 @@
         },
         {
           "key": "B",
-          "text": "run; breathing"
+          "text": "ran; breathed"
         },
         {
           "key": "C",
@@ -3647,16 +4250,16 @@
         },
         {
           "key": "D",
-          "text": "ran; breathed"
+          "text": "run; breathing"
         }
       ],
-      "answer": "B",
-      "explanation": "正確答案為 (B) run; breathing。使役動詞 make（要求／使）後方接「受詞 + 原形動詞」，不可加 to，故第一格選 run；感官動詞 hear 後方接「受詞 + 原形 V 或 V-ing（強調當下正在進行）」，聽見隊員喘氣的進行狀態用 breathing 最為生動，故選 (B)。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) run; breathing。使役動詞 make（要求／使）後方接「受詞 + 原形動詞」，不可加 to，故第一格選 run；感官動詞 hear 後方接「受詞 + 原形 V 或 V-ing（強調當下正在進行）」，聽見隊員喘氣的進行狀態用 breathing 最為生動，故選 (D)。",
       "optionAnalysis": {
         "A": "主動語態的使役動詞 make 後方不可加 to。",
-        "B": "make + O + 原V（run）與 hear + O + V-ing（breathing）兩格皆完全正確。",
+        "B": "使役與感官動詞受詞補語不可使用過去式動詞。",
         "C": "make 後不可接 running，且 hear 後不可接不定詞 to breathe。",
-        "D": "使役與感官動詞受詞補語不可使用過去式動詞。"
+        "D": "make + O + 原V（run）與 hear + O + V-ing（breathing）兩格皆完全正確。"
       },
       "audit_status": "verified"
     },
@@ -4077,7 +4680,7 @@
         },
         {
           "key": "B",
-          "text": "for; since"
+          "text": "for; from"
         },
         {
           "key": "C",
@@ -4085,16 +4688,16 @@
         },
         {
           "key": "D",
-          "text": "for; from"
+          "text": "for; since"
         }
       ],
-      "answer": "B",
-      "explanation": "正確答案為 (B) for; since。現在完成式中，介系詞 for 後方接「一段時間長度（more than fifteen years）」；since 後方接「過去的起始時間點（2010）」。掌握「for + 長度、since + 起點」即可零失誤辨識。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) for; since。現在完成式中，介系詞 for 後方接「一段時間長度（more than fifteen years）」；since 後方接「過去的起始時間點（2010）」。掌握「for + 長度、since + 起點」即可零失誤辨識。",
       "optionAnalysis": {
         "A": "since 與 for 的位置剛好顛倒。",
-        "B": "for 接一段時間（十五年多），since 接起點年份（2010），完全正確。",
+        "B": "from 2010 無法取代 since 作為現在完成式持續至今的起點標記。",
         "C": "during 通常不與現在完成式連用表達持續至今的時間長度。",
-        "D": "from 2010 無法取代 since 作為現在完成式持續至今的起點標記。"
+        "D": "for 接一段時間（十五年多），since 接起點年份（2010），完全正確。"
       },
       "audit_status": "verified"
     },
@@ -4132,7 +4735,7 @@
         },
         {
           "key": "B",
-          "text": "went to"
+          "text": "has gone to"
         },
         {
           "key": "C",
@@ -4140,16 +4743,16 @@
         },
         {
           "key": "D",
-          "text": "has gone to"
+          "text": "went to"
         }
       ],
-      "answer": "D",
-      "explanation": "正確答案為 (D) has gone to。由「Where is your older brother?」與 「He won't be back until Sunday（星期天前不會回來）」可知哥哥「去了台東、人現在還沒回來」，故必須使用 has gone to。(A) has been to 表「去過且已回來」；(C) has been in 後常須接一段時間。",
+      "answer": "B",
+      "explanation": "正確答案為 (B) has gone to。由「Where is your older brother?」與 「He won't be back until Sunday（星期天前不會回來）」可知哥哥「去了台東、人現在還沒回來」，故必須使用 has gone to。(A) has been to 表「去過且已回來」；(C) has been in 後常須接一段時間。",
       "optionAnalysis": {
         "A": "has been to 表示曾經去過而且人已經回來，與星期天前不回來矛盾。",
-        "B": "went to 僅交代過去動作，不如 has gone to 清楚表達「現在人仍在外地」。",
+        "B": "has gone to 表示已經前往某地、目前人不在說話現場，完全符合語境。",
         "C": "has been in 表示待在某地多長一段時間，句中未提供時間長度。",
-        "D": "has gone to 表示已經前往某地、目前人不在說話現場，完全符合語境。"
+        "D": "went to 僅交代過去動作，不如 has gone to 清楚表達「現在人仍在外地」。"
       },
       "audit_status": "verified"
     },
@@ -4188,7 +4791,7 @@
         },
         {
           "key": "B",
-          "text": "was built"
+          "text": "is building"
         },
         {
           "key": "C",
@@ -4196,16 +4799,16 @@
         },
         {
           "key": "D",
-          "text": "is building"
+          "text": "was built"
         }
       ],
-      "answer": "B",
-      "explanation": "正確答案為 (B) was built。先判斷主詞與動詞關係：主詞「這座古老木造廟宇（temple）」無法自己蓋自己，屬於「被建造」的被動語態；再看時間副詞 over two hundred years ago（兩百多年前），須採過去簡單式被動 was/were + V-pp，單數主詞選 was built。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) was built。先判斷主詞與動詞關係：主詞「這座古老木造廟宇（temple）」無法自己蓋自己，屬於「被建造」的被動語態；再看時間副詞 over two hundred years ago（兩百多年前），須採過去簡單式被動 was/were + V-pp，單數主詞選 was built。",
       "optionAnalysis": {
         "A": "built 為主動過去式，廟宇無法主動建造。",
-        "B": "was built 同時符合過去時間點與單數主詞被動結構，完全正確。",
+        "B": "is building 為主動現在進行式，時態與語態皆錯。",
         "C": "has built 為主動完成式，既違反被動語意也不符明確過去時間。",
-        "D": "is building 為主動現在進行式，時態與語態皆錯。"
+        "D": "was built 同時符合過去時間點與單數主詞被動結構，完全正確。"
       },
       "audit_status": "verified"
     },
@@ -4303,20 +4906,20 @@
         },
         {
           "key": "C",
-          "text": "have been planted"
+          "text": "will be planted"
         },
         {
           "key": "D",
-          "text": "will be planted"
+          "text": "have been planted"
         }
       ],
-      "answer": "C",
-      "explanation": "正確答案為 (C) have been planted。由「since the city started... in 2021」鎖定時態為現在完成式；主詞 More than five hundred trees（超過五百棵樹）是「被種植」的對象，須結合完成式與被動語態「have/has + been + V-pp」，複數主詞選 have been planted。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) have been planted。由「since the city started... in 2021」鎖定時態為現在完成式；主詞 More than five hundred trees（超過五百棵樹）是「被種植」的對象，須結合完成式與被動語態「have/has + been + V-pp」，複數主詞選 have been planted。",
       "optionAnalysis": {
         "A": "have planted 為主動語態，樹木無法自己種植。",
         "B": "were planting 為過去進行主動，與 since 引導的完成式結構不符。",
-        "C": "have been planted 完美結合現在完成式與被動語態，為國九必考高階題。",
-        "D": "will be planted 為未來被動，與 since 2021 的已完成成果不符。"
+        "C": "will be planted 為未來被動，與 since 2021 的已完成成果不符。",
+        "D": "have been planted 完美結合現在完成式與被動語態，為國九必考高階題。"
       },
       "audit_status": "verified"
     },
@@ -4797,7 +5400,7 @@
         },
         {
           "key": "B",
-          "text": "who"
+          "text": "whose"
         },
         {
           "key": "C",
@@ -4805,16 +5408,16 @@
         },
         {
           "key": "D",
-          "text": "whose"
+          "text": "who"
         }
       ],
-      "answer": "B",
-      "explanation": "正確答案為 (B) who。先找先行詞為人（The woman），再檢視關係子句「______ just walked...」缺少主詞，因此必須填入指人的「主格」關係代名詞 who（或 that）。(A) which 指物；(C) whom 為受格不可當主詞；(D) whose 為所有格後方須接名詞。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) who。先找先行詞為人（The woman），再檢視關係子句「______ just walked...」缺少主詞，因此必須填入指人的「主格」關係代名詞 who（或 that）。(A) which 指物；(C) whom 為受格不可當主詞；(B) whose 為所有格後方須接名詞。",
       "optionAnalysis": {
         "A": "which 僅指事物或動物，不可指代人（The woman）。",
-        "B": "who 為指人的主格關係代名詞，精準擔任 walked 的主詞。",
+        "B": "whose 表所有格「……的」，後方必須接名詞而非動詞。",
         "C": "whom 為受格，不可直接置於動詞 walked 前當主詞。",
-        "D": "whose 表所有格「……的」，後方必須接名詞而非動詞。"
+        "D": "who 為指人的主格關係代名詞，精準擔任 walked 的主詞。"
       },
       "audit_status": "verified"
     },
@@ -4911,20 +5514,20 @@
         },
         {
           "key": "C",
-          "text": "has been"
+          "text": "are"
         },
         {
           "key": "D",
-          "text": "are"
+          "text": "has been"
         }
       ],
-      "answer": "D",
-      "explanation": "正確答案為 (D) are。關係子句中的動詞單複數取決於「先行詞」的單複數：本句先行詞為複數名詞 The bicycles，且主要動詞 belong 為現在簡單式，故關係子句內表被動停放狀態須用複數現在式 are（are parked）。",
+      "answer": "C",
+      "explanation": "正確答案為 (C) are。關係子句中的動詞單複數取決於「先行詞」的單複數：本句先行詞為複數名詞 The bicycles，且主要動詞 belong 為現在簡單式，故關係子句內表被動停放狀態須用複數現在式 are（are parked）。",
       "optionAnalysis": {
         "A": "is 為單數，與複數先行詞 The bicycles 不一致。",
         "B": "was 為過去單數，既不合複數先行詞亦與主要動詞 belong 時態不符。",
-        "C": "has been 為單數完成式，主詞數不一致。",
-        "D": "are 正確呼應複數先行詞 The bicycles，構成現在狀態被動 are parked。"
+        "C": "are 正確呼應複數先行詞 The bicycles，構成現在狀態被動 are parked。",
+        "D": "has been 為單數完成式，主詞數不一致。"
       },
       "audit_status": "verified"
     },
@@ -5073,7 +5676,7 @@
         },
         {
           "key": "B",
-          "text": "did he"
+          "text": "does he"
         },
         {
           "key": "C",
@@ -5081,16 +5684,16 @@
         },
         {
           "key": "D",
-          "text": "does he"
+          "text": "did he"
         }
       ],
-      "answer": "D",
-      "explanation": "正確答案為 (D) does he。句中頻率副詞 seldom（很少）、never（從不）、few、little 皆帶有「否定意義」，因此前面直述句已屬否定，後方附加問句必須用「肯定」平衡；前句動詞為現在式一般動詞 drinks，主詞 your uncle 為三單，故選 does he。",
+      "answer": "B",
+      "explanation": "正確答案為 (B) does he。句中頻率副詞 seldom（很少）、never（從不）、few、little 皆帶有「否定意義」，因此前面直述句已屬否定，後方附加問句必須用「肯定」平衡；前句動詞為現在式一般動詞 drinks，主詞 your uncle 為三單，故選 does he。",
       "optionAnalysis": {
         "A": "忽略 seldom 本身具否定意義而重複使用否定 doesn't，違反前否後肯原則。",
-        "B": "前句為現在簡單式 drinks，不應用過去式助動詞 did。",
+        "B": "前否（seldom）配後肯（does he），且助動詞與主詞代名詞完全對齊。",
         "C": "前句為一般動詞 drinks，不應用 Be 動詞 is。",
-        "D": "前否（seldom）配後肯（does he），且助動詞與主詞代名詞完全對齊。"
+        "D": "前句為現在簡單式 drinks，不應用過去式助動詞 did。"
       },
       "audit_status": "verified"
     },
@@ -5240,7 +5843,7 @@
         },
         {
           "key": "B",
-          "text": "recycle"
+          "text": "waste"
         },
         {
           "key": "C",
@@ -5248,16 +5851,16 @@
         },
         {
           "key": "D",
-          "text": "waste"
+          "text": "recycle"
         }
       ],
-      "answer": "B",
-      "explanation": "正確答案為 (B) recycle。句首轉折片語「Instead of throwing away（與其丟掉）」暗示後方動作與「丟棄」相反，且結果為「into waterproof shopping bags（變成防水購物袋）」，因此可透過上下文推知動詞為「回收再利用（recycle）」。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) recycle。句首轉折片語「Instead of throwing away（與其丟掉）」暗示後方動作與「丟棄」相反，且結果為「into waterproof shopping bags（變成防水購物袋）」，因此可透過上下文推知動詞為「回收再利用（recycle）」。",
       "optionAnalysis": {
         "A": "damage 意為破壞，與把傘布製成防水袋的正面做法相反。",
-        "B": "recycle 意為回收再造，與 Instead of throwing away 形成清晰對比。",
+        "B": "waste 意為浪費，與不丟棄舊傘的環保宗旨矛盾。",
         "C": "ignore 意為忽略，無法接 into waterproof shopping bags。",
-        "D": "waste 意為浪費，與不丟棄舊傘的環保宗旨矛盾。"
+        "D": "recycle 意為回收再造，與 Instead of throwing away 形成清晰對比。"
       },
       "audit_status": "verified"
     },
@@ -6012,20 +6615,20 @@
         },
         {
           "key": "C",
-          "text": "It was unforgettable, even though it rained on Saturday night."
+          "text": "No, I don't like buying tents online."
         },
         {
           "key": "D",
-          "text": "No, I don't like buying tents online."
+          "text": "It was unforgettable, even though it rained on Saturday night."
         }
       ],
-      "answer": "C",
-      "explanation": "正確答案為 (C) It was unforgettable, even though it rained on Saturday night.。播音詢問「上週末在南投的班級露營旅行怎麼樣（How was...）」，回應須使用過去式表達心得評價，「非常難忘（It was unforgettable）」最符合語境。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) It was unforgettable, even though it rained on Saturday night.。播音詢問「上週末在南投的班級露營旅行怎麼樣（How was...）」，回應須使用過去式表達心得評價，「非常難忘（It was unforgettable）」最符合語境。",
       "optionAnalysis": {
         "A": "使用未來式回答明天出發時間，與上週末已結束的旅行時態衝突。",
         "B": "回答地點位置，未評價旅行體驗。",
-        "C": "以過去式 It was unforgettable 精準回應對露營活動的感受。",
-        "D": "答非所問且使用 Yes/No 回應 How 問句。"
+        "C": "答非所問且使用 Yes/No 回應 How 問句。",
+        "D": "以過去式 It was unforgettable 精準回應對露營活動的感受。"
       },
       "audit_status": "verified"
     },
@@ -6117,7 +6720,7 @@
         },
         {
           "key": "B",
-          "text": "Not at all. Sorry for bothering you."
+          "text": "I mind doing homework on Sundays."
         },
         {
           "key": "C",
@@ -6125,16 +6728,16 @@
         },
         {
           "key": "D",
-          "text": "I mind doing homework on Sundays."
+          "text": "Not at all. Sorry for bothering you."
         }
       ],
-      "answer": "B",
-      "explanation": "正確答案為 (B) Not at all. Sorry for bothering you.。「Would you mind + V-ing?」意為「你介意……嗎？」，答應對方請求（表示「不介意」）必須說「Not at all. / Of course not. / No, not at all.」，切忌說 Yes（那代表「我介意／不願意」）。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) Not at all. Sorry for bothering you.。「Would you mind + V-ing?」意為「你介意……嗎？」，答應對方請求（表示「不介意」）必須說「Not at all. / Of course not. / No, not at all.」，切忌說 Yes（那代表「我介意／不願意」）。",
       "optionAnalysis": {
         "A": "Yes 表示介意，且後方 turn it up louder 與降低音量要求相反。",
-        "B": "Not at all 表示「一點也不介意」，並禮貌致歉，是會考高頻必考應答。",
+        "B": "生硬重複字面 mind，未回應調小手機音量的請求。",
         "C": "誤把問題聽成是否買了新手機，語意離題。",
-        "D": "生硬重複字面 mind，未回應調小手機音量的請求。"
+        "D": "Not at all 表示「一點也不介意」，並禮貌致歉，是會考高頻必考應答。"
       },
       "audit_status": "verified"
     },
@@ -6227,7 +6830,7 @@
         },
         {
           "key": "B",
-          "text": "I have two brothers and one younger sister."
+          "text": "Not yet, but my friends told me it is worth the wait."
         },
         {
           "key": "C",
@@ -6235,16 +6838,16 @@
         },
         {
           "key": "D",
-          "text": "Not yet, but my friends told me it is worth the wait."
+          "text": "I have two brothers and one younger sister."
         }
       ],
-      "answer": "D",
-      "explanation": "正確答案為 (D) Not yet, but my friends told me it is worth the wait.。播音以「Have you ever tried...（你曾經吃過……嗎？）」詢問個人經驗，「Not yet（還沒），但朋友說很值得排隊」精準回應未曾體驗的狀態。",
+      "answer": "B",
+      "explanation": "正確答案為 (B) Not yet, but my friends told me it is worth the wait.。播音以「Have you ever tried...（你曾經吃過……嗎？）」詢問個人經驗，「Not yet（還沒），但朋友說很值得排隊」精準回應未曾體驗的狀態。",
       "optionAnalysis": {
         "A": "回答睡覺習慣，與吃芒果冰經驗完全無關。",
-        "B": "誤把助動詞 Have you 當成詢問擁有幾個兄弟姊妹。",
+        "B": "Not yet 精準對應現在完成式經驗問句，且後句自然銜接排隊名店話題。",
         "C": "談論下雪天氣，離題。",
-        "D": "Not yet 精準對應現在完成式經驗問句，且後句自然銜接排隊名店話題。"
+        "D": "誤把助動詞 Have you 當成詢問擁有幾個兄弟姊妹。"
       },
       "audit_status": "verified"
     },
@@ -6447,7 +7050,7 @@
         },
         {
           "key": "B",
-          "text": "Because there is heavy rain near Miaoli."
+          "text": "Because the driver arrived late."
         },
         {
           "key": "C",
@@ -6455,16 +7058,16 @@
         },
         {
           "key": "D",
-          "text": "Because the driver arrived late."
+          "text": "Because there is heavy rain near Miaoli."
         }
       ],
-      "answer": "B",
-      "explanation": "正確答案為 (B) Because there is heavy rain near Miaoli.。對話中男站務員明確說道：「that train is delayed by twenty minutes because of heavy rain near Miaoli.（因為苗栗附近下大雨，該班列車延誤二十分鐘）」，與選項 (B) 完全符合。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) Because there is heavy rain near Miaoli.。對話中男站務員明確說道：「that train is delayed by twenty minutes because of heavy rain near Miaoli.（因為苗栗附近下大雨，該班列車延誤二十分鐘）」，與選項 (D) 完全符合。",
       "optionAnalysis": {
         "A": "對話提到可至櫃檯補差額，櫃檯並未關閉。",
-        "B": "直接對應原文 because of heavy rain near Miaoli。",
+        "B": "對話未提及司機遲到。",
         "C": "對話未提及第二月台正在維修。",
-        "D": "對話未提及司機遲到。"
+        "D": "直接對應原文 because of heavy rain near Miaoli。"
       },
       "audit_status": "verified"
     },
@@ -6506,20 +7109,20 @@
         },
         {
           "key": "C",
-          "text": "Take a taxi directly to Miaoli."
+          "text": "Pay fifty dollars more to take the 9:30 express train."
         },
         {
           "key": "D",
-          "text": "Pay fifty dollars more to take the 9:30 express train."
+          "text": "Take a taxi directly to Miaoli."
         }
       ],
-      "answer": "D",
-      "explanation": "正確答案為 (D) Pay fifty dollars more to take the 9:30 express train.。對話結尾女士表示「That sounds much better. I will upgrade my ticket right now!（那聽起來好多了，我現在就去升級車票！）」，呼應站務員建議補 50 元改搭九點半自強號。",
+      "answer": "C",
+      "explanation": "正確答案為 (C) Pay fifty dollars more to take the 9:30 express train.。對話結尾女士表示「That sounds much better. I will upgrade my ticket right now!（那聽起來好多了，我現在就去升級車票！）」，呼應站務員建議補 50 元改搭九點半自強號。",
       "optionAnalysis": {
         "A": "她改搭快車正是為了趕上十一點的會議，並未取消。",
         "B": "她決定升級改搭自強號，而非續等延誤的區間車。",
-        "C": "對話完全未提及改搭計程車。",
-        "D": "精準推論她將前往櫃檯補 50 元差額改搭九點半自強號。"
+        "C": "精準推論她將前往櫃檯補 50 元差額改搭九點半自強號。",
+        "D": "對話完全未提及改搭計程車。"
       },
       "audit_status": "verified"
     },
@@ -6672,20 +7275,20 @@
         },
         {
           "key": "C",
-          "text": "NT$1,000."
+          "text": "NT$1,200."
         },
         {
           "key": "D",
-          "text": "NT$1,200."
+          "text": "NT$1,000."
         }
       ],
-      "answer": "C",
-      "explanation": "正確答案為 (C) NT$1,000.。對話說明原價每人 600 元（six hundred dollars per person），男士與姊妹共兩人報名，原總價為 600 × 2 = 1,200 元；再扣除兩人同行總額折抵 200 元（two-hundred-dollar group discount off the total），實付 1,200 - 200 = 1,000 元。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) NT$1,000.。對話說明原價每人 600 元（six hundred dollars per person），男士與姊妹共兩人報名，原總價為 600 × 2 = 1,200 元；再扣除兩人同行總額折抵 200 元（two-hundred-dollar group discount off the total），實付 1,200 - 200 = 1,000 元。",
       "optionAnalysis": {
         "A": "誤算為單人扣 200 元，忽略共有兩人參加。",
         "B": "600 元僅為單人原價。",
-        "C": "600 × 2 - 200 = 1,000 元，計算完全正確。",
-        "D": "1,200 元為兩人原價，忘記扣除同行折扣 200 元。"
+        "C": "1,200 元為兩人原價，忘記扣除同行折扣 200 元。",
+        "D": "600 × 2 - 200 = 1,000 元，計算完全正確。"
       },
       "audit_status": "verified"
     },
@@ -7322,7 +7925,7 @@
         },
         {
           "key": "B",
-          "text": "Paying single-ride fares for the two adults (son rides free)."
+          "text": "Buying two 2-Day All-In Passes."
         },
         {
           "key": "C",
@@ -7330,16 +7933,16 @@
         },
         {
           "key": "D",
-          "text": "Buying two 2-Day All-In Passes."
+          "text": "Paying single-ride fares for the two adults (son rides free)."
         }
       ],
-      "answer": "B",
-      "explanation": "正確答案為 (B) Paying single-ride fares for the two adults (son rides free).。留意隱藏關鍵註記「Children under 6 ride free with a paying adult（六歲以下兒童免費）」！四歲兒子免費，兩位成人單程合計 220 × 2 = NT$440，比週末家庭套票 NT$480 還便宜 40 元！(C) 180×2 + 渡輪至少 100 = 460+；(D) 420×2 = 840。故選 (B)。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) Paying single-ride fares for the two adults (son rides free).。留意隱藏關鍵註記「Children under 6 ride free with a paying adult（六歲以下兒童免費）」！四歲兒子免費，兩位成人單程合計 220 × 2 = NT$440，比週末家庭套票 NT$480 還便宜 40 元！(C) 180×2 + 渡輪至少 100 = 460+；(B) 420×2 = 840。故選 (D)。",
       "optionAnalysis": {
         "A": "家庭套票 480 元，反而比兩位成人單買（440 元）貴 40 元。",
-        "B": "四歲孩童免費，兩位成人單程合計僅 440 元，最省錢。",
+        "B": "兩張二日券高達 840 元，最不划算。",
         "C": "兩張一日券 360 元加兩位成人渡輪至少 100 元（單趟 50×2），總計至少 460 元。",
-        "D": "兩張二日券高達 840 元，最不划算。"
+        "D": "四歲孩童免費，兩位成人單程合計僅 440 元，最省錢。"
       },
       "audit_status": "verified"
     },
@@ -7430,7 +8033,7 @@
         },
         {
           "key": "B",
-          "text": "The cake will need to be baked in an oven."
+          "text": "The mug cake will become hard or tough."
         },
         {
           "key": "C",
@@ -7438,16 +8041,16 @@
         },
         {
           "key": "D",
-          "text": "The mug cake will become hard or tough."
+          "text": "The cake will need to be baked in an oven."
         }
       ],
-      "answer": "D",
-      "explanation": "正確答案為 (D) The mug cake will become hard or tough.。步驟 2 提醒「do NOT overmix, or the cake will turn tough（勿過度攪拌否則蛋糕會變硬韌）」，對照表亦指出加熱過久會導致中心變硬，故選 (D)。",
+      "answer": "B",
+      "explanation": "正確答案為 (B) The mug cake will become hard or tough.。步驟 2 提醒「do NOT overmix, or the cake will turn tough（勿過度攪拌否則蛋糕會變硬韌）」，對照表亦指出加熱過久會導致中心變硬，故選 (B)。",
       "optionAnalysis": {
         "A": "原文並未說會失去檸檬香氣。",
-        "B": "本食譜專為無烤箱者設計，不須再進烤箱。",
+        "B": "精準綜合步驟 2（turn tough）與表格提醒（中心變硬）。",
         "C": "蜂蜜不會因加熱變成楓糖漿，楓糖漿是給幼兒食用的替代品。",
-        "D": "精準綜合步驟 2（turn tough）與表格提醒（中心變硬）。"
+        "D": "本食譜專為無烤箱者設計，不須再進烤箱。"
       },
       "audit_status": "verified"
     },
@@ -7594,7 +8197,7 @@
         },
         {
           "key": "B",
-          "text": "Eco-Workshop Tent -> Butterfly House."
+          "text": "Central Fountain -> Eco-Workshop Tent."
         },
         {
           "key": "C",
@@ -7602,16 +8205,16 @@
         },
         {
           "key": "D",
-          "text": "Central Fountain -> Eco-Workshop Tent."
+          "text": "Eco-Workshop Tent -> Butterfly House."
         }
       ],
-      "answer": "B",
-      "explanation": "正確答案為 (B) Eco-Workshop Tent -> Butterfly House.。依文字還原由南往北空間軸線：Local Food Plaza（美食區）正北是 Butterfly House（蝴蝶溫室），而 Eco-Workshop Tent（手作帳篷）位於 Butterfly House 與 North Pond（北池）之間。因此從最北端的北池「往南走」，依序經過 Eco-Workshop Tent -> Butterfly House -> Local Food Plaza。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) Eco-Workshop Tent -> Butterfly House.。依文字還原由南往北空間軸線：Local Food Plaza（美食區）正北是 Butterfly House（蝴蝶溫室），而 Eco-Workshop Tent（手作帳篷）位於 Butterfly House 與 North Pond（北池）之間。因此從最北端的北池「往南走」，依序經過 Eco-Workshop Tent -> Butterfly House -> Local Food Plaza。",
       "optionAnalysis": {
         "A": "民歌舞台在噴泉西側，不在北池往美食區的直線上。",
-        "B": "由北往南順序為：北池 -> 手作帳篷 -> 蝴蝶溫室 -> 美食區，完全正確。",
+        "B": "空間順序完全顛倒且偏離東側軸線。",
         "C": "南門在整個園區最南端，不會在抵達美食區前經過。",
-        "D": "空間順序完全顛倒且偏離東側軸線。"
+        "D": "由北往南順序為：北池 -> 手作帳篷 -> 蝴蝶溫室 -> 美食區，完全正確。"
       },
       "audit_status": "verified"
     },
@@ -8034,20 +8637,20 @@
         },
         {
           "key": "C",
-          "text": "She sat quietly by his gate and read a comic book aloud to him."
+          "text": "She gave him a warm bath and brushed his fur."
         },
         {
           "key": "D",
-          "text": "She gave him a warm bath and brushed his fur."
+          "text": "She sat quietly by his gate and read a comic book aloud to him."
         }
       ],
-      "answer": "C",
-      "explanation": "正確答案為 (C) She sat quietly by his gate and read a comic book aloud to him.。第三段明確寫道：「I sat quietly beside his gate and read my comic book out loud until he finally wagged his tail and finished his whole bowl.」，直接對應選項 (C)。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) She sat quietly by his gate and read a comic book aloud to him.。第三段明確寫道：「I sat quietly beside his gate and read my comic book out loud until he finally wagged his tail and finished his whole bowl.」，直接對應選項 (D)。",
       "optionAnalysis": {
         "A": "文中未提到帶 Mochi 去公園跑步。",
         "B": "文中未提到打電話叫主人提早結束出差。",
-        "C": "與原文靜坐籠門旁朗讀漫畫書直到牠搖尾吃飯完全一致。",
-        "D": "洗澡吹毛是第一天描述的工作內容，非安撫 Mochi 的做法。"
+        "C": "洗澡吹毛是第一天描述的工作內容，非安撫 Mochi 的做法。",
+        "D": "與原文靜坐籠門旁朗讀漫畫書直到牠搖尾吃飯完全一致。"
       },
       "audit_status": "verified"
     },
@@ -8143,20 +8746,20 @@
         },
         {
           "key": "C",
-          "text": "Because Leo wore the watch during his gym class."
+          "text": "Because Grandpa put the watch on the family dog's collar."
         },
         {
           "key": "D",
-          "text": "Because Grandpa put the watch on the family dog's collar."
+          "text": "Because Leo wore the watch during his gym class."
         }
       ],
-      "answer": "D",
-      "explanation": "正確答案為 (D) Because Grandpa put the watch on the family dog's collar.。第四格揭曉笑點：家裡精力充沛的柯基犬 Bobo 脖子項圈上綁著爺爺的智慧手錶，正在後院繞圈追蝴蝶（sprinting in circles chasing butterflies），才累積出 14,500 步。",
+      "answer": "C",
+      "explanation": "正確答案為 (C) Because Grandpa put the watch on the family dog's collar.。第四格揭曉笑點：家裡精力充沛的柯基犬 Bobo 脖子項圈上綁著爺爺的智慧手錶，正在後院繞圈追蝴蝶（sprinting in circles chasing butterflies），才累積出 14,500 步。",
       "optionAnalysis": {
         "A": "象山只是 Leo 的猜測，爺爺回答 Not quite 並喝茶乘涼。",
         "B": "手錶並未故障，只是戴在奔跑的小狗身上。",
-        "C": "手錶是綁在柯基犬 Bobo 的項圈上，不是 Leo 戴的。",
-        "D": "精準掌握第四格視覺與文字反轉結局。"
+        "C": "精準掌握第四格視覺與文字反轉結局。",
+        "D": "手錶是綁在柯基犬 Bobo 的項圈上，不是 Leo 戴的。"
       },
       "audit_status": "verified"
     },
@@ -8193,7 +8796,7 @@
         },
         {
           "key": "B",
-          "text": "Bobo the corgi."
+          "text": "A neighbor."
         },
         {
           "key": "C",
@@ -8201,16 +8804,16 @@
         },
         {
           "key": "D",
-          "text": "A neighbor."
+          "text": "Bobo the corgi."
         }
       ],
-      "answer": "B",
-      "explanation": "正確答案為 (B) Bobo the corgi.。第三格爺爺笑說把手錶交給了「走得快得多的散步者（a much faster walker）」，緊接著第四格畫面帶出後院狂奔追蝴蝶的柯基犬 Bobo，兩格前後呼應。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) Bobo the corgi.。第三格爺爺笑說把手錶交給了「走得快得多的散步者（a much faster walker）」，緊接著第四格畫面帶出後院狂奔追蝴蝶的柯基犬 Bobo，兩格前後呼應。",
       "optionAnalysis": {
         "A": "Leo 是送錶的孫子，不是爺爺口中幫忙累積步數的對象。",
-        "B": "第四格直接揭曉戴著手錶狂奔的正是柯基犬 Bobo。",
+        "B": "漫畫中未出現鄰居。",
         "C": "漫畫中未出現奶奶。",
-        "D": "漫畫中未出現鄰居。"
+        "D": "第四格直接揭曉戴著手錶狂奔的正是柯基犬 Bobo。"
       },
       "audit_status": "verified"
     },
@@ -8304,7 +8907,7 @@
         },
         {
           "key": "B",
-          "text": "has filled"
+          "text": "was filled"
         },
         {
           "key": "C",
@@ -8312,16 +8915,16 @@
         },
         {
           "key": "D",
-          "text": "was filled"
+          "text": "has filled"
         }
       ],
-      "answer": "D",
-      "explanation": "正確答案為 (D) was filled。第 (1) 格主詞為「every hospital bed（每一張病床，單數）」，後方有明確被動線索「by sick patients（被生病的病患佔滿）」，且整段敘述 1918 年過去歷史，故必須使用過去簡單式單數被動 was filled。",
+      "answer": "B",
+      "explanation": "正確答案為 (B) was filled。第 (1) 格主詞為「every hospital bed（每一張病床，單數）」，後方有明確被動線索「by sick patients（被生病的病患佔滿）」，且整段敘述 1918 年過去歷史，故必須使用過去簡單式單數被動 was filled。",
       "optionAnalysis": {
         "A": "filled 為主動過去式，病床無法主動去填滿病患。",
-        "B": "has filled 為主動現在完成式，語態與時態皆錯。",
+        "B": "單數主詞 every hospital bed 搭配過去被動 was filled，完全吻合 1918 年語境。",
         "C": "is filled 為現在式，與 1918 年過去敘事時態衝突。",
-        "D": "單數主詞 every hospital bed 搭配過去被動 was filled，完全吻合 1918 年語境。"
+        "D": "has filled 為主動現在完成式，語態與時態皆錯。"
       },
       "audit_status": "verified"
     },
@@ -8415,7 +9018,7 @@
         },
         {
           "key": "B",
-          "text": "lower"
+          "text": "noisier"
         },
         {
           "key": "C",
@@ -8423,16 +9026,16 @@
         },
         {
           "key": "D",
-          "text": "noisier"
+          "text": "lower"
         }
       ],
-      "answer": "B",
-      "explanation": "正確答案為 (B) lower。對應折線圖第 4 週高峰（peak）：City A 高達 260 人，而 City B 僅 60 人，因此 City B 的高峰遠「低於（much lower than）」City A，也因此醫護人員得以從容照護病患。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) lower。對應折線圖第 4 週高峰（peak）：City A 高達 260 人，而 City B 僅 60 人，因此 City B 的高峰遠「低於（much lower than）」City A，也因此醫護人員得以從容照護病患。",
       "optionAnalysis": {
         "A": "higher 與折線圖數據（60 vs 260）完全相反。",
-        "B": "lower 精準反映圖表中 City B 高峰（60）遠低於 City A（260）。",
+        "B": "noisier 意為更吵雜，與醫療曲線數據無關。",
         "C": "faster 形容速度，不適合形容曲線峰值高度。",
-        "D": "noisier 意為更吵雜，與醫療曲線數據無關。"
+        "D": "lower 精準反映圖表中 City B 高峰（60）遠低於 City A（260）。"
       },
       "audit_status": "verified"
     },
@@ -8530,20 +9133,20 @@
         },
         {
           "key": "C",
-          "text": "has hidden"
+          "text": "will hide"
         },
         {
           "key": "D",
-          "text": "will hide"
+          "text": "has hidden"
         }
       ],
-      "answer": "C",
-      "explanation": "正確答案為 (C) has hidden。句首明確時間線索「For the past two months（在過去這兩個月以來）」標示動作從兩個月前持續到母親節前夕，標準搭配現在完成式（have/has + V-pp）。主詞 fourteen-year-old Hannah 為三單，故選 has hidden。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) has hidden。句首明確時間線索「For the past two months（在過去這兩個月以來）」標示動作從兩個月前持續到母親節前夕，標準搭配現在完成式（have/has + V-pp）。主詞 fourteen-year-old Hannah 為三單，故選 has hidden。",
       "optionAnalysis": {
         "A": "hides 為現在簡單式，無法搭配 For the past two months 表持續兩個月至今。",
         "B": "was hiding 為過去進行式，缺少過去特定時間點。",
-        "C": "For the past two months 配三單現在完成式 has hidden，完全正確。",
-        "D": "will hide 為未來式，與過去兩個月時間矛盾。"
+        "C": "will hide 為未來式，與過去兩個月時間矛盾。",
+        "D": "For the past two months 配三單現在完成式 has hidden，完全正確。"
       },
       "audit_status": "verified"
     },
@@ -9077,20 +9680,20 @@
         },
         {
           "key": "C",
-          "text": "About 3 kilometers."
+          "text": "About 8 kilometers."
         },
         {
           "key": "D",
-          "text": "About 8 kilometers."
+          "text": "About 3 kilometers."
         }
       ],
-      "answer": "C",
-      "explanation": "正確答案為 (C) About 3 kilometers.。第二段明確說明科學家破譯的距離密碼：「about one second of dancing equals one kilometer of flight!（約一秒鐘的擺尾舞等同飛行一公里）」，因此擺尾約三秒代表花田距離蜂巢約三公里。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) About 3 kilometers.。第二段明確說明科學家破譯的距離密碼：「about one second of dancing equals one kilometer of flight!（約一秒鐘的擺尾舞等同飛行一公里）」，因此擺尾約三秒代表花田距離蜂巢約三公里。",
       "optionAnalysis": {
         "A": "一秒等於一公里而非一百公尺，故三秒不是三百公尺。",
         "B": "一公里對應一秒，而非三秒。",
-        "C": "依「1 秒 = 1 公里」換算，3 秒即約 3 公里，精準正確。",
-        "D": "8 源自 figure-eight（八字形），為數字干擾陷阱。"
+        "C": "8 源自 figure-eight（八字形），為數字干擾陷阱。",
+        "D": "依「1 秒 = 1 公里」換算，3 秒即約 3 公里，精準正確。"
       },
       "audit_status": "verified"
     },
@@ -9236,7 +9839,7 @@
         },
         {
           "key": "B",
-          "text": "English helps Icelandic people connect with the international world."
+          "text": "Young Icelanders dislike speaking their mother tongue."
         },
         {
           "key": "C",
@@ -9244,16 +9847,16 @@
         },
         {
           "key": "D",
-          "text": "Young Icelanders dislike speaking their mother tongue."
+          "text": "English helps Icelandic people connect with the international world."
         }
       ],
-      "answer": "B",
-      "explanation": "正確答案為 (B) English helps Icelandic people connect with the international world.。使用國九「雙篇立場對比矩陣」檢查共同前提：Text A 稱英語是「a practical bridge that keeps a small island nation connected to the modern world」，Text B 首句也承認「Nobody denies that English opens international doors（沒人否認英語開啟國際大門）」，故兩者共同認同英語的國際連結價值。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) English helps Icelandic people connect with the international world.。使用國九「雙篇立場對比矩陣」檢查共同前提：Text A 稱英語是「a practical bridge that keeps a small island nation connected to the modern world」，Text B 首句也承認「Nobody denies that English opens international doors（沒人否認英語開啟國際大門）」，故兩者共同認同英語的國際連結價值。",
       "optionAnalysis": {
         "A": "Text A 肯定線上資源，Text B 也只主張開發冰島語數位工具，而非全面禁止影片。",
-        "B": "兩篇文章皆明確肯定英語有助冰島走向國際，為標準雙篇共識題正解。",
+        "B": "Text A 明確否認（does not mean we dislike our mother tongue）。",
         "C": "兩篇皆未提出「五年內徹底消失」的時間預測。",
-        "D": "Text A 明確否認（does not mean we dislike our mother tongue）。"
+        "D": "兩篇文章皆明確肯定英語有助冰島走向國際，為標準雙篇共識題正解。"
       },
       "audit_status": "verified"
     },
@@ -9345,7 +9948,7 @@
         },
         {
           "key": "B",
-          "text": "Building more museums to display old Icelandic books."
+          "text": "Creating Icelandic AI tools, subtitles, and apps for young people."
         },
         {
           "key": "C",
@@ -9353,16 +9956,16 @@
         },
         {
           "key": "D",
-          "text": "Creating Icelandic AI tools, subtitles, and apps for young people."
+          "text": "Building more museums to display old Icelandic books."
         }
       ],
-      "answer": "D",
-      "explanation": "正確答案為 (D) Creating Icelandic AI tools, subtitles, and apps for young people.。Text B 結尾直接提出對策：「tech companies and the government must invest in Icelandic AI tools, subtitles, and youth apps（科技公司與政府必須投資冰島語 AI 工具、字幕與青少年應用程式）」。",
+      "answer": "B",
+      "explanation": "正確答案為 (B) Creating Icelandic AI tools, subtitles, and apps for young people.。Text B 結尾直接提出對策：「tech companies and the government must invest in Icelandic AI tools, subtitles, and youth apps（科技公司與政府必須投資冰島語 AI 工具、字幕與青少年應用程式）」。",
       "optionAnalysis": {
         "A": "她並未主張禁止小學英語課。",
-        "B": "「become a museum piece（變成博物館展品）」是她擔心的最壞結局，而非她建議的方案！",
+        "B": "直接對應 Text B 末句具體投資建議。",
         "C": "她未反對大學閱讀國際論文。",
-        "D": "直接對應 Text B 末句具體投資建議。"
+        "D": "「become a museum piece（變成博物館展品）」是她擔心的最壞結局，而非她建議的方案！"
       },
       "audit_status": "verified"
     },
@@ -9453,7 +10056,7 @@
         },
         {
           "key": "B",
-          "text": "Holds one end of a short rope and calls out obstacles ahead."
+          "text": "Records Marco's finish time at the end of the race."
         },
         {
           "key": "C",
@@ -9461,16 +10064,16 @@
         },
         {
           "key": "D",
-          "text": "Records Marco's finish time at the end of the race."
+          "text": "Holds one end of a short rope and calls out obstacles ahead."
         }
       ],
-      "answer": "B",
-      "explanation": "正確答案為 (B) Holds one end of a short rope and calls out obstacles ahead.。第二段說明領跑員（sighted guide runner）握著橘色短繩另一端，配合步伐節奏，並提前幾秒喊出路緣、水窪與急轉彎（calls out every curb, puddle, and sharp turn），與 (B) 完全相符。",
+      "answer": "D",
+      "explanation": "正確答案為 (D) Holds one end of a short rope and calls out obstacles ahead.。第二段說明領跑員（sighted guide runner）握著橘色短繩另一端，配合步伐節奏，並提前幾秒喊出路緣、水窪與急轉彎（calls out every curb, puddle, and sharp turn），與 (D) 完全相符。",
       "optionAnalysis": {
         "A": "領跑員是透過短繩與 Marco 並肩同步奔跑，而非跑在前方五十公尺。",
-        "B": "完整對應握繩與提前口頭預告障礙物的細節。",
+        "B": "文中未提及計時工作。",
         "C": "文中未提及騎腳踏車送水。",
-        "D": "文中未提及計時工作。"
+        "D": "完整對應握繩與提前口頭預告障礙物的細節。"
       },
       "audit_status": "verified"
     },
@@ -9579,6 +10182,3057 @@
         "B": "前後呼應失明後的自我封閉與透過陪跑繩重獲自由的心理轉折。",
         "C": "文中未提及他跑得比所有明眼跑者都快。",
         "D": "末句強調與夥伴並肩奔跑的意義，並非不再需要朋友。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-161",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-1",
+      "unitId": "eng-g9-u01",
+      "unitName": "連結過去與現在：現在完成式（have/has + V-pp）",
+      "type": "group",
+      "groupId": "ENG-GRP-21",
+      "groupOrder": 1,
+      "examSection": "reading_cloze",
+      "examYear": "114",
+      "examStyle": "114會考克漏字（since 引導現在完成式）",
+      "topicCluster": [
+        "tense",
+        "reading_literacy"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_grammar",
+      "tags": [
+        "克漏字",
+        "現在完成式",
+        "since子句時態搭配"
+      ],
+      "stem": "請閱讀〈城市深夜二手書店〉短文，選出第 (1) 格最適當的答案。",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "becomes"
+        },
+        {
+          "key": "B",
+          "text": "became"
+        },
+        {
+          "key": "C",
+          "text": "has become"
+        },
+        {
+          "key": "D",
+          "text": "will become"
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) has become。句首時間子句為「Since it first opened its wooden doors in 2016（自從它在 2016 年首次開門以來）」，since + 過去式子句表示從過去持續至今的狀態，主要子句必須搭配現在完成式 has become（單數主詞 the shop）。",
+      "optionAnalysis": {
+        "A": "becomes 為現在簡單式，無法表達自 2016 年持續至今的完成語意。",
+        "B": "became 為過去簡單式，無法呼應 since 引導延續至現在的時間軸。",
+        "C": "單數主詞 the shop 搭配現在完成式 has become，精準呼應 since 2016。",
+        "D": "will become 為未來式，與已從 2016 年營業至今的事實矛盾。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-162",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-1",
+      "unitId": "eng-g9-u02",
+      "unitName": "轉換視角：被動語態（各時態與助動詞被動）",
+      "type": "group",
+      "groupId": "ENG-GRP-21",
+      "groupOrder": 2,
+      "examSection": "reading_cloze",
+      "examYear": "114",
+      "examStyle": "114會考克漏字（過去被動語態）",
+      "topicCluster": [
+        "passive",
+        "tense",
+        "reading_literacy"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_grammar",
+      "tags": [
+        "克漏字",
+        "過去被動語態",
+        "by執行者線索"
+      ],
+      "stem": "請閱讀〈城市深夜二手書店〉短文，選出第 (2) 格最適當的答案。",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "wrote"
+        },
+        {
+          "key": "B",
+          "text": "has written"
+        },
+        {
+          "key": "C",
+          "text": "is writing"
+        },
+        {
+          "key": "D",
+          "text": "was written"
+        }
+      ],
+      "answer": "D",
+      "explanation": "正確答案為 (D) was written。關係代名詞 that 的先行詞為單數名詞「a handwritten note（一張手寫紙條）」，且後方有明確被動線索「by its previous owner（由前一位書主所寫）」，紙條是在過去被寫下，故應選過去簡單式被動 was written。",
+      "optionAnalysis": {
+        "A": "wrote 為主動過去式，紙條不能主動書寫。",
+        "B": "has written 為主動現在完成式，語態錯誤。",
+        "C": "is writing 為主動現在進行式，語態與時態皆不符。",
+        "D": "was written 為單數過去被動，精準對應 a handwritten note 與 by its previous owner。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-163",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-1",
+      "unitId": "eng-g8-u01",
+      "unitName": "時間的層次：過去進行式與時間副詞子句",
+      "type": "group",
+      "groupId": "ENG-GRP-21",
+      "groupOrder": 3,
+      "examSection": "reading_cloze",
+      "examYear": "114",
+      "examStyle": "114會考克漏字（while 過去進行式）",
+      "topicCluster": [
+        "tense",
+        "reading_literacy"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_grammar",
+      "tags": [
+        "克漏字",
+        "過去進行式",
+        "while時間背景"
+      ],
+      "stem": "請閱讀〈城市深夜二手書店〉短文，選出第 (3) 格最適當的答案。",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "falls"
+        },
+        {
+          "key": "B",
+          "text": "was falling"
+        },
+        {
+          "key": "C",
+          "text": "has fallen"
+        },
+        {
+          "key": "D",
+          "text": "is falling"
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) was falling。本句時間為「Last Friday night（上週五夜晚）」，且由連接詞 while 引導背景持續動作（大雨正拍打著窗戶），搭配主要子句過去簡單式 picked up，不可數名詞 rain 為單數，故選過去進行式 was falling。",
+      "optionAnalysis": {
+        "A": "falls 為現在簡單式，與 Last Friday night 過去時間衝突。",
+        "B": "was falling 精準表達上週五夜裡正在發生的背景動作，符合 while 用法。",
+        "C": "has fallen 為現在完成式，不可與過去明確時間 Last Friday night 連用。",
+        "D": "is falling 為現在進行式，時態與過去敘事不符。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-164",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-1",
+      "unitId": "eng-g9-u02",
+      "unitName": "轉換視角：被動語態（各時態與助動詞被動）",
+      "type": "group",
+      "groupId": "ENG-GRP-21",
+      "groupOrder": 4,
+      "examSection": "reading_cloze",
+      "examYear": "114",
+      "examStyle": "114會考克漏字（未來被動語態）",
+      "topicCluster": [
+        "passive",
+        "tense",
+        "reading_literacy"
+      ],
+      "difficulty": "advanced",
+      "skillDimension": "eng_grammar",
+      "tags": [
+        "克漏字",
+        "未來被動語態",
+        "will be + V-pp"
+      ],
+      "stem": "請閱讀〈城市深夜二手書店〉短文，選出第 (4) 格最適當的答案。",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "will pack"
+        },
+        {
+          "key": "B",
+          "text": "were packed"
+        },
+        {
+          "key": "C",
+          "text": "will be packed"
+        },
+        {
+          "key": "D",
+          "text": "are packing"
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) will be packed。句首時間為「Next month（下個月）」，表示未來計畫，主詞「all three thousand books（全部三千本書）」是被裝進標記紙箱的受詞角色，故須使用未來簡單式被動語態 will be packed。",
+      "optionAnalysis": {
+        "A": "will pack 為主動未來式，書本無法自己打包自己。",
+        "B": "were packed 為過去被動，與 Next month 未來時間矛盾。",
+        "C": "will be packed 同時滿足未來時間 Next month 與書本被打包的被動語意。",
+        "D": "are packing 為主動進行式，語態錯誤。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-165",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-1",
+      "unitId": "eng-g9-u04",
+      "unitName": "替名詞加上精準說明：關係代名詞與形容詞子句",
+      "type": "group",
+      "groupId": "ENG-GRP-22",
+      "groupOrder": 1,
+      "examSection": "reading_cloze",
+      "examYear": "115",
+      "examStyle": "115會考克漏字（關係代名詞受格）",
+      "topicCluster": [
+        "clause",
+        "reading_literacy"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_syntax",
+      "tags": [
+        "克漏字",
+        "關係代名詞which",
+        "物作先行詞"
+      ],
+      "stem": "請閱讀〈校園機器人社團決賽日〉短文，選出第 (1) 格最適當的答案。",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "who"
+        },
+        {
+          "key": "B",
+          "text": "what"
+        },
+        {
+          "key": "C",
+          "text": "where"
+        },
+        {
+          "key": "D",
+          "text": "which"
+        }
+      ],
+      "answer": "D",
+      "explanation": "正確答案為 (D) which。本句先行詞為「The robot（機器人，屬物）」，後方子句「we had built over four months」缺少受詞，故須使用指物的受格關係代名詞 which（或 that）。",
+      "optionAnalysis": {
+        "A": "who 僅用於指人，不可修飾 The robot。",
+        "B": "what 本身已含先行詞，前面不可再出現 The robot。",
+        "C": "where 為關係副詞表地點，後方須接完整子句。",
+        "D": "which 指代先行詞 The robot 並在形容詞子句中擔任 built 的受詞，完全正確。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-166",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-2",
+      "unitId": "eng-g8-u06",
+      "unitName": "感官、使役與授與：特殊動詞句型與受詞補語",
+      "type": "group",
+      "groupId": "ENG-GRP-22",
+      "groupOrder": 2,
+      "examSection": "reading_cloze",
+      "examYear": "115",
+      "examStyle": "115會考克漏字（使役動詞 have + O + VR）",
+      "topicCluster": [
+        "verb_pattern",
+        "reading_literacy"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_grammar",
+      "tags": [
+        "克漏字",
+        "使役動詞have",
+        "原形動詞受詞補語"
+      ],
+      "stem": "請閱讀〈校園機器人社團決賽日〉短文，選出第 (2) 格最適當的答案。",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "check"
+        },
+        {
+          "key": "B",
+          "text": "to check"
+        },
+        {
+          "key": "C",
+          "text": "checked"
+        },
+        {
+          "key": "D",
+          "text": "checking"
+        }
+      ],
+      "answer": "A",
+      "explanation": "正確答案為 (A) check。本句使用使役動詞片語「had us ___(2)___ every wire（要我們檢查每一條電線）」，句型為 have + 人（主動執行者）+ 原形動詞 VR，故空格須填入原形動詞 check。",
+      "optionAnalysis": {
+        "A": "check 為原形動詞，完全符合使役動詞 have + 受詞 us + VR 句型。",
+        "B": "使役動詞 have 後方主動語意不加 to。",
+        "C": "checked 為過去分詞，僅用於受詞為被動承受動作之物（如 have the wire checked）。",
+        "D": "checking 不可作為使役動詞 have 表要求執行任務的標準補語。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-167",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-1",
+      "unitId": "eng-g9-u04",
+      "unitName": "替名詞加上精準說明：關係代名詞與形容詞子句",
+      "type": "group",
+      "groupId": "ENG-GRP-22",
+      "groupOrder": 3,
+      "examSection": "reading_cloze",
+      "examYear": "115",
+      "examStyle": "115會考克漏字（所有格關係代名詞 whose）",
+      "topicCluster": [
+        "clause",
+        "reading_literacy"
+      ],
+      "difficulty": "advanced",
+      "skillDimension": "eng_syntax",
+      "tags": [
+        "克漏字",
+        "所有格關代whose",
+        "非限定形容詞子句"
+      ],
+      "stem": "請閱讀〈校園機器人社團決賽日〉短文，選出第 (3) 格最適當的答案。",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "who"
+        },
+        {
+          "key": "B",
+          "text": "which"
+        },
+        {
+          "key": "C",
+          "text": "whose"
+        },
+        {
+          "key": "D",
+          "text": "whom"
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) whose。先行詞為人名 Maya，空格後方緊接名詞「hands（雙手）」，語意為「Maya 的雙手比任何人都更穩定」，表示所有格關係必須使用所有格關係代名詞 whose。",
+      "optionAnalysis": {
+        "A": "who 為主格關代，後面須接動詞而非直接接名詞 hands。",
+        "B": "which 指物且非所有格。",
+        "C": "whose 表「……的」，後接名詞 hands 構成「Maya's hands」語意，精準正確。",
+        "D": "whom 為受格關代，無法修飾後方名詞 hands。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-168",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-2",
+      "unitId": "eng-g8-u06",
+      "unitName": "感官、使役與授與：特殊動詞句型與受詞補語",
+      "type": "group",
+      "groupId": "ENG-GRP-22",
+      "groupOrder": 4,
+      "examSection": "reading_cloze",
+      "examYear": "115",
+      "examStyle": "115會考克漏字（感官動詞 watch + O + VR）",
+      "topicCluster": [
+        "verb_pattern",
+        "reading_literacy"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_grammar",
+      "tags": [
+        "克漏字",
+        "感官動詞watch",
+        "對等連接詞平行結構"
+      ],
+      "stem": "請閱讀〈校園機器人社團決賽日〉短文，選出第 (4) 格最適當的答案。",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "climbed"
+        },
+        {
+          "key": "B",
+          "text": "to climb"
+        },
+        {
+          "key": "C",
+          "text": "climb"
+        },
+        {
+          "key": "D",
+          "text": "was climbing"
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) climb。本句為感官動詞句型「watched our little machine ___(4)___ smoothly up the ramp and drop the last block」，感官動詞 watch 後方接原形動詞表完整動作過程，且由對等連接詞 and 後方的原形動詞 drop 亦可驗證平行結構須選原形 climb。",
+      "optionAnalysis": {
+        "A": "climbed 為過去式，不可接在感官動詞 watched + 受詞後方，且與 and drop 不平行。",
+        "B": "感官動詞主動句型後方不接不定詞 to climb。",
+        "C": "原形動詞 climb 符合感官動詞 watch + O + VR 並與 and drop 保持平行結構。",
+        "D": "was climbing 含 be 動詞，在感官動詞補語位置語法錯誤。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-169",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-2",
+      "unitId": "eng-g8-u04",
+      "unitName": "邏輯與條件：從屬連接詞與「現簡代未來」",
+      "type": "group",
+      "groupId": "ENG-GRP-23",
+      "groupOrder": 1,
+      "examSection": "reading_cloze",
+      "examYear": "113",
+      "examStyle": "113會考克漏字（因果連接詞 Since / Because）",
+      "topicCluster": [
+        "clause",
+        "reading_literacy"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "克漏字",
+        "因果邏輯",
+        "連接詞Because"
+      ],
+      "stem": "請閱讀〈離島單車環島計畫〉短文，選出第 (1) 格最適當的答案。",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Although"
+        },
+        {
+          "key": "B",
+          "text": "Because"
+        },
+        {
+          "key": "C",
+          "text": "Unless"
+        },
+        {
+          "key": "D",
+          "text": "Until"
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) Because。前句說明「冬季季風吹過跨海大橋以強勁聞名」，後句為「我們決定租借電動輔助單車以免雙腿半途沒力」，兩句為明確的因果關係，且句中已無 so 衝突（原文逗號後接 we decided...），故選表原因的 Because。",
+      "optionAnalysis": {
+        "A": "Although 表讓步「雖然」，與因風大而租電輔車的因果邏輯相反。",
+        "B": "Because 表「因為」，精準銜接強風原因與租借電輔車的結果。",
+        "C": "Unless 表「除非」，代入後語意不通。",
+        "D": "Until 表「直到……為止」，不符語境邏輯。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-170",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-2",
+      "unitId": "eng-g8-u04",
+      "unitName": "邏輯與條件：從屬連接詞與「現簡代未來」",
+      "type": "group",
+      "groupId": "ENG-GRP-23",
+      "groupOrder": 2,
+      "examSection": "reading_cloze",
+      "examYear": "113",
+      "examStyle": "113會考克漏字（條件子句現簡代未來）",
+      "topicCluster": [
+        "clause",
+        "tense",
+        "reading_literacy"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_grammar",
+      "tags": [
+        "克漏字",
+        "if條件子句",
+        "現在簡單式代替未來式"
+      ],
+      "stem": "請閱讀〈離島單車環島計畫〉短文，選出第 (2) 格最適當的答案。",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "gets"
+        },
+        {
+          "key": "B",
+          "text": "will get"
+        },
+        {
+          "key": "C",
+          "text": "got"
+        },
+        {
+          "key": "D",
+          "text": "is getting"
+        }
+      ],
+      "answer": "A",
+      "explanation": "正確答案為 (A) gets。在 if 引導的條件副詞子句中，即使描述午後未來可能發生的情況，仍須遵循「以現在簡單式代替未來式」原則，不可使用 will；主詞 the wind 為第三人稱單數，故動詞選 gets。",
+      "optionAnalysis": {
+        "A": "gets 符合 if 條件子句現簡代未來規則及單數主詞一致性。",
+        "B": "will get 違反條件子句不可用 will 的會考核心鐵律。",
+        "C": "got 為過去式，不符租車行老闆當下給予的祈使句建議（ride... and take...）。",
+        "D": "is getting 表此刻正在進行，不如現在簡單式 gets 符合條件假設標準用法。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-171",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-2",
+      "unitId": "eng-g8-u05",
+      "unitName": "比較的藝術：形容詞與副詞的原級、比較級與最高級",
+      "type": "group",
+      "groupId": "ENG-GRP-23",
+      "groupOrder": 3,
+      "examSection": "reading_cloze",
+      "examYear": "113",
+      "examStyle": "113會考克漏字（much 修飾形容詞比較級）",
+      "topicCluster": [
+        "comparison",
+        "reading_literacy"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_grammar",
+      "tags": [
+        "克漏字",
+        "比較級修飾語much",
+        "雙音節以上比較級"
+      ],
+      "stem": "請閱讀〈離島單車環島計畫〉短文，選出第 (3) 格最適當的答案。",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "safe"
+        },
+        {
+          "key": "B",
+          "text": "more safe"
+        },
+        {
+          "key": "C",
+          "text": "safest"
+        },
+        {
+          "key": "D",
+          "text": "safer"
+        }
+      ],
+      "answer": "D",
+      "explanation": "正確答案為 (D) safer。空格前有比較級程度副詞「much（……得多）」，後方更有明確比較對象「than rushing straight into the gusts（比直接衝進強風中）」，單音節形容詞 safe 的比較級為直接加 r 的 safer。",
+      "optionAnalysis": {
+        "A": "safe 為原級，無法搭配 much ... than 比較結構。",
+        "B": "safe 為單音節字尾 e，不可寫成 more safe。",
+        "C": "safest 為最高級，不可與 than 連用。",
+        "D": "safer 為 safe 的正確比較級形式，與 much 及 than 完美搭配。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-172",
+      "subject": "english",
+      "grade": 7,
+      "semester": "7-2",
+      "unitId": "eng-g7-u07",
+      "unitName": "串起想法的橋樑：對等連接詞與基本生活問句（Wh- 問句）",
+      "type": "group",
+      "groupId": "ENG-GRP-23",
+      "groupOrder": 4,
+      "examSection": "reading_cloze",
+      "examYear": "113",
+      "examStyle": "113會考克漏字（對等連接詞組 either...or）",
+      "topicCluster": [
+        "clause",
+        "reading_literacy"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_syntax",
+      "tags": [
+        "克漏字",
+        "對等連接詞組",
+        "either...or"
+      ],
+      "stem": "請閱讀〈離島單車環島計畫〉短文，選出第 (4) 格最適當的答案。",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "and"
+        },
+        {
+          "key": "B",
+          "text": "nor"
+        },
+        {
+          "key": "C",
+          "text": "or"
+        },
+        {
+          "key": "D",
+          "text": "but"
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) or。前文出現成對對等連接詞前半部「either take the morning ferry back（不是搭早班渡輪回去）」，固定搭配為「either A or B（不是 A 就是 B）」，表示在兩個方案中二選一，故選 or。",
+      "optionAnalysis": {
+        "A": "and 搭配的是 both...and，不可與 either 配對。",
+        "B": "nor 搭配的是 neither...nor，不可與 either 配對。",
+        "C": "or 與前文 either 構成標準二選一連接詞組 either...or。",
+        "D": "but 搭配的是 not only...but also，不符此處結構。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-173",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-1",
+      "unitId": "eng-g8-u02",
+      "unitName": "動詞的雙重身分：不定詞（to V）與動名詞（V-ing）",
+      "type": "group",
+      "groupId": "ENG-GRP-24",
+      "groupOrder": 1,
+      "examSection": "reading_cloze",
+      "examYear": "mock",
+      "examStyle": "會考素養克漏字（avoid + V-ing）",
+      "topicCluster": [
+        "gerund_infinitive",
+        "reading_literacy"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_grammar",
+      "tags": [
+        "克漏字",
+        "動名詞",
+        "avoid後接V-ing"
+      ],
+      "stem": "請閱讀〈AI 翻譯工具與語言學習反思〉短文，選出第 (1) 格最適當的答案。",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "speak"
+        },
+        {
+          "key": "B",
+          "text": "to speak"
+        },
+        {
+          "key": "C",
+          "text": "speaking"
+        },
+        {
+          "key": "D",
+          "text": "spoke"
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) speaking。動詞 avoid（避免）屬於後面必須接動名詞（V-ing）作受詞的常考動詞（如 enjoy / practice / finish / avoid + V-ing），故「avoided speaking English aloud（避免大聲說英語）」應選 speaking。",
+      "optionAnalysis": {
+        "A": "speak 為原形動詞，不可直接跟在 avoid 之後。",
+        "B": "avoid 後方不可接不定詞 to speak。",
+        "C": "speaking 為動名詞，完全符合 avoid + V-ing 的固定句型。",
+        "D": "spoke 為過去式，不可作 avoid 的受詞。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-174",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-1",
+      "unitId": "eng-g8-u02",
+      "unitName": "動詞的雙重身分：不定詞（to V）與動名詞（V-ing）",
+      "type": "group",
+      "groupId": "ENG-GRP-24",
+      "groupOrder": 2,
+      "examSection": "reading_cloze",
+      "examYear": "mock",
+      "examStyle": "會考素養克漏字（encourage + O + to V）",
+      "topicCluster": [
+        "gerund_infinitive",
+        "reading_literacy"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_grammar",
+      "tags": [
+        "克漏字",
+        "不定詞受詞補語",
+        "encourage用法"
+      ],
+      "stem": "請閱讀〈AI 翻譯工具與語言學習反思〉短文，選出第 (2) 格最適當的答案。",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "put"
+        },
+        {
+          "key": "B",
+          "text": "to put"
+        },
+        {
+          "key": "C",
+          "text": "putting"
+        },
+        {
+          "key": "D",
+          "text": "puts"
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) to put。動詞 encourage（鼓勵）的標準句型為「encourage + 人 + to + 原形動詞」（鼓勵某人去做某事），如「encouraged me to put the phone aside（鼓勵我把手機放到一旁）」，故選不定詞 to put。",
+      "optionAnalysis": {
+        "A": "encourage 非使役或感官動詞，不可直接接原形 put。",
+        "B": "to put 精準符合 encourage + 受詞 + to V 的句型規範。",
+        "C": "putting 為動名詞，不可作為 encourage + 人之後的補語。",
+        "D": "puts 為第三人稱單數動詞，語法結構錯誤。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-175",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-24",
+      "groupOrder": 3,
+      "examSection": "reading_cloze",
+      "examYear": "mock",
+      "examStyle": "會考素養克漏字（片語動詞 look up）",
+      "topicCluster": [
+        "vocab_collocation",
+        "reading_literacy"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_vocab",
+      "tags": [
+        "克漏字",
+        "片語動詞look up",
+        "代名詞置中"
+      ],
+      "stem": "請閱讀〈AI 翻譯工具與語言學習反思〉短文，選出第 (3) 格最適當的答案。",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "look"
+        },
+        {
+          "key": "B",
+          "text": "give"
+        },
+        {
+          "key": "C",
+          "text": "wake"
+        },
+        {
+          "key": "D",
+          "text": "grow"
+        }
+      ],
+      "answer": "A",
+      "explanation": "正確答案為 (A) look。句意為「每當我不知道某個單字時，我總是可以稍後查閱並記在筆記本裡」，片語動詞「look up（查閱單字或資料）」搭配代名詞受詞 it 置中即為 look it up，最符合文意。",
+      "optionAnalysis": {
+        "A": "look it up 意為「查閱它（單字）」，精準呼應前句 did not know a word。",
+        "B": "give it up 意為「放棄它」，與學習查字的語境相反。",
+        "C": "wake it up 意為「叫醒它」，無法搭配單字。",
+        "D": "grow up 為不及物片語「長大」，不可插入受詞 it。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-176",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-1",
+      "unitId": "eng-g8-u02",
+      "unitName": "動詞的雙重身分：不定詞（to V）與動名詞（V-ing）",
+      "type": "group",
+      "groupId": "ENG-GRP-24",
+      "groupOrder": 4,
+      "examSection": "reading_cloze",
+      "examYear": "mock",
+      "examStyle": "會考素養克漏字（動名詞當主詞）",
+      "topicCluster": [
+        "gerund_infinitive",
+        "reading_literacy"
+      ],
+      "difficulty": "advanced",
+      "skillDimension": "eng_syntax",
+      "tags": [
+        "克漏字",
+        "動名詞當主詞",
+        "單數動詞depends"
+      ],
+      "stem": "請閱讀〈AI 翻譯工具與語言學習反思〉短文，選出第 (4) 格最適當的答案。",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "build"
+        },
+        {
+          "key": "B",
+          "text": "built"
+        },
+        {
+          "key": "C",
+          "text": "building"
+        },
+        {
+          "key": "D",
+          "text": "builds"
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) building。觀察本子句動詞為單數動詞「depends on（取決於）」，可知空格引導的片語「___(4)___ real friendships across cultures（建立跨文化的真誠友誼）」在句中擔任主詞，英文中動作作為主詞須用動名詞 V-ing 形式，故選 building。",
+      "optionAnalysis": {
+        "A": "原形動詞 build 不能直接當句子主詞。",
+        "B": "過去分詞 built 表被動，與後方受詞 real friendships 衝突。",
+        "C": "動名詞 building 當主詞視為單數，完美搭配後方單數動詞 depends。",
+        "D": "builds 為現在式動詞，無法開啟名詞性主詞片語。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-177",
+      "subject": "english",
+      "grade": 7,
+      "semester": "7-2",
+      "unitId": "eng-g7-u05",
+      "unitName": "數量與提問：可數不可數名詞、量詞與 How many / How much",
+      "type": "group",
+      "groupId": "ENG-GRP-25",
+      "groupOrder": 1,
+      "examSection": "reading_passage",
+      "examYear": "114",
+      "examStyle": "114會考票價與折扣排除推理",
+      "topicCluster": [
+        "reading_literacy",
+        "pronoun_quantifier"
+      ],
+      "difficulty": "advanced",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "非連續文本",
+        "票價比較",
+        "折扣排除條款"
+      ],
+      "stem": "Mr. and Mrs. Chen plan to visit the Deep Ocean Mysteries exhibition with their two junior high school sons next Saturday. If they buy tickets online five days early, what is the LOWEST total amount they need to pay for admission?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "NT$740."
+        },
+        {
+          "key": "B",
+          "text": "NT$800."
+        },
+        {
+          "key": "C",
+          "text": "NT$820."
+        },
+        {
+          "key": "D",
+          "text": "NT$960."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) NT$800.。需比較兩種方案：(1) 家庭套票 Family Bundle 原價 NT$820，但規則 3 明定早鳥優惠「不適用」於家庭套票，故維持 820 元；(2) 線上提前 5 天（滿 3 天）單獨購買 2 張成人早鳥票（280 - 40 = 240，兩張 480 元）加 2 張學生早鳥票（200 - 40 = 160，兩張 320 元），合計 480 + 320 = 800 元。800 元比家庭套票 820 元更便宜，故最低總價為 NT$800.。",
+      "optionAnalysis": {
+        "A": "誤將家庭套票再扣除早鳥折扣（820 - 80），違反規則 3 排除條款。",
+        "B": "單買 2 張成人早鳥（480）＋2 張學生早鳥（320）共 800 元，比家庭套票更省 20 元。",
+        "C": "家庭套票為 820 元，雖合法但並非最低價。",
+        "D": "960 元為現場原價（280×2 + 200×2），未套用早鳥線上優惠。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-178",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-2",
+      "unitId": "eng-g8-u05",
+      "unitName": "比較的藝術：形容詞與副詞的原級、比較級與最高級",
+      "type": "group",
+      "groupId": "ENG-GRP-25",
+      "groupOrder": 2,
+      "examSection": "reading_passage",
+      "examYear": "114",
+      "examStyle": "114會考團體預約人數與免費比例計算",
+      "topicCluster": [
+        "reading_literacy",
+        "pronoun_quantifier"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "非連續文本",
+        "團體優惠",
+        "免費帶隊老師比例"
+      ],
+      "stem": "Ms. Wu is organizing a school field trip for 24 students and 3 teachers. She reserves their tickets ten days before the trip. How much will the whole group pay for admission?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "NT$3,600."
+        },
+        {
+          "key": "B",
+          "text": "NT$3,880."
+        },
+        {
+          "key": "C",
+          "text": "NT$4,160."
+        },
+        {
+          "key": "D",
+          "text": "NT$4,440."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) NT$3,880.。人數達 24 名學生（滿 20 人）且提前 10 天（滿 7 天）預約，符合學校團體價：(1) 24 名學生 × NT$150 = NT$3,600；(2) 每 10 名學生贈送 1 位隨行老師免費，24 名學生可享 2 位老師免費，第 3 位老師須購成人票 NT$280（依規則 3 團體預約不可併用早鳥折扣）。總計 3,600 + 280 = NT$3,880.。",
+      "optionAnalysis": {
+        "A": "誤以為 3 位老師全部免費，忽略每 10 位學生僅限 1 位老師免費（24 人僅免 2 位）。",
+        "B": "24×150 = 3,600 加上第 3 位老師成人票 280 元，總計 3,880 元，計算精準。",
+        "C": "誤以為只有 1 位老師免費（加計 2 位成人票 560 元）。",
+        "D": "誤將 3 位老師全部以原價計費（3,600 + 840 = 4,440）。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-179",
+      "subject": "english",
+      "grade": 7,
+      "semester": "7-2",
+      "unitId": "eng-g7-u04",
+      "unitName": "習慣與事實：一般動詞現在簡單式與頻率副詞",
+      "type": "group",
+      "groupId": "ENG-GRP-25",
+      "groupOrder": 3,
+      "examSection": "reading_passage",
+      "examYear": "114",
+      "examStyle": "114會考公告細節核對",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "非連續文本",
+        "細節核對",
+        "敬老與導覽規定"
+      ],
+      "stem": "According to the notice and table, which visitor's plan is TRUE?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "A 68-year-old grandfather can borrow an audio guide for free."
+        },
+        {
+          "key": "B",
+          "text": "Visitors can enter the exhibition hall at 16:30 on Sunday."
+        },
+        {
+          "key": "C",
+          "text": "A five-year-old boy may enter the museum alone for free."
+        },
+        {
+          "key": "D",
+          "text": "The museum stays open every Monday during summer vacation."
+        }
+      ],
+      "answer": "A",
+      "explanation": "正確答案為 (A) A 68-year-old grandfather can borrow an audio guide for free.。規則 4 與表格備註明確指出，65 歲以上長者（Seniors）可免費借用語音導覽機，68 歲爺爺完全符合。",
+      "optionAnalysis": {
+        "A": "68 歲符合 Senior 資格，確實可免費借用語音導覽機。",
+        "B": "最後入場時間（Last entry）為 16:15，16:30 無法入場。",
+        "C": "表格備註未滿 6 歲幼童須由購票成人陪同，不可獨自入場。",
+        "D": "開放時間明定週一休館（closed on Mondays）。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-180",
+      "subject": "english",
+      "grade": 7,
+      "semester": "7-2",
+      "unitId": "eng-g7-u05",
+      "unitName": "數量與提問：可數不可數名詞、量詞與 How many / How much",
+      "type": "group",
+      "groupId": "ENG-GRP-26",
+      "groupOrder": 1,
+      "examSection": "reading_passage",
+      "examYear": "115",
+      "examStyle": "115會考日期差與逾期罰款計算",
+      "topicCluster": [
+        "reading_literacy",
+        "pronoun_quantifier"
+      ],
+      "difficulty": "advanced",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "非連續文本",
+        "逾期罰款計算",
+        "停權門檻推理"
+      ],
+      "stem": "Based on the email dated October 12, how much in unpaid late fees does Ken owe so far, and what happens to his account?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "NT$30; he can still borrow both e-books and physical books."
+        },
+        {
+          "key": "B",
+          "text": "NT$50; his account is frozen until he pays the late fees."
+        },
+        {
+          "key": "C",
+          "text": "NT$60; only his physical book borrowing is frozen."
+        },
+        {
+          "key": "D",
+          "text": "NT$0; all overdue books are returned automatically online."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) NT$50; his account is frozen until he pays the late fees.。發信日期為 10 月 12 日：(1) 實體書 Taiwan Bird Atlas 應於 10 月 6 日歸還，已逾期 6 天（6 × 5 = 30 元）；(2) 實體書 Quick Math Puzzles 應於 10 月 8 日歸還，已逾期 4 天（4 × 5 = 20 元）；合計 30 + 20 = NT$50。依規定未繳罰款達 NT$50 以上，電子書與實體書借閱將同步凍結。",
+      "optionAnalysis": {
+        "A": "僅計算了第一本逾期 6 天的 30 元，遺漏第二本逾期 4 天。",
+        "B": "兩本實體書共逾期 10 天合計 NT$50，已達停權門檻故帳號凍結。",
+        "C": "天數算錯，且達門檻時電子書與實體書會同步凍結，非僅凍結實體書。",
+        "D": "只有電子書會自動歸還免罰款，實體書逾期仍須每日繳納 5 元。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-181",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-2",
+      "unitId": "eng-g8-u04",
+      "unitName": "邏輯與條件：從屬連接詞與「現簡代未來」",
+      "type": "group",
+      "groupId": "ENG-GRP-26",
+      "groupOrder": 2,
+      "examSection": "reading_passage",
+      "examYear": "115",
+      "examStyle": "115會考條件限制判斷",
+      "topicCluster": [
+        "reading_literacy",
+        "clause"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "非連續文本",
+        "條件判斷",
+        "電子書續借規則"
+      ],
+      "stem": "Why can Ken NOT renew the e-book 'Solar Cities' for seven extra days right now?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Because e-books can never be renewed at City Cloud Library."
+        },
+        {
+          "key": "B",
+          "text": "Because he has already reached the 6-book limit for e-books."
+        },
+        {
+          "key": "C",
+          "text": "Because two other readers are on the waiting list, and his account is frozen."
+        },
+        {
+          "key": "D",
+          "text": "Because 'Solar Cities' is already six days overdue."
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) Because two other readers are on the waiting list, and his account is frozen.。規則載明電子書必須在「無其他讀者排隊預約」時才可續借一次，但 Solar Cities 已有 2 位預約者，且 Ken 的未繳罰款已達 NT$50 導致帳號遭凍結，兩項條件皆使其無法續借。",
+      "optionAnalysis": {
+        "A": "電子書在無人預約時可續借一次（+7 天），並非永不可續借。",
+        "B": "信件僅顯示他目前借了 1 本電子書，遠未達 6 本上限。",
+        "C": "精準指出既有 2 人排隊預約且帳號因罰款達 50 元凍結兩大原因。",
+        "D": "Solar Cities 到期日為 10 月 14 日，10 月 12 日尚未到期。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-182",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-26",
+      "groupOrder": 3,
+      "examSection": "reading_passage",
+      "examYear": "115",
+      "examStyle": "115會考資訊摘要核對",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "非連續文本",
+        "借閱上限核對"
+      ],
+      "stem": "If a library member has NO unpaid late fees, what is the MAXIMUM total number of books (e-books plus physical books) she can borrow at the same time?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "6 books."
+        },
+        {
+          "key": "B",
+          "text": "10 books."
+        },
+        {
+          "key": "C",
+          "text": "14 books."
+        },
+        {
+          "key": "D",
+          "text": "16 books."
+        }
+      ],
+      "answer": "D",
+      "explanation": "正確答案為 (D) 16 books.。對照表格「同時借閱上限」欄位：電子書最多可同時借 6 本，實體書最多可同時借 10 本，兩者合計最高可同時借閱 6 + 10 = 16 本。",
+      "optionAnalysis": {
+        "A": "6 本僅為電子書單項上限。",
+        "B": "10 本僅為實體書單項上限。",
+        "C": "14 是借閱天數（14 天），不是借閱冊數上限。",
+        "D": "電子書上限 6 本加實體書上限 10 本，合計最多 16 本。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-183",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-27",
+      "groupOrder": 1,
+      "examSection": "reading_passage",
+      "examYear": "113",
+      "examStyle": "113會考多方評論觀點比對",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "非連續文本",
+        "多方觀點比對",
+        "線上評論閱讀"
+      ],
+      "stem": "Which two reviewers BOTH mention that the 30-day replay video was helpful to them?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Amy L. and Penny H."
+        },
+        {
+          "key": "B",
+          "text": "Marco T. and Kevin C."
+        },
+        {
+          "key": "C",
+          "text": "Amy L. and Kevin C."
+        },
+        {
+          "key": "D",
+          "text": "Marco T. and Penny H."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) Marco T. and Kevin C.。比對四則留言：Marco T. 提到「the replay video saved me when I missed the sauce step（漏看醬汁步驟時回放影片救了我）」；Kevin C. 提到「Clear English subtitles on the replay video made it super easy for my Canadian roommate to follow along（回放影片清楚的英文字幕讓加拿大室友也能輕鬆跟著做）」，唯有兩人皆明確稱讚回放影片。",
+      "optionAnalysis": {
+        "A": "Amy L. 稱讚俯拍鏡頭與食材清單，Penny H. 稱讚烤箱替代做法，皆未提及回放影片。",
+        "B": "Marco T. 與 Kevin C. 均明確點出 replay video 帶來極大幫助，完全正確。",
+        "C": "Amy L. 並未在留言中提及回放影片。",
+        "D": "Penny H. 並未提及回放影片。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-184",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-27",
+      "groupOrder": 2,
+      "examSection": "reading_passage",
+      "examYear": "113",
+      "examStyle": "113會考圖表與留言交叉推論",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "非連續文本",
+        "統計數據交叉驗證",
+        "改善建議推論"
+      ],
+      "stem": "Looking at BOTH the statistics table and the student reviews, what should Chef Wei improve FIRST if he wants to raise his lowest satisfaction score?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Send the shopping list more than three days before class."
+        },
+        {
+          "key": "B",
+          "text": "Add English subtitles to the 30-day replay videos."
+        },
+        {
+          "key": "C",
+          "text": "Slow down the pace or teach fewer dishes in ninety minutes."
+        },
+        {
+          "key": "D",
+          "text": "Buy an overhead camera to show folding steps more clearly."
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) Slow down the pace or teach fewer dishes in ninety minutes.。統計表中滿意度最低的項目為「90 分鐘課程節奏（74%）」，遠低於其他三項（92%–96%），且 Marco T. 的留言直接指出「90 分鐘教兩道菜對新手來說後半段太趕」，故最優先應放慢節奏或減少菜色數。",
+      "optionAnalysis": {
+        "A": "課前食材清單滿意度已達 92%，並非最低項目。",
+        "B": "回放與字幕滿意度高達 95%，且 Kevin C. 已稱讚英文字幕很清楚。",
+        "C": "精準對應最低滿意度 74%（課程節奏）與 Marco T. 的具體建議。",
+        "D": "鏡頭示範清晰度已達最高 96%，且已有俯拍鏡頭。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-185",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-2",
+      "unitId": "eng-g8-u07",
+      "unitName": "精準指代：不定代名詞、數量代名詞與反身代名詞",
+      "type": "group",
+      "groupId": "ENG-GRP-27",
+      "groupOrder": 3,
+      "examSection": "reading_passage",
+      "examYear": "113",
+      "examStyle": "113會考留言細節推論",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "非連續文本",
+        "細節推論"
+      ],
+      "stem": "What can we learn about Penny H. from her review?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "She lives in Canada with a college roommate."
+        },
+        {
+          "key": "B",
+          "text": "She did not have a wok in her apartment kitchen."
+        },
+        {
+          "key": "C",
+          "text": "She gave the workshop the lowest score among the four reviewers."
+        },
+        {
+          "key": "D",
+          "text": "She missed the sauce step during the live broadcast."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) She did not have a wok in her apartment kitchen.。Penny H. 留言提到她和媽媽在小小公寓廚房一起做菜，並特別感謝主廚「suggested an easy oven method for people who don't own a wok（為沒有炒鍋的人提供簡易烤箱做法）」，可推論她家沒有炒鍋。",
+      "optionAnalysis": {
+        "A": "住在加拿大且有室友的是 Kevin C.，並非 Penny H.。",
+        "B": "由她特別感謝沒有炒鍋時的烤箱替代法，可合理推論其公寓廚房未備炒鍋。",
+        "C": "四位評論者中最低分為 Marco T.（3/5），Penny H. 給了 4/5。",
+        "D": "漏看醬汁步驟的是 Marco T.，而非 Penny H.。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-186",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-2",
+      "unitId": "eng-g8-u04",
+      "unitName": "邏輯與條件：從屬連接詞與「現簡代未來」",
+      "type": "group",
+      "groupId": "ENG-GRP-28",
+      "groupOrder": 1,
+      "examSection": "reading_passage",
+      "examYear": "mock",
+      "examStyle": "會考素養公告條件篩選",
+      "topicCluster": [
+        "reading_literacy",
+        "clause"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "非連續文本",
+        "年齡與裝備條件",
+        "時刻表推理"
+      ],
+      "stem": "Leo is a 13-year-old student who wants to try Indoor Climbing this Thursday evening. What must he do to join the class successfully?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Walk in at 18:45 on Thursday and pay NT$250 at the front desk."
+        },
+        {
+          "key": "B",
+          "text": "Book online by 21:00 on Wednesday, bring indoor sports shoes, and bring a signed parent consent form."
+        },
+        {
+          "key": "C",
+          "text": "Wait until he turns 15 years old because the class is closed to 13-year-olds."
+        },
+        {
+          "key": "D",
+          "text": "Buy his own climbing harness and register before 19:00 on Thursday."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) Book online by 21:00 on Wednesday, bring indoor sports shoes, and bring a signed parent consent form.。整合四項規定：(1) 不接受現場報名，須於上課前一晚 21:00 前線上預約（週四課須於週三 21:00 前）；(2) 除游泳外皆須穿乾淨室內運動鞋；(3) 攀岩限 12 歲以上（13 歲合格），但未滿 15 歲須附家長同意書。",
+      "optionAnalysis": {
+        "A": "規則 1 明定不接受現場報名（Walk-in registration is NOT accepted）。",
+        "B": "完整滿足前晚 21:00 前線上預約、穿室內運動鞋與 15 歲以下附家長同意書三項條件。",
+        "C": "攀岩年齡門檻為 12 歲以上，13 歲只要附家長同意書即可參加。",
+        "D": "表格說明費用已含安全吊帶，且不可當天 19:00 前才報名。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-187",
+      "subject": "english",
+      "grade": 7,
+      "semester": "7-1",
+      "unitId": "eng-g7-u03",
+      "unitName": "正在發生與時間地點：現在進行式與方位／時間介系詞",
+      "type": "group",
+      "groupId": "ENG-GRP-28",
+      "groupOrder": 2,
+      "examSection": "reading_passage",
+      "examYear": "mock",
+      "examStyle": "會考素養時間倒推退費計算",
+      "topicCluster": [
+        "reading_literacy",
+        "preposition"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "非連續文本",
+        "時間倒推",
+        "取消退費規則"
+      ],
+      "stem": "Grace booked Sunday's Teen Yoga class (14:00–15:00), but she catches a cold on Sunday morning. By what time at the LATEST must she cancel her booking to get a full refund?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "By 08:00 on Sunday."
+        },
+        {
+          "key": "B",
+          "text": "By 09:00 on Sunday."
+        },
+        {
+          "key": "C",
+          "text": "By 14:00 on Saturday."
+        },
+        {
+          "key": "D",
+          "text": "By 21:00 on Saturday."
+        }
+      ],
+      "answer": "A",
+      "explanation": "正確答案為 (A) By 08:00 on Sunday.。規則 4 規定「開課前 6 小時以前可免費取消退費」（Free cancellation up to 6 hours before class starts）。Teen Yoga 於週日 14:00 開課，往前推算 6 小時即為週日 08:00（14:00 - 6 小時 = 08:00）。",
+      "optionAnalysis": {
+        "A": "14:00 減去 6 小時正好為週日 08:00，為最晚免費取消時限。",
+        "B": "週日 09:00 距開課僅剩 5 小時，已超過 6 小時前免費取消期限。",
+        "C": "提前 24 小時並非最晚期限。",
+        "D": "週六 21:00 是線上報名的截止時間，並非取消退費的截止時間。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-188",
+      "subject": "english",
+      "grade": 7,
+      "semester": "7-2",
+      "unitId": "eng-g7-u05",
+      "unitName": "數量與提問：可數不可數名詞、量詞與 How many / How much",
+      "type": "group",
+      "groupId": "ENG-GRP-28",
+      "groupOrder": 3,
+      "examSection": "reading_passage",
+      "examYear": "mock",
+      "examStyle": "會考素養規則上限核對",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "非連續文本",
+        "報名上限",
+        "裝備核對"
+      ],
+      "stem": "Which statement about the Spring Trial Classes is NOT true?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Badminton students do not need to bring their own rackets."
+        },
+        {
+          "key": "B",
+          "text": "Swimming participants must bring their own swim cap and goggles."
+        },
+        {
+          "key": "C",
+          "text": "A resident can sign up for three different trial classes in the same week."
+        },
+        {
+          "key": "D",
+          "text": "Yoga mats are provided by the sports center during Teen Yoga."
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) A resident can sign up for three different trial classes in the same week.。規則 1 明確規定「每位市民每週最多只能預約兩堂不同的體驗課程」（book at most TWO different trial classes per week），故「三堂」敘述錯誤。",
+      "optionAnalysis": {
+        "A": "表格註明羽球課免費借球拍，敘述正確。",
+        "B": "規則 2 與表格皆說明游泳課須自備泳帽與蛙鏡，敘述正確。",
+        "C": "每週上限為兩堂（at most TWO），而非三堂，符合本題 NOT true 要求。",
+        "D": "表格註明青少年瑜伽由中心提供瑜伽墊，敘述正確。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-189",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-29",
+      "groupOrder": 1,
+      "examSection": "reading_passage",
+      "examYear": "114",
+      "examStyle": "114會考長文主旨歸納",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "素養長文",
+        "主旨大意",
+        "科普農法"
+      ],
+      "stem": "What is the main purpose of this passage?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "To persuade all traditional farmers to close their outdoor fields."
+        },
+        {
+          "key": "B",
+          "text": "To introduce how vertical farming works along with its benefits and limits."
+        },
+        {
+          "key": "C",
+          "text": "To explain why Singapore stopped importing rice and corn."
+        },
+        {
+          "key": "D",
+          "text": "To teach readers how to build an LED greenhouse inside their bedroom."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) To introduce how vertical farming works along with its benefits and limits.。全文第一段介紹新加坡室內垂直農場的運作方式，第二段說明省水 90%、無農藥與縮短運輸等優勢，第三段則平衡指出高耗電與不適合主食作物的限制，完整涵蓋原理、優點與侷限。",
+      "optionAnalysis": {
+        "A": "末段明言垂直農場是傳統農田的夥伴而非取代品，並未勸說關閉傳統農地。",
+        "B": "精準涵蓋全篇「運作方式＋優點＋限制」的三段式科普結構。",
+        "C": "文章僅以新加坡倉庫作為開場例子，並未提及停止進口稻米玉米。",
+        "D": "本文為科普評析，非居家 DIY 教學。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-190",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-29",
+      "groupOrder": 2,
+      "examSection": "reading_passage",
+      "examYear": "114",
+      "examStyle": "114會考長文因果細節題",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "素養長文",
+        "細節核對",
+        "省水與減碳"
+      ],
+      "stem": "According to the passage, which is NOT listed as an advantage of vertical farming?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "It uses much less water by recycling moisture in a closed loop."
+        },
+        {
+          "key": "B",
+          "text": "It allows year-round harvests free from typhoons and insects."
+        },
+        {
+          "key": "C",
+          "text": "It shortens the distance food must travel to reach city shoppers."
+        },
+        {
+          "key": "D",
+          "text": "It costs much less electricity than sunlit open-field farming."
+        }
+      ],
+      "answer": "D",
+      "explanation": "正確答案為 (D) It costs much less electricity than sunlit open-field farming.。第三段與對照表皆明確指出，垂直農場全天候運轉 LED 燈與空調「消耗大量電力，推高營運成本」（consumes large amounts of electricity, which drives up operating costs），因此低耗電並非其優點。",
+      "optionAnalysis": {
+        "A": "第二段明確提及封閉循環可省水達 90%，屬於優點。",
+        "B": "第二段指出密閉室內不受颱風與害蟲影響，可全年收成，屬於優點。",
+        "C": "第二段提到將卡車運輸從數百公里縮短為幾個街區，屬於優點。",
+        "D": "垂直農場其實耗電量極高，與傳統農法依賴自然陽光相反，故非優點。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-191",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-29",
+      "groupOrder": 3,
+      "examSection": "reading_passage",
+      "examYear": "114",
+      "examStyle": "114會考字義推論題",
+      "topicCluster": [
+        "reading_literacy",
+        "vocab_collocation"
+      ],
+      "difficulty": "advanced",
+      "skillDimension": "eng_vocab",
+      "tags": [
+        "素養長文",
+        "語境猜字",
+        "staple crops"
+      ],
+      "stem": "In the third paragraph, what does the phrase 'staple crops' most likely refer to?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Expensive herbs grown only in luxury city restaurants."
+        },
+        {
+          "key": "B",
+          "text": "Basic everyday foods like rice, wheat, and corn that supply major calories."
+        },
+        {
+          "key": "C",
+          "text": "Indoor plants that need pink LED lights to survive."
+        },
+        {
+          "key": "D",
+          "text": "Small fruits that can be harvested every two weeks."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) Basic everyday foods like rice, wheat, and corn that supply major calories.。第三段透過舉例「staple crops like rice, wheat, and corn」及後方線索「to produce enough calories（提供足夠熱量）」可直接推斷 staple crops 意指稻米、小麥、玉米等主食作物。",
+      "optionAnalysis": {
+        "A": "香草（herbs）在句中是與 staple crops 對比的另一類作物。",
+        "B": "精準結合 like rice, wheat, and corn 與 calories 語境線索推得「主食作物」。",
+        "C": "需要 LED 燈的是室內葉菜，而非此處指稱的 staple crops。",
+        "D": "快速收成的小型水果如草莓是與主食作物對比的對象。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-192",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-29",
+      "groupOrder": 4,
+      "examSection": "reading_passage",
+      "examYear": "114",
+      "examStyle": "114會考作者立場與結語推論",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "素養長文",
+        "作者觀點",
+        "平衡論述"
+      ],
+      "stem": "What is the experts' overall view of the relationship between vertical farms and traditional farms?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Vertical farms will completely replace traditional farms within five years."
+        },
+        {
+          "key": "B",
+          "text": "Traditional farms are outdated and should stop growing vegetables."
+        },
+        {
+          "key": "C",
+          "text": "Both farming methods can work together to meet different food needs."
+        },
+        {
+          "key": "D",
+          "text": "Neither method can solve food shortages in crowded cities."
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) Both farming methods can work together to meet different food needs.。文章末句明確總結：「experts see vertical farms as a smart partner to—not a replacement for—traditional sunlit farmland（專家將垂直農場視為傳統農田的智慧夥伴，而非替代品）」，呼應兩者互補合作（葉菜就近室內種植、主食仍仰賴陽光農田）。",
+      "optionAnalysis": {
+        "A": "與末句「not a replacement for」直接相反。",
+        "B": "專家並未認為傳統農法已過時，仍肯定其在主食作物上的不可替代性。",
+        "C": "精準詮釋 smart partner 的互補合作關係。",
+        "D": "文章肯定兩者搭配的價值，並非悲觀否定兩者。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-193",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-30",
+      "groupOrder": 1,
+      "examSection": "reading_passage",
+      "examYear": "115",
+      "examStyle": "115會考長文與折線圖整合判讀",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "素養長文",
+        "折線圖數據判讀",
+        "間隔重複"
+      ],
+      "stem": "According to the line chart, how much higher was the vocabulary retention rate of the spaced-repetition group than the cramming group on Day 14?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "4 percentage points."
+        },
+        {
+          "key": "B",
+          "text": "32 percentage points."
+        },
+        {
+          "key": "C",
+          "text": "50 percentage points."
+        },
+        {
+          "key": "D",
+          "text": "60 percentage points."
+        }
+      ],
+      "answer": "D",
+      "explanation": "正確答案為 (D) 60 percentage points.。檢視折線圖 Day 14 數據：「間隔重複＋充足睡眠」組的單字保留率為 78%，「考前熬夜單次死背」組則驟降至 18%，兩者差距為 78% - 18% = 60 個百分點（60 percentage points）。",
+      "optionAnalysis": {
+        "A": "4 個百分點（92% - 88%）是 Day 1 的差距，非 Day 14。",
+        "B": "32% 是死背組在 Day 7 的單一數值，並非 Day 14 差值。",
+        "C": "50 個百分點（82% - 32%）是 Day 7 的差距。",
+        "D": "Day 14 兩組分別為 78% 與 18%，相減正好為 60 個百分點。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-194",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-30",
+      "groupOrder": 2,
+      "examSection": "reading_passage",
+      "examYear": "115",
+      "examStyle": "115會考長文概念應用題",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "素養長文",
+        "學習策略遷移",
+        "情境應用"
+      ],
+      "stem": "Amy has an important English exam in two weeks and wants to follow the study advice in this passage. Which plan fits the article BEST?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Drink strong tea and memorize all 200 words in one 80-minute session the night before."
+        },
+        {
+          "key": "B",
+          "text": "Review the words for 20 minutes on Day 1, Day 3, Day 7, and Day 14, and sleep 8 hours nightly."
+        },
+        {
+          "key": "C",
+          "text": "Study for five hours every night and cut her sleep down to five hours to gain extra review time."
+        },
+        {
+          "key": "D",
+          "text": "Read the vocabulary list once on Day 1 and never look at it again until the exam."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) Review the words for 20 minutes on Day 1, Day 3, Day 7, and Day 14, and sleep 8 hours nightly.。第二段建議將 80 分鐘分散在 4 天各複習 20 分鐘（Day 1、3、7、14），第三段則強調睡滿 8 小時能讓大腦於深層睡眠鞏固長期記憶，完全對應此方案。",
+      "optionAnalysis": {
+        "A": "這是第一段指出容易快速遺忘的考前熬夜死背法。",
+        "B": "完整結合間隔重複（分散四天各 20 分鐘）與每晚 8 小時充足睡眠兩大原則。",
+        "C": "第三段研究證實睡眠縮減至 5 小時會使一週後記憶量幾乎減半。",
+        "D": "依艾賓浩斯遺忘曲線，只讀一次不複習會在 24 小時內大幅遺忘。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-195",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-30",
+      "groupOrder": 3,
+      "examSection": "reading_passage",
+      "examYear": "115",
+      "examStyle": "115會考長文細節理解",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "素養長文",
+        "睡眠記憶鞏固",
+        "大腦機制"
+      ],
+      "stem": "What does the brain do during deep sleep according to the third paragraph?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "It erases all vocabulary learned during the day to save energy."
+        },
+        {
+          "key": "B",
+          "text": "It replays the day's lessons and moves memories into long-term networks."
+        },
+        {
+          "key": "C",
+          "text": "It makes the forgetting curve drop more steeply than during the day."
+        },
+        {
+          "key": "D",
+          "text": "It stops all electrical activity until the student wakes up."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) It replays the day's lessons and moves memories into long-term networks.。第三段明確說明：「During deep sleep, the brain replays the day's lessons, moving fragile short-term memories from a temporary storage area into long-term networks.」，大腦在深層睡眠時會重播白天的學習內容，將短期記憶轉存至長期記憶網路。",
+      "optionAnalysis": {
+        "A": "深層睡眠是鞏固而非抹除白天所學的單字。",
+        "B": "直接對應第三段原文對深層睡眠記憶轉存機制的描述。",
+        "C": "充足睡眠會減緩遺忘，而非讓遺忘曲線更陡峭。",
+        "D": "大腦在深層睡眠時仍會主動重播與整理記憶，並未停止活動。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-196",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-30",
+      "groupOrder": 4,
+      "examSection": "reading_passage",
+      "examYear": "115",
+      "examStyle": "115會考修辭比喻理解",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "advanced",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "素養長文",
+        "比喻句意推論"
+      ],
+      "stem": "In the first paragraph, why does the writer compare crammed words to 'footprints in sand'?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "To show that vocabulary words are as heavy as wet sand."
+        },
+        {
+          "key": "B",
+          "text": "To suggest that students should study English at the beach."
+        },
+        {
+          "key": "C",
+          "text": "To emphasize that memorized words disappear quickly without proper review."
+        },
+        {
+          "key": "D",
+          "text": "To prove that tea helps students remember words for two weeks."
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) To emphasize that memorized words disappear quickly without proper review.。原文為「yet two weeks later, most of those words vanish like footprints in sand（然而兩週後，大多數單字就像沙灘上的腳印一樣消失無蹤）」，動詞 vanish（消失）清楚點出此比喻旨在強調單次死背的記憶極易消逝。",
+      "optionAnalysis": {
+        "A": "原文關鍵動詞是 vanish（消失），而非強調重量。",
+        "B": "沙灘腳印為修辭比喻，並非建議去海邊背單字。",
+        "C": "精準捕捉 vanish like footprints in sand 強調「迅速消失」的修辭效果。",
+        "D": "作者認為熬夜喝濃茶死背的效果短暫，並非肯定濃茶有助兩週長期記憶。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-197",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-31",
+      "groupOrder": 1,
+      "examSection": "reading_passage",
+      "examYear": "114",
+      "examStyle": "114會考雙篇對讀異同比較",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "跨文本對讀",
+        "異同比較",
+        "跨文化素養"
+      ],
+      "stem": "According to Text A and Text B, what is ONE major difference between school lunches in Taiwan/Japan and Finland?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Taiwanese and Japanese students eat in their classrooms, while Finnish students eat in a self-service dining hall."
+        },
+        {
+          "key": "B",
+          "text": "Finnish students never eat vegetables, while Japanese students eat only soup."
+        },
+        {
+          "key": "C",
+          "text": "Taiwanese students receive completely free lunches paid by taxes since 1948."
+        },
+        {
+          "key": "D",
+          "text": "Japanese teachers dine with students, while Finnish teachers eat in a separate office."
+        }
+      ],
+      "answer": "A",
+      "explanation": "正確答案為 (A) Taiwanese and Japanese students eat in their classrooms, while Finnish students eat in a self-service dining hall.。Text A 描述台灣與日本學生將餐桶推入教室打菜用餐；Text B 明確對比「Instead of eating at classroom desks, Finnish students walk to a bright self-service dining hall（芬蘭學生不在教室課桌吃，而是前往明亮的自助餐廳）」。",
+      "optionAnalysis": {
+        "A": "精準呈現兩篇在「教室打菜用餐 vs. 明亮自助餐廳」的核心差異。",
+        "B": "Text B 明確指出芬蘭餐盤模型有一半是蔬菜，與選項相反。",
+        "C": "自 1948 年起以公費提供完全免費午餐的是芬蘭，並非台灣。",
+        "D": "Text B 明確提到芬蘭老師會與學生同桌用餐（Teachers dine at the same tables）。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-198",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-31",
+      "groupOrder": 2,
+      "examSection": "reading_passage",
+      "examYear": "114",
+      "examStyle": "114會考雙篇共通核心理念",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "跨文本對讀",
+        "共同主旨",
+        "跨文化素養"
+      ],
+      "stem": "What shared belief connects BOTH the Asian (Taiwan/Japan) and Nordic (Finland) school lunch systems?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Students should always bring lunchboxes from home."
+        },
+        {
+          "key": "B",
+          "text": "Cafeteria workers should do all the cleaning so students can study."
+        },
+        {
+          "key": "C",
+          "text": "Nutritious school meals help students stay healthy and ready to learn."
+        },
+        {
+          "key": "D",
+          "text": "Parents should pay extra fees for imported luxury ingredients."
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) Nutritious school meals help students stay healthy and ready to learn.。Text B 結尾直接點出兩大體系的共同信念：「both Asian and Nordic systems agree on one core belief: a well-fed student is a ready learner（吃得營養充足的學生，才是準備好學習的學習者）」。",
+      "optionAnalysis": {
+        "A": "兩篇討論的皆是學校供應的熱食營養午餐，非自備便當。",
+        "B": "Text A 明確指出台灣與日本學生會自己分類牛奶盒與擦桌子，不僱用餐廳人員代勞。",
+        "C": "直接呼應兩大體系「a well-fed student is a ready learner」的核心共識。",
+        "D": "日本強調在地當季食材，芬蘭則以稅收免費供應，皆非向家長收取進口食材高價費用。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-199",
+      "subject": "english",
+      "grade": 7,
+      "semester": "7-2",
+      "unitId": "eng-g7-u05",
+      "unitName": "數量與提問：可數不可數名詞、量詞與 How many / How much",
+      "type": "group",
+      "groupId": "ENG-GRP-31",
+      "groupOrder": 3,
+      "examSection": "reading_passage",
+      "examYear": "114",
+      "examStyle": "114會考文本細節比例判讀",
+      "topicCluster": [
+        "reading_literacy",
+        "pronoun_quantifier"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "跨文本對讀",
+        "分數比例",
+        "芬蘭餐盤模型"
+      ],
+      "stem": "Following Finland's visual 'plate model' in Text B, how should a student fill his lunch plate?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "50% meat, 25% rice, and 25% vegetables."
+        },
+        {
+          "key": "B",
+          "text": "50% vegetables, 25% protein, and 25% starch."
+        },
+        {
+          "key": "C",
+          "text": "50% bread, 25% soup, and 25% fruit."
+        },
+        {
+          "key": "D",
+          "text": "75% protein and 25% salad."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) 50% vegetables, 25% protein, and 25% starch.。Text B 原文定義芬蘭餐盤模型為「half vegetables, a quarter protein, a quarter starch」：half（一半）即 50% 蔬菜，a quarter（四分之一）即 25% 蛋白質與 25% 澱粉。",
+      "optionAnalysis": {
+        "A": "將 50% 錯置為肉類，與原文 half vegetables 不符。",
+        "B": "50% 蔬菜、25% 蛋白質、25% 澱粉完全對應 half / a quarter / a quarter。",
+        "C": "比例與食物類別皆不符合原文。",
+        "D": "75% 蛋白質與原文比例嚴重不符。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-200",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-31",
+      "groupOrder": 4,
+      "examSection": "reading_passage",
+      "examYear": "114",
+      "examStyle": "114會考食農教育細節理解",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "跨文本對讀",
+        "食農教育",
+        "日本午餐特色"
+      ],
+      "stem": "According to Text A, what do Japanese students often learn before eating lunch?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "How much tax money paid for the school kitchen."
+        },
+        {
+          "key": "B",
+          "text": "Where the local ingredients such as fish or carrots came from."
+        },
+        {
+          "key": "C",
+          "text": "How to cook Finnish whole-grain bread in class."
+        },
+        {
+          "key": "D",
+          "text": "Why milk cartons cannot be recycled."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) Where the local ingredients such as fish or carrots came from.。Text A 明確提到「students often learn where the fish or carrots were grown before saying 'Itadakimasu' together（學生在齊聲開動前，常會認識魚或紅蘿蔔的產地來源）」，展現食農教育精神。",
+      "optionAnalysis": {
+        "A": "稅收支付午餐屬於 Text B 芬蘭制度內容。",
+        "B": "直接對應 Text A 中學生在開動前了解在地魚類與紅蘿蔔產地的描述。",
+        "C": "全麥麵包屬於 Text B 芬蘭自助餐廳內容。",
+        "D": "Text A 提到大家會一起分類回收牛奶盒，並非不可回收。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-201",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-32",
+      "groupOrder": 1,
+      "examSection": "reading_passage",
+      "examYear": "113",
+      "examStyle": "113會考人物傳記事件順序整理",
+      "topicCluster": [
+        "reading_literacy",
+        "tense"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "人物傳記",
+        "事件排序",
+        "循環經濟"
+      ],
+      "stem": "Which is the CORRECT order of events in Clara Chou's story?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "a. She partnered with three harbors -> b. She saw a turtle trapped in a ghost net -> c. She developed a clean recycling process -> d. Her studio stamped harbor names on sunglasses."
+        },
+        {
+          "key": "B",
+          "text": "b. She saw a turtle trapped in a ghost net -> a. She partnered with three harbors -> c. She developed a clean recycling process -> d. Her studio stamped harbor names on sunglasses."
+        },
+        {
+          "key": "C",
+          "text": "b. She saw a turtle trapped in a ghost net -> c. She developed a clean recycling process -> a. She partnered with three harbors -> d. Her studio stamped harbor names on sunglasses."
+        },
+        {
+          "key": "D",
+          "text": "a. She partnered with three harbors -> c. She developed a clean recycling process -> b. She saw a turtle trapped in a ghost net -> d. Her studio stamped harbor names on sunglasses."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) b. She saw a turtle trapped in a ghost net -> a. She partnered with three harbors -> c. She developed a clean recycling process -> d. Her studio stamped harbor names on sunglasses.。依文章時間軸：(b) 潛水目睹海龜纏繞幽靈漁網 -> (a) 2019 年與三座漁港合作收購舊網 -> (c) 在台南工廠歷經 14 個月研發出清洗加熱製粒技術 -> (d) 如今在每副眼鏡烙印漁港名稱。",
+      "optionAnalysis": {
+        "A": "目睹海龜受困是啟發起點，應排在與漁港合作之前。",
+        "B": "完全符合文章從起心動念、漁港收購、技術突破到品牌量產的時間順序。",
+        "C": "她先向漁港收購舊網，才面臨鹽分海草雜質難題並花 14 個月突破清洗技術。",
+        "D": "目睹海龜事件發生在 2019 年合作之前，順序倒置。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-202",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-32",
+      "groupOrder": 2,
+      "examSection": "reading_passage",
+      "examYear": "113",
+      "examStyle": "113會考人物傳記困難克服細節",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "人物傳記",
+        "問題解決",
+        "細節核對"
+      ],
+      "stem": "Why did Clara's first twelve batches of recycled nylon frames fail?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Because local fishermen refused to sell their damaged nets."
+        },
+        {
+          "key": "B",
+          "text": "Because salt, sand, and dried seaweed made the melted nylon brittle and cloudy."
+        },
+        {
+          "key": "C",
+          "text": "Because each pair of sunglasses needed more than three kilograms of nylon."
+        },
+        {
+          "key": "D",
+          "text": "Because no recycling factory in Tainan was willing to help her."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) Because salt, sand, and dried seaweed made the melted nylon brittle and cloudy.。第二段清楚交代失敗主因：「Salt, sand, and dried seaweed ruined her first twelve batches of melted nylon, leaving the frames brittle and cloudy.（鹽分、細沙與乾海草毀了前十二批熔融尼龍，讓鏡框既脆又混濁）」。",
+      "optionAnalysis": {
+        "A": "她成功與三座漁港船長合作收購漁網，並未被全面拒絕。",
+        "B": "直接對應原文鹽分、砂石與海草導致鏡框脆化混濁的技術瓶頸。",
+        "C": "第三段說明每副眼鏡約回收 30 公克（thirty grams）尼龍，非三公斤。",
+        "D": "她正是與台南一間小型回收工廠合作 14 個月才研發成功。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-203",
+      "subject": "english",
+      "grade": 9,
+      "semester": "9-2",
+      "unitId": "eng-g9-u06",
+      "unitName": "會考實戰整合：長難句拆解、多文本思辨與克漏字脈絡解題",
+      "type": "group",
+      "groupId": "ENG-GRP-32",
+      "groupOrder": 3,
+      "examSection": "reading_passage",
+      "examYear": "113",
+      "examStyle": "113會考引語深層意涵推論",
+      "topicCluster": [
+        "reading_literacy"
+      ],
+      "difficulty": "advanced",
+      "skillDimension": "eng_reading",
+      "tags": [
+        "人物傳記",
+        "人物引語推論",
+        "品牌理念"
+      ],
+      "stem": "What does Clara mean by saying 'We don't want people to buy our glasses out of pity'?",
+      "audioPrompt": null,
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "She wants the sunglasses to attract buyers with great design first, not just charity feelings."
+        },
+        {
+          "key": "B",
+          "text": "She hopes customers will donate money to fishermen without buying glasses."
+        },
+        {
+          "key": "C",
+          "text": "She thinks ocean pollution is too sad to mention on the product."
+        },
+        {
+          "key": "D",
+          "text": "She plans to stop stamping harbor names on the sunglasses frames."
+        }
+      ],
+      "answer": "A",
+      "explanation": "正確答案為 (A) She wants the sunglasses to attract buyers with great design first, not just charity feelings.。緊接在該句後的原文為「We want them to love the design first, and then feel proud of the ocean story resting on their nose.」，強調好設計才是吸引消費者的核心，而非單靠同情心（pity）推銷環保商品。",
+      "optionAnalysis": {
+        "A": "精準詮釋她希望以出色設計打動人心，再以海洋故事增添自豪感的永續品牌理念。",
+        "B": "她的模式是商業設計結合永續收購，並非單純募款捐錢。",
+        "C": "她特意在鏡框印上漁港來源，樂於分享海洋故事而非避談。",
+        "D": "原文並無停止烙印漁港名稱的計畫。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-204",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-2",
+      "unitId": "eng-g8-u04",
+      "unitName": "邏輯與條件：從屬連接詞與「現簡代未來」",
+      "type": "group",
+      "groupId": "ENG-GRP-33",
+      "groupOrder": 1,
+      "examSection": "listening_talk",
+      "examYear": "114",
+      "examStyle": "仿會考聽力Part3言談理解（事件改期原因）",
+      "topicCluster": [
+        "dialogue_context"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_listening",
+      "tags": [
+        "言談理解",
+        "活動改期",
+        "因果細節"
+      ],
+      "stem": "Why was the school fair moved to November tenth?",
+      "audioPrompt": "Question one: Why was the school fair moved to November tenth?",
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Because Uncle Lin's bakery ran out of bread."
+        },
+        {
+          "key": "B",
+          "text": "Because there is a typhoon warning for this Saturday."
+        },
+        {
+          "key": "C",
+          "text": "Because Kevin has a violin exam this Saturday."
+        },
+        {
+          "key": "D",
+          "text": "Because the student council forgot to book the tables."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) Because there is a typhoon warning for this Saturday.。對話開頭 Chloe 明確指出：「Because of the typhoon warning, our school fair has been moved from this Saturday to next Sunday, November tenth.（因颱風警報，校慶園遊會從本週六改期至下週日十一月十日）」，直接對應選項 (B)。",
+      "optionAnalysis": {
+        "A": "麵包店並未缺貨，只是需要電話通知改期取貨。",
+        "B": "直接對應原文 Because of the typhoon warning。",
+        "C": "Kevin 的小提琴檢定是在下週日上午，並非導致園遊會改期的原因。",
+        "D": "對話並未提及學生會忘記預訂桌子。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-205",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-1",
+      "unitId": "eng-g8-u03",
+      "unitName": "展望未來與花費表達：未來式與 spend / take / cost / pay",
+      "type": "group",
+      "groupId": "ENG-GRP-33",
+      "groupOrder": 2,
+      "examSection": "listening_talk",
+      "examYear": "114",
+      "examStyle": "仿會考聽力Part3言談理解（分工互換細節）",
+      "topicCluster": [
+        "dialogue_context"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_listening",
+      "tags": [
+        "言談理解",
+        "工作分工",
+        "角色對應"
+      ],
+      "stem": "After switching tasks, who will pick up the forty loaves of bread on November tenth?",
+      "audioPrompt": "Question two: After switching tasks, who will pick up the forty loaves of bread on November tenth?",
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Kevin."
+        },
+        {
+          "key": "B",
+          "text": "Chloe."
+        },
+        {
+          "key": "C",
+          "text": "Sam."
+        },
+        {
+          "key": "D",
+          "text": "Tina."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) Chloe.。原本由 Kevin 負責取麵包，但因改期後撞到小提琴檢定，Chloe 主動提議互換工作：「I can pick up the bread on Sunday morning instead if you call Uncle Lin today to change the pickup date.（若你今天打電話改取貨日，週日早上可以改由我去領麵包）」。",
+      "optionAnalysis": {
+        "A": "Kevin 下週日上午要考小提琴檢定至 11 點，無法前往取麵包。",
+        "B": "Chloe 明確表示改由她於週日早上前往麵包店領取 40 條吐司。",
+        "C": "Sam 是被提議協助早點佈置攤位桌子的人。",
+        "D": "Tina 主動幫忙攤位裝飾與價目表佈置。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-206",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-1",
+      "unitId": "eng-g8-u03",
+      "unitName": "展望未來與花費表達：未來式與 spend / take / cost / pay",
+      "type": "group",
+      "groupId": "ENG-GRP-33",
+      "groupOrder": 3,
+      "examSection": "listening_talk",
+      "examYear": "114",
+      "examStyle": "仿會考聽力Part3言談理解（後續行動推論）",
+      "topicCluster": [
+        "dialogue_context"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_listening",
+      "tags": [
+        "言談理解",
+        "後續行動",
+        "時間順序"
+      ],
+      "stem": "What will Kevin do at Booth Twelve after his violin exam finishes?",
+      "audioPrompt": "Question three: What will Kevin do at Booth Twelve after his violin exam finishes?",
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Hang the price signs and decorate the booth."
+        },
+        {
+          "key": "B",
+          "text": "Drive to Uncle Lin's bakery to order more bread."
+        },
+        {
+          "key": "C",
+          "text": "Take over the cash box during the busy lunch rush."
+        },
+        {
+          "key": "D",
+          "text": "Clean up the courtyard after the fair ends."
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) Take over the cash box during the busy lunch rush.。Chloe 安排 Kevin 考完小提琴檢定後直接到第 12 號攤位：「come straight to Booth Twelve so you can take over the cash box for the busy lunch rush（直接來 12 號攤接手收銀台應付午餐尖峰）」。",
+      "optionAnalysis": {
+        "A": "佈置與掛價目表預計於早上八點半由 Sam 與 Tina 處理。",
+        "B": "麵包早上已由 Chloe 領回，且 Kevin 是今天放學／班會後就先打電話改期。",
+        "C": "精準對應原文 take over the cash box for the busy lunch rush。",
+        "D": "對話未提及收尾清潔中庭的安排。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-207",
+      "subject": "english",
+      "grade": 7,
+      "semester": "7-1",
+      "unitId": "eng-g7-u03",
+      "unitName": "正在發生與時間地點：現在進行式與方位／時間介系詞",
+      "type": "group",
+      "groupId": "ENG-GRP-34",
+      "groupOrder": 1,
+      "examSection": "listening_talk",
+      "examYear": "115",
+      "examStyle": "仿會考聽力Part3言談理解（轉乘限制推論）",
+      "topicCluster": [
+        "dialogue_context"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_listening",
+      "tags": [
+        "言談理解",
+        "時間計算",
+        "轉乘可行性"
+      ],
+      "stem": "Why do the brother and sister decide NOT to take the 9:52 local train?",
+      "audioPrompt": "Question one: Why do the brother and sister decide not to take the nine fifty-two local train?",
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Because the 9:52 train was canceled on weekends."
+        },
+        {
+          "key": "B",
+          "text": "Because walking between the two stations takes at least ten minutes."
+        },
+        {
+          "key": "C",
+          "text": "Because their High Speed Rail train from Taipei is delayed."
+        },
+        {
+          "key": "D",
+          "text": "Because Grandma asked them to arrive after eleven o'clock."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) Because walking between the two stations takes at least ten minutes.。高鐵於 09:45 抵達台南高鐵站，距 09:52 僅剩 7 分鐘，而 Nora 指出「walking from the HSR platform to the local train gate takes at least ten minutes（從高鐵月台走到台鐵閘門至少要十分鐘）」，帶著水果禮盒根本趕不上 09:52 的班次。",
+      "optionAnalysis": {
+        "A": "被取消的是原本的 10:00 班次，而非 09:52。",
+        "B": "09:45 抵達加上至少 10 分鐘步行已到 09:55，必然錯過 09:52 班次。",
+        "C": "哥哥明確說高鐵 08:00 發車、09:45 抵達並未延誤。",
+        "D": "對話並未說外婆要求 11 點以後才到，兩人甚至希望在 11 點前抵達。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-208",
+      "subject": "english",
+      "grade": 7,
+      "semester": "7-2",
+      "unitId": "eng-g7-u05",
+      "unitName": "數量與提問：可數不可數名詞、量詞與 How many / How much",
+      "type": "group",
+      "groupId": "ENG-GRP-34",
+      "groupOrder": 2,
+      "examSection": "listening_talk",
+      "examYear": "115",
+      "examStyle": "仿會考聽力Part3言談理解（抵達時間計算）",
+      "topicCluster": [
+        "dialogue_context"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_listening",
+      "tags": [
+        "言談理解",
+        "時刻加減計算"
+      ],
+      "stem": "What time will they arrive at downtown Tainan Train Station?",
+      "audioPrompt": "Question two: What time will they arrive at downtown Tainan Train Station?",
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "At 10:15."
+        },
+        {
+          "key": "B",
+          "text": "At 10:25."
+        },
+        {
+          "key": "C",
+          "text": "At 10:40."
+        },
+        {
+          "key": "D",
+          "text": "At 11:00."
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) At 10:40.。兩人改搭 10:15 發車的台鐵沙崙線，車程 25 分鐘（10:15 + 25 分鐘 = 10:40），且結尾 Nora 也直接確認：「Let's tell Mom we'll arrive at Tainan Train Station at ten forty.」。",
+      "optionAnalysis": {
+        "A": "10:15 是台鐵沙崙線從高鐵站發車的時間，非抵達市區時間。",
+        "B": "10:25 是誤把原本取消的 10:00 加上 25 分鐘的干擾項。",
+        "C": "10:15 加上 25 分鐘車程正好為 10:40，且與結尾原文一致。",
+        "D": "11:00 是哥哥提到的「11 點之前抵達（before eleven）」參考門檻。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-209",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-1",
+      "unitId": "eng-g8-u03",
+      "unitName": "展望未來與花費表達：未來式與 spend / take / cost / pay",
+      "type": "group",
+      "groupId": "ENG-GRP-34",
+      "groupOrder": 3,
+      "examSection": "listening_talk",
+      "examYear": "115",
+      "examStyle": "仿會考聽力Part3言談理解（轉乘空檔安排）",
+      "topicCluster": [
+        "dialogue_context"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_listening",
+      "tags": [
+        "言談理解",
+        "細節記憶",
+        "空檔活動"
+      ],
+      "stem": "What do they plan to do at Tainan HSR Station while waiting for the 10:15 train?",
+      "audioPrompt": "Question three: What do they plan to do at Tainan HSR Station while waiting for the ten fifteen train?",
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Buy Grandma's favorite almond tofu."
+        },
+        {
+          "key": "B",
+          "text": "Pick up a fresh fruit basket."
+        },
+        {
+          "key": "C",
+          "text": "Eat lunch at a noodle shop."
+        },
+        {
+          "key": "D",
+          "text": "Change their High Speed Rail tickets."
+        }
+      ],
+      "answer": "A",
+      "explanation": "正確答案為 (A) Buy Grandma's favorite almond tofu.。哥哥說改搭 10:15 的區間車剛好有空檔「we'll have time to buy Grandma's favorite almond tofu at the HSR station（我們就有時間在高鐵站買外婆最愛的杏仁豆腐）」。",
+      "optionAnalysis": {
+        "A": "直接對應原文 buy Grandma's favorite almond tofu。",
+        "B": "水果禮盒是兩人原本就提在手上的行李，並非在高鐵站購買。",
+        "C": "對話完全未提及在麵店吃午餐。",
+        "D": "高鐵班次並未異動，不需更換高鐵車票。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-210",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-2",
+      "unitId": "eng-g8-u04",
+      "unitName": "邏輯與條件：從屬連接詞與「現簡代未來」",
+      "type": "group",
+      "groupId": "ENG-GRP-35",
+      "groupOrder": 1,
+      "examSection": "listening_talk",
+      "examYear": "113",
+      "examStyle": "仿會考聽力Part3言談理解（優惠適用條件辨識）",
+      "topicCluster": [
+        "dialogue_context"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_listening",
+      "tags": [
+        "言談理解",
+        "轉折資訊",
+        "優惠條件"
+      ],
+      "stem": "Why can the man NOT get the 20% member discount today?",
+      "audioPrompt": "Question one: Why can the man not get the twenty percent member discount today?",
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Because the member discount cannot be used with a reusable cup."
+        },
+        {
+          "key": "B",
+          "text": "Because he forgot to bring his member card."
+        },
+        {
+          "key": "C",
+          "text": "Because today is Wednesday, and the discount is only for Tuesdays."
+        },
+        {
+          "key": "D",
+          "text": "Because the discount does not apply to iced oat lattes."
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) Because today is Wednesday, and the discount is only for Tuesdays.。店員先說明環保杯折 10 元可與週二會員 8 折併用，但緊接著提醒：「Oh, actually today is Wednesday, not Tuesday!（其實今天是星期三，不是星期二！）」，顧客也笑稱自己記錯星期幾。",
+      "optionAnalysis": {
+        "A": "店員明確回答環保杯優惠可以與會員折扣併用（always stacks）。",
+        "B": "店員有看到並檢查了他的會員卡，他並未忘記帶卡。",
+        "C": "精準捕捉對話關鍵轉折：週二會員日但今天是週三。",
+        "D": "對話並未排除大杯燕麥拿鐵適用會員折扣。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-211",
+      "subject": "english",
+      "grade": 7,
+      "semester": "7-2",
+      "unitId": "eng-g7-u05",
+      "unitName": "數量與提問：可數不可數名詞、量詞與 How many / How much",
+      "type": "group",
+      "groupId": "ENG-GRP-35",
+      "groupOrder": 2,
+      "examSection": "listening_talk",
+      "examYear": "113",
+      "examStyle": "仿會考聽力Part3言談理解（飲品折扣與押金計算）",
+      "topicCluster": [
+        "dialogue_context",
+        "pronoun_quantifier"
+      ],
+      "difficulty": "advanced",
+      "skillDimension": "eng_listening",
+      "tags": [
+        "言談理解",
+        "多步驟金額計算",
+        "押金與折扣"
+      ],
+      "stem": "Including the refundable cup deposit, how much will the man pay at the counter right now?",
+      "audioPrompt": "Question two: Including the refundable cup deposit, how much will the man pay at the counter right now?",
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "NT$175."
+        },
+        {
+          "key": "B",
+          "text": "NT$190."
+        },
+        {
+          "key": "C",
+          "text": "NT$225."
+        },
+        {
+          "key": "D",
+          "text": "NT$240."
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) NT$225.。逐項計算櫃檯當下須支付總額：(1) 大杯燕麥拿鐵原價 120 元，自備環保杯折 10 元 = 110 元；(2) 中杯紅茶原價 70 元，租借循環杯現折 5 元 = 65 元；(3) 租借循環杯須另付可退押金 50 元。三項合計 110 + 65 + 50 = NT$225.。",
+      "optionAnalysis": {
+        "A": "175 元（110 + 65）僅為兩杯飲料折後價，遺漏題目明言「包含可退還押金（Including the refundable cup deposit）」。",
+        "B": "190 元（120 + 70）為兩杯原價總和，未扣優惠也未加押金。",
+        "C": "拿鐵 110 元＋紅茶 65 元＋循環杯押金 50 元＝225 元，完全精準。",
+        "D": "240 元（190 + 50）加上了押金卻忘了扣除自備杯 10 元與租杯 5 元優惠。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-212",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-2",
+      "unitId": "eng-g8-u04",
+      "unitName": "邏輯與條件：從屬連接詞與「現簡代未來」",
+      "type": "group",
+      "groupId": "ENG-GRP-35",
+      "groupOrder": 3,
+      "examSection": "listening_talk",
+      "examYear": "113",
+      "examStyle": "仿會考聽力Part3言談理解（細節核對）",
+      "topicCluster": [
+        "dialogue_context"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_listening",
+      "tags": [
+        "言談理解",
+        "細節核對",
+        "循環杯規則"
+      ],
+      "stem": "What will happen when the man returns the borrowed cup before Friday?",
+      "audioPrompt": "Question three: What will happen when the man returns the borrowed cup before Friday?",
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "He will get his fifty-dollar deposit back."
+        },
+        {
+          "key": "B",
+          "text": "He will receive a free medium black tea."
+        },
+        {
+          "key": "C",
+          "text": "He will automatically get a 20% discount on Friday."
+        },
+        {
+          "key": "D",
+          "text": "He will have to pay an extra five-dollar cleaning fee."
+        }
+      ],
+      "answer": "A",
+      "explanation": "正確答案為 (A) He will get his fifty-dollar deposit back.。店員說明「Borrowing our cup adds a fifty-dollar refundable deposit（租借循環杯須加付 50 元可退押金）」，表格亦標註「歸還時全額退還押金」，故歸還後可領回 50 元押金。",
+      "optionAnalysis": {
+        "A": "精準對應 refundable deposit（可退押金）與表格全額退還說明。",
+        "B": "對話並未提及歸還杯子會贈送免費紅茶。",
+        "C": "會員 8 折僅限星期二，並非歸還杯子即於週五享折扣。",
+        "D": "租借循環杯非但免清潔費，還當場折抵紅茶 5 元。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-213",
+      "subject": "english",
+      "grade": 7,
+      "semester": "7-2",
+      "unitId": "eng-g7-u05",
+      "unitName": "數量與提問：可數不可數名詞、量詞與 How many / How much",
+      "type": "group",
+      "groupId": "ENG-GRP-36",
+      "groupOrder": 1,
+      "examSection": "listening_talk",
+      "examYear": "mock",
+      "examStyle": "仿會考聽力Part3言談理解（場地容量差額計算）",
+      "topicCluster": [
+        "dialogue_context",
+        "pronoun_quantifier"
+      ],
+      "difficulty": "basic",
+      "skillDimension": "eng_listening",
+      "tags": [
+        "言談理解",
+        "數量差額",
+        "場地應變"
+      ],
+      "stem": "Why is seating a problem after moving the showcase to the third-floor auditorium?",
+      "audioPrompt": "Question one: Why is seating a problem after moving the showcase to the third-floor auditorium?",
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Because the sound technicians took up half of the seats."
+        },
+        {
+          "key": "B",
+          "text": "Because the auditorium has forty fewer seats than the number of registered guests."
+        },
+        {
+          "key": "C",
+          "text": "Because Room 302 is locked for another club meeting."
+        },
+        {
+          "key": "D",
+          "text": "Because parents and teachers canceled their reservations."
+        }
+      ],
+      "answer": "B",
+      "explanation": "正確答案為 (B) Because the auditorium has forty fewer seats than the number of registered guests.。對話明確提到三樓禮堂僅能容納 180 位觀眾，但線上報名家長與學生高達 220 人，Jason 隨即算出「Forty people won't have seats!（將有 40 人沒有座位）」。",
+      "optionAnalysis": {
+        "A": "音控人員只在室內架設麥克風與喇叭，並未佔去一半座位。",
+        "B": "220 位報名者減去 180 個座位，正好短缺 40 個座位，與原文完全一致。",
+        "C": "兩人正是計畫開放隔壁 302 教室架設投影機轉播。",
+        "D": "並未有人取消報名，而是人數超過禮堂上限。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-214",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-2",
+      "unitId": "eng-g8-u04",
+      "unitName": "邏輯與條件：從屬連接詞與「現簡代未來」",
+      "type": "group",
+      "groupId": "ENG-GRP-36",
+      "groupOrder": 2,
+      "examSection": "listening_talk",
+      "examYear": "mock",
+      "examStyle": "仿會考聽力Part3言談理解（解決方案細節）",
+      "topicCluster": [
+        "dialogue_context"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_listening",
+      "tags": [
+        "言談理解",
+        "解決方案",
+        "轉播室安排"
+      ],
+      "stem": "How do they plan to help guests who cannot fit inside the auditorium?",
+      "audioPrompt": "Question two: How do they plan to help guests who cannot fit inside the auditorium?",
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Ask them to stand outside the courtyard under umbrellas."
+        },
+        {
+          "key": "B",
+          "text": "Cancel the show and reschedule it for next Friday."
+        },
+        {
+          "key": "C",
+          "text": "Open Room 302 next door to show a live broadcast on a big projector."
+        },
+        {
+          "key": "D",
+          "text": "Move the showcase to the first-floor gym instead."
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) Open Room 302 next door to show a live broadcast on a big projector.。Jason 提議結合攝影社的直播支援：「If we open Room 302 right next door with a big projector, extra guests can watch live comfortably with free tea.（開放隔壁 302 教室用大型投影機直播，讓多餘觀眾喝著免費茶飲舒適觀看）」。",
+      "optionAnalysis": {
+        "A": "對話結尾特別提到要公告改期資訊以免有人在雨中等候，並非讓觀眾淋雨。",
+        "B": "社團選擇啟動室內備案 Plan B 如期舉辦，並未取消改期。",
+        "C": "精準對應開放 302 教室搭配大投影機觀看攝影社直播的解決方案。",
+        "D": "對話未提及一樓體育館，室內場地為三樓禮堂與 302 教室。"
+      },
+      "audit_status": "verified"
+    },
+    {
+      "id": "ENG-Q-215",
+      "subject": "english",
+      "grade": 8,
+      "semester": "8-1",
+      "unitId": "eng-g8-u03",
+      "unitName": "展望未來與花費表達：未來式與 spend / take / cost / pay",
+      "type": "group",
+      "groupId": "ENG-GRP-36",
+      "groupOrder": 3,
+      "examSection": "listening_talk",
+      "examYear": "mock",
+      "examStyle": "仿會考聽力Part3言談理解（分工確認）",
+      "topicCluster": [
+        "dialogue_context"
+      ],
+      "difficulty": "standard",
+      "skillDimension": "eng_listening",
+      "tags": [
+        "言談理解",
+        "工作分配",
+        "角色對應"
+      ],
+      "stem": "What will the woman do right after this conversation?",
+      "audioPrompt": "Question three: What will the woman do right after this conversation?",
+      "quote": null,
+      "visual": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Print directional arrows and tape them along the stairs."
+        },
+        {
+          "key": "B",
+          "text": "Set up the speakers and microphones on the stage."
+        },
+        {
+          "key": "C",
+          "text": "Post the venue update on the guitar club's page."
+        },
+        {
+          "key": "D",
+          "text": "Bring free tea to the photography club."
+        }
+      ],
+      "answer": "C",
+      "explanation": "正確答案為 (C) Post the venue update on the guitar club's page.。對話最後 Jason 分工說：「I'll print directional arrows to post along the stairs, and you post the update on our club page so nobody waits in the rain.（我負責印樓梯指引箭頭，妳負責把場地異動公告發到社團專頁上）」，故女士接下來要發布社團專頁公告。",
+      "optionAnalysis": {
+        "A": "列印並張貼樓梯指引箭頭是男士（Jason）負責的工作。",
+        "B": "架設喇叭與麥克風是由音控人員（sound technicians）正在處理的工作。",
+        "C": "精準對應 Jason 請女士負責發布社團專頁更新（post the update on our club page）。",
+        "D": "對話未要求女士送茶給攝影社。"
       },
       "audit_status": "verified"
     }
