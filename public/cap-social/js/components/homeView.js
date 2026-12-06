@@ -190,17 +190,17 @@ export function renderHomeView(container, context) {
               整合地理動態圖表、歷史三軸時空脈絡、英語文法句構理解與台式英文診斷、4000 單字間隔記憶館及仿會考全真聽力閱讀模擬考，一站達成跨科精熟！
             </p>
             <div class="filter-row">
-              <a href="#/learn/english/${encodeURIComponent(state.lastVisitedUnit?.english || 'eng-g7-u01')}" class="btn btn-turquoise btn-lg">
-                ${getIconSvg('language', 20)}
-                <span>進入英語文法課程</span>
-              </a>
-              <a href="#/english/vocab" class="btn btn-gold btn-lg">
-                ${getIconSvg('cards', 20)}
-                <span>4000 單字記憶館</span>
-              </a>
-              <a href="#/arena/quest_map" class="btn btn-primary btn-lg">
+              <a href="#/english/vocab?mode=boss&level=2" class="btn btn-gold btn-lg">
                 ${getIconSvg('sword', 20)}
-                <span>山河史地闖關</span>
+                <span>LV2–LV4 單字魔王對決</span>
+              </a>
+              <a href="#/arena/eng_passage_hunter" class="btn btn-turquoise btn-lg">
+                ${getIconSvg('language', 20)}
+                <span>英語題組線索獵人</span>
+              </a>
+              <a href="#/english/vocab?mode=scramble&level=2" class="btn btn-primary btn-lg">
+                ${getIconSvg('cards', 20)}
+                <span>字塊拼圖與 84 篇故事</span>
               </a>
               <a href="#/exam" class="btn btn-success btn-lg">
                 ${getIconSvg('clipboard', 20)}

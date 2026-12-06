@@ -584,17 +584,18 @@ async function renderEnglishVocabPage(container, context) {
       <div>
         <div class="page-banner-meta">
           ${getIconSvg('cards', 18)}
-          <span>1200 / 2000 / 3000 / 4000 分級詞彙 ・ SM-2 間隔重複與段落語境記憶</span>
+          <span>1200 / 2000 / 3000 / 4000 分級詞彙 ・ LV2–LV4 字根魔王對決 × 84 篇故事段落記憶</span>
         </div>
         <h1 class="page-banner-heading">英語 4000 單字遊戲與段落記憶館</h1>
         <p class="page-banner-desc">
-          整合教育部會考必備 1200/2000 字至進階 4000 字，提供 SM-2 間隔重複排程、真實短文段落語境記憶、聽音拼寫、閃卡例句朗讀、英中配對消消樂與錯字特訓。
+          整合 4,000 分級單字與 84 篇情境故事段落，並專為 LV2 至 LV4 進階字彙提供「單字魔王對決」、「字塊拼圖解碼（字根透視鏡）」、「易混字與搭配詞排雷」、SM-2 間隔重複與聽音拼字特訓。
         </p>
       </div>
       <div class="page-banner-actions">
-        <a href="#/learn/english" class="btn btn-turquoise">前往英語文法課程</a>
-        <a href="#/english/lab" class="btn btn-outline">聽寫寫作實驗室</a>
-        <a href="#/exam/english_full" class="btn btn-outline">英語全真模擬考</a>
+        <a href="#/english/vocab?mode=boss&level=2" class="btn btn-gold">單字魔王對決（LV2+）</a>
+        <a href="#/english/vocab?mode=scramble&level=2" class="btn btn-turquoise">字塊拼圖解碼（LV2+）</a>
+        <a href="#/english/vocab?mode=radar&level=2" class="btn btn-outline">易混字排雷（LV2+）</a>
+        <a href="#/learn/english" class="btn btn-outline">英語文法課程</a>
       </div>
     </section>
     <div id="english-vocab-mount"></div>

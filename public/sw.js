@@ -2,7 +2,7 @@
  * 尾牙抽獎與工作中樞 PWA 離線快取服務 (Service Worker)
  * 於線上開啟一次後即自動快取核心靜態資源，無網路環境仍可開啟使用。
  */
-const CACHE_NAME = "aero-nexus-lottery-offline-v20261206v2";
+const CACHE_NAME = "aero-nexus-lottery-offline-v20261206v3";
 
 const CORE_ASSETS = [
     "./",
@@ -45,23 +45,14 @@ self.addEventListener("fetch", (event) => {
     if (url.origin !== self.location.origin) return;
 
     event.respondWith(
-        caches.match(req, { ignoreSearch: false }).then((cachedResp) => {
-            if (cachedResp) {
-                // 背景檢查更新 (Stale-While-Revalidate)
-                fetch(req).then((networkResp) => {
-                    if (networkResp && networkResp.ok) {
-                        caches.open(CACHE_NAME).then((cache) => cache.put(req, networkResp.clone()));
-                    }
-                }).catch(() => {});
-                return cachedResp;
-            }
-            return fetch(req).then((networkResp) => {
+        fetch(req)
+            .then((networkResp) => {
                 if (networkResp && networkResp.ok) {
                     const cloned = networkResp.clone();
                     caches.open(CACHE_NAME).then((cache) => cache.put(req, cloned));
                 }
                 return networkResp;
-            }).catch(() => caches.match(req, { ignoreSearch: true }));
-        })
+            })
+            .catch(() => caches.match(req, { ignoreSearch: false }).then((r) => r || caches.match(req, { ignoreSearch: true })))
     );
 });
